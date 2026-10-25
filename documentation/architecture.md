@@ -34,7 +34,7 @@ craft-suite/
 │   ├── dev-skills/        63
 │   ├── delivery-skills/   11
 │   └── devops-skills/     17
-├── agents/                42 role definitions, repository wide
+├── agents/                44 role definitions, repository wide
 │   ├── core/              13
 │   ├── development/        7
 │   ├── design/             4

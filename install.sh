@@ -414,6 +414,8 @@ agent_domains() {
     web-auditor)             printf 'security' ;;
     penetration-tester)      printf 'security' ;;
     reverse-engineer)        printf 'security' ;;
+    pentest-attacker)        printf 'security' ;;
+    pentest-verifier)        printf 'security' ;;
     security-engineer)       printf 'engineering security' ;;
     researcher)              printf 'research' ;;
     data-collection-engineer) printf 'research' ;;

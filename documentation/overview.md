@@ -19,7 +19,7 @@ craft-suite/
 ├── writing/         42 creative writing skills
 ├── documents/        9 professional document skills
 ├── engineering/     91 software skills
-├── agents/          42 role definitions, repository wide
+├── agents/          44 role definitions, repository wide
 ├── security/        15 defensive security skills
 ├── research/         6 general research skills
 ├── career/           7 job search and application skills

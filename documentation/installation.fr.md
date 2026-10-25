@@ -65,14 +65,14 @@ complète.
 bash install.sh --writing      les 42 skills d'écriture créative
 bash install.sh --documents     les 9 skills de documents professionnels et 1 agent
 bash install.sh --dev          91 skills d'ingénierie et 32 agents
-bash install.sh --security     15 skills de sécurité défensive et 4 agents
+bash install.sh --security     15 skills de sécurité défensive et 6 agents
 bash install.sh --research      6 skills de recherche générale et 4 agents
 bash install.sh --career        les 7 skills de recherche d'emploi et de candidature
 bash install.sh --opportunity   les 9 skills d'idéation, de hackathon et de prospection
 bash install.sh --media         7 skills vidéo, démos et présentations de projet, et 2 agents
 bash install.sh --all          tout
 bash install.sh --shared        les 2 skills transversaux seulement
-bash install.sh --agents        les 42 agents seulement
+bash install.sh --agents        les 44 agents seulement
 bash install.sh --no-agents     les skills sans les agents
 bash install.sh --remove        désinstalle la portée au lieu de l'installer
 ```
@@ -355,14 +355,14 @@ comptés :
 | `--writing` | 44 | 0 |
 | `--documents` | 11 | 1 |
 | `--dev` | 93 | 32 |
-| `--security` | 21 | 4 |
+| `--security` | 21 | 6 |
 | `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 188 | 42 |
-| `--agents` | 0 | 42 |
+| `--all` | 188 | 44 |
+| `--agents` | 0 | 44 |
 
 `~/.claude/skills` est partagé. Il contient tous vos skills, pas seulement ceux
 de cette suite : un skill installé ailleurs s'y trouve à côté, et claude.ai

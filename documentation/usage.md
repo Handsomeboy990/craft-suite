@@ -230,14 +230,14 @@ in:
 | `--writing` | 44 | 0 |
 | `--documents` | 11 | 1 |
 | `--dev` | 93 | 32 |
-| `--security` | 21 | 4 |
+| `--security` | 21 | 6 |
 | `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 188 | 42 |
-| `--agents` | 0 | 42 |
+| `--all` | 188 | 44 |
+| `--agents` | 0 | 44 |
 
 `~/.claude/skills` is shared. It holds every skill you have, not only this
 suite's: a skill installed from somewhere else sits beside them, and claude.ai
