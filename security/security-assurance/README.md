@@ -1,8 +1,9 @@
 # security-assurance
 
-Finding what is wrong in a system that exists. Five skills: one non-intrusive
-and broad, one active and tightly gated, and one that audits a whole site from
-its URL and spans both.
+Finding what is wrong in a system that exists. Six skills: a non-intrusive
+sweep, a passive-first map of the surface, the analysis of an artifact without
+its source, a site audit from its URL, and two that act on the target and are
+gated hardest: running the tools and proving impact.
 
 | Skill | Purpose | Gate |
 |---|---|---|
@@ -11,10 +12,12 @@ its URL and spans both.
 | [website-audit](website-audit/) | a URL-driven audit across front, back, security, performance, accessibility and design | passive on any URL, active only on an owned or authorized target |
 | [reconnaissance](reconnaissance/) | passive-first attack-surface map of an owned or authorized target, provenance on every item | ownership for passive, a written scope for active |
 | [offensive-tooling](offensive-tooling/) | runs offensive tools in scope, safe defaults, every invocation logged, never a bypass | written, specific, in-scope authorization on record |
+| [reverse-engineering](reverse-engineering/) | how an owned or authorized compiled or obfuscated artifact behaves, with evidence and limits | ownership or written authorization, and no protection defeated |
 
-All five refer to [../secure-development/security-core](../secure-development/security-core/)
+All six refer to [../secure-development/security-core](../secure-development/security-core/)
 for the authorization boundary and the severity scale.
 
-`authorized-pentesting` is the only skill in the suite that crosses into
-offensive technique. Its first step is always the authorization gate, and the
-refusal on a system without authorization is not negotiable by rephrasing.
+`authorized-pentesting` and `offensive-tooling` are the only skills in the
+suite that cross into offensive technique. The first step of each is always the
+authorization gate, and the refusal on a system without authorization is not
+negotiable by rephrasing.

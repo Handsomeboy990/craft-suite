@@ -1,7 +1,7 @@
 # engineering
 
 Software engineering and project delivery. 91 skills in three categories, plus
-41 specialised agents defined at the repository root in `agents/`.
+42 specialised agents defined at the repository root in `agents/`.
 
 ## Categories
 
