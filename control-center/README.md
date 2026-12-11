@@ -54,17 +54,13 @@ python3 control-center/reader.py --json   # the full data as JSON
 
 ## What it shows
 
-| Section | Source | Notes |
+| Screen | Source | What it answers |
 |---|---|---|
-| Dashboard | transcripts | sessions, the four token components, cache reuse |
-| Sessions | transcripts | per session, filterable and searchable; select a row for full detail |
-| Analytics | transcripts | fresh input, output and messages per day, with a date range |
-| Optimization | transcripts | the Token Optimization Advisor: findings ranked by tokens at stake, patterns |
-| Usage | transcripts | tool calls and explicit skill invocations |
-| Projects | transcripts | work tokens grouped by the project each session ran in |
-| Skills | skills directory | what is installed, by category |
-| System health | all sources | what the Control Center can see on this machine |
-| Privacy | n/a | what is read, and what the tool keeps (nothing of its own) |
+| Consumption | transcripts | where the tokens went in the period: work, fresh input, output and cache, the subagents' share, work per day, by project and agent, the findings ranked by tokens at stake with their action, the heaviest sessions |
+| Models | transcripts, `agent-tiers.md` | which model served each session and agent, dispatches by agent with their real and requested models, tier conformance, the same agent's work per dispatch on each model |
+| Suite | skills and agents directories, the repository | the installation against the repository, the inventory of every skill and agent with its origin, state and use, and what was not used in 90 days |
+| Projects | transcripts | each project's last work, sessions, active days, work and agents' share, and a selected project's days and findings |
+| Sources and privacy | all sources | what each figure is read from, the measures, and what the tool keeps: nothing of its own |
 
 Tokens are shown as four real components: fresh input, cache read, cache creation
 and output. Cache reads are the same context re-read cheaply on every turn and
