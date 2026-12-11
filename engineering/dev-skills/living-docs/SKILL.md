@@ -4,7 +4,7 @@ description: Keeps a project auditable by someone who never saw the sessions tha
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, technical-documentation]
   outputs: [package-map, class-diagrams, sequence-diagrams, known-issues-register, docs-check-report]
 ---
@@ -70,14 +70,19 @@ One `classDiagram` per package, in `architecture/<package>/classes.md`:
 
 The script checks every type, every relation end and every member: a method by
 the name before its parenthesis, a property by any of its words, since Mermaid
-allows both `+String owner` and `+owner String`.
+allows both `+String owner` and `+owner String`. A member is looked for inside
+the body of its own type, by brace matching or by indentation for Python, so a
+`status` key elsewhere in the code does not hide a renamed property. A name
+listed as external that the code does define is warned: `%% external:` is for
+names the code does not own, never a way to silence the check.
 
 ## 4. Sequence diagrams
 
 One `sequenceDiagram` per flow a reviewer must understand: authentication,
 every movement of money, every multi-step business process, every webhook.
 Draw the error branch with `alt` and `else`. Name participants after real types
-so the script can match them, with `%% source:` on the flow's main files and
+so the script can match them; it reads `participant` and `actor` lines and both
+ends of every message, with `%% source:` on the flow's main files and
 `%% external:` for the people and outside systems.
 
 ## 5. Known issues
@@ -87,8 +92,9 @@ questions, its mutation survivors and its tamper findings, in the format of
 `test-integrity/resources/limitations-register.md`. A fixed row stays, with
 its fix: an outsider must see what was broken, not only what is.
 
-The script reads the register's own header, so a project that kept another
-column layout is checked against it. It fails on an empty cell, an id that is
+The script finds the `Id` column by its header name, so a project that kept
+another column layout is checked against it, and it ignores any other table in
+the file, a severity legend for instance. It fails on an empty cell, an id that is
 not `KI-NNN` or an id used twice, and warns when a `path:line` points at a file
 or a line that is gone.
 
@@ -111,7 +117,8 @@ python3 <skill>/resources/scripts/docs_check.py . --package-root src/modules
 ```
 
 `--package-root` names a folder whose every subfolder is a package; repeat it
-for several. Exit status: 0 with no error, 1 with errors, 2 when the docs
+for several. A package counts as listed only in a cell of the map's table, by
+its name or a path ending with it, not in the prose around it. Exit status: 0 with no error, 1 with errors, 2 when the docs
 directory is missing. It also warns when a package has no class diagram yet,
 and when git shows a source changed after its diagram was last committed.
 

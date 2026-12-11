@@ -1,6 +1,6 @@
 ---
 name: test-author
-description: Writes the tests of one change from its acceptance criteria and public interface, before and without reading the implementation, covers the production scenarios the change exposes, runs the tests and returns the red output with each failure classified. Declares every file it opened, so its blindness can be checked rather than believed. Use before implementation on any behaviour change, so the tests are not written by the author of the code.
+description: Writes the tests of one change from its acceptance criteria and public interface, before and without reading the implementation, covers the production scenarios the change exposes, runs the tests and returns the red output with each failure classified. Declares every file it opened, so its blindness can be cross-checked against the run's transcript rather than taken on its word. Use before implementation on any behaviour change, so the tests are not written by the author of the code.
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 
@@ -75,7 +75,13 @@ the handoff block.
 The tests were run, unpiped, and the output is quoted with its exit status.
 Every failure in the returned red run is a `missing behaviour` failure. The
 read log names every file opened, and none of them is an implementation body
-of this change; a reviewer can compare it with the change's file list.
+of this change.
+
+The read log is self-reported: the agent has a shell, so a read it does not
+declare leaves no trace in the log. It is a claim to cross-check, not a proof.
+The proof is the runtime's own transcript of the run, which records every tool
+call; where the runtime can deny reads of the implementation's paths, that
+denial is stronger still.
 
 ## Handoff
 

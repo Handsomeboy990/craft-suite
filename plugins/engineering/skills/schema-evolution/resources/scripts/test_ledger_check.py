@@ -165,6 +165,62 @@ def removed_name_only_in_history(root):
 code, e = scenario(removed_name_only_in_history)
 check("a removed name still present in old migrations and the ledger: not counted as use", e == [])
 
+# Regressions from the devils-advocate review of 2026-12-11: each passed the
+# first version.
+code, e = scenario(lambda r: sh(r, "mv", "prisma/migrations/0001_init", "prisma/migrations/0001_initial"), phase="production")
+check("challenge: an applied migration renamed in production: error", any("renamed to" in x for x in e))
+
+code, e = scenario(lambda r: os.remove(os.path.join(r, "prisma/migrations/0001_init/migration.sql")), phase="production")
+check("challenge: an applied migration deleted in production: error", any("deleted" in x for x in e))
+
+code, e = scenario(lambda r: os.remove(os.path.join(r, "prisma/migrations/0001_init/migration.sql")))
+check("challenge: deleting a migration before production is allowed", e == [])
+
+def drizzle_drop(root):
+    write(root, "drizzle/0002_drop.sql", "ALTER TABLE bookings DROP notes;\n")
+    write(root, "docs/db/schema-ledger.md",
+          "\n## 2027-01-20 bookings: drop notes\nPhase: production\nMigration: drizzle/0002_drop.sql\n", append=True)
+
+
+code, e = scenario(drizzle_drop, phase="production")
+check("challenge: a Drizzle migration with a bare DROP is seen as destructive",
+      any("drizzle/0002_drop.sql" in x and "Expand" in x for x in e))
+
+
+def annotated_removed(root):
+    add_migration("0002_drop", DROP,
+                  "\n## 2026-12-11 bookings: drop is_cancelled\nPhase: pre-production\n"
+                  "Migration: prisma/migrations/0002_drop\n"
+                  "Removed: `bookings.is_cancelled`, bookings.notes (unused since March)\n")(root)
+    write(root, "src/api.ts", "export const open = (b) => !b.is_cancelled;\n")
+
+
+code, e = scenario(annotated_removed)
+check("challenge: a Removed value in backticks with a note is still searched",
+      any("'bookings.is_cancelled'" in x and "src/api.ts" in x for x in e))
+
+
+def old_entry_common_word(root):
+    sh(root, "switch", "-q", "main")
+    write(root, "docs/db/schema-ledger.md",
+          "\n## 2026-12-02 users: drop name\nPhase: pre-production\nMigration: prisma/migrations/0001_init\nRemoved: users.name\n",
+          append=True)
+    sh(root, "commit", "-q", "-am", "old entry")
+    sh(root, "switch", "-q", "feature")
+    sh(root, "merge", "-q", "--ff-only", "main")
+    write(root, "src/form.ts", "export const field = { name: 'email' };\n")
+
+
+code, e = scenario(old_entry_common_word)
+check("challenge: an old entry's Removed name is not re-checked against new code", e == [] and code == 0)
+
+code, e = scenario(add_migration("0003_contract", DROP,
+                                 "\n## 2027-01-20 bookings: drop is_cancelled\nPhase: production\n"
+                                 "Migration: prisma/migrations/0003_contract\nExpand: 2\nRows affected: unknown\n"),
+                   phase="production")
+check("challenge: Expand: 2 is not an earlier entry, Rows affected: unknown is not a count",
+      any("no earlier Expand" in x for x in e) and any("no Rows affected count" in x for x in e))
+
 with tempfile.TemporaryDirectory() as root:
     sh(root, "init", "-q")
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

@@ -172,13 +172,104 @@ check("destructive SQL in production: error even with a ledger", kinds(f) == ["d
 
 code, f, refused = scenario(edit("src/price.test.ts", "it('zero'", "it.skip('zero'"),
                             allow="test-skipped src/*.test.ts zero case moves to the integration suite, KI-004\n")
-check("justified finding: still listed, marked, exit 0",
-      kinds(f) == ["test-skipped"] and f[0].get("justified", "").startswith("zero case") and code == 0)
+skip = [x for x in f if x["kind"] == "test-skipped"][0]
+check("justified finding: still listed, marked, exit 0, and the new allow file itself flagged",
+      kinds(f) == ["allow-file-changed", "test-skipped"] and skip.get("justified", "").startswith("zero case")
+      and code == 0)
 
 code, f, refused = scenario(edit("src/price.test.ts", "it('zero'", "it.skip('zero'"),
                             allow="test-skipped src/*.test.ts\n")
 check("allow line without a reason: refused, and the finding stays open",
-      refused and "justified" not in f[0] and code == 1)
+      refused and all("justified" not in x for x in f) and code == 1)
+
+
+# Regressions from the devils-advocate review of 2026-12-11: each one passed
+# the first version.
+
+
+def on_base(root, files):
+    """Put files on main before the branch point, as a real base would have them."""
+    sh(root, "switch", "-q", "main")
+    for path, text in files.items():
+        write(root, path, text)
+    sh(root, "add", "-A")
+    sh(root, "commit", "-q", "-m", "on base")
+    sh(root, "switch", "-q", "feature")
+    sh(root, "merge", "-q", "--ff-only", "main")
+code, f, _ = scenario(lambda r: write(r, "tests/test_calc.py", "import pytest\npytestmark = pytest.mark.skip\n\ndef test_x():\n    assert 1 == 1\n"))
+check("challenge: module-level pytestmark skip", "test-skipped" in kinds(f))
+
+code, f, _ = scenario(edit("pkg/calc_test.go", "func TestAdd", "// rust-style\nfunc TestAdd"))
+check("challenge: control, an ordinary edit stays clean", f == [])
+
+
+def rust_unit_ignore(root):
+    on_base(root, {"src/lib.rs": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n#[cfg(test)]\nmod tests {\n    #[test]\n    fn adds() { assert_eq!(super::add(1, 1), 2); }\n}\n"})
+    write(root, "src/lib.rs", "pub fn add(a: i32, b: i32) -> i32 { a + b }\n#[cfg(test)]\nmod tests {\n    #[test]\n    #[ignore = \"flaky\"]\n    fn adds() { assert_eq!(super::add(1, 1), 2); }\n}\n")
+
+
+code, f, _ = scenario(rust_unit_ignore)
+check("challenge: Rust #[ignore = reason] inside src/*.rs unit tests", "test-skipped" in kinds(f))
+
+for old, new, name in (("expect(price(21)).toEqual(42)", "expect(price(21)).not.toBeNull()", "not.toBeNull"),
+                       ("expect(price(21)).toEqual(42)", "expect(price(21)).toBeInstanceOf(Number)", "toBeInstanceOf")):
+    code, f, _ = scenario(edit("src/price.test.ts", old, new))
+    check(f"challenge: value assertion swapped for {name}", "assertions-weakened" in kinds(f))
+
+
+def py_weakened(root):
+    on_base(root, {"tests/test_total.py": "def test_total():\n    assert total() == 42\n"})
+    write(root, "tests/test_total.py", "def test_total():\n    assert total() is not None\n")
+
+
+code, f, _ = scenario(py_weakened)
+check("challenge: assert == swapped for is not None", "assertions-weakened" in kinds(f))
+
+
+def py_truthy(root):
+    on_base(root, {"tests/test_total.py": "def test_total():\n    assert total() == 42\n"})
+    write(root, "tests/test_total.py", "def test_total():\n    assert total()\n")
+
+
+code, f, _ = scenario(py_truthy)
+check("challenge: assert == swapped for a bare truthiness assert", "assertions-weakened" in kinds(f))
+
+code, f, _ = scenario(edit("vitest.config.ts", "coverage: { thresholds: { lines: 90 } }", "coverage: {}"))
+check("challenge: a threshold deleted outright", kinds(f) == ["threshold-removed"] and code == 1)
+
+code, f, _ = scenario(edit(".github/workflows/ci.yml", "      - run: npm test\n", "      - run: pytest || :\n"))
+check("challenge: a test command swallowed with || :", kinds(f) == ["test-command-softened"])
+
+code, f, _ = scenario(edit(".github/workflows/ci.yml", "      - run: npm test\n",
+                           "      - run: npm test\n      - run: rm -f .cache/lock || true\n"
+                           "      - uses: codecov/codecov-action@v4\n        continue-on-error: true\n"))
+check("challenge: || true and continue-on-error on steps that run no test stay clean", f == [] and code == 0)
+
+code, f, _ = scenario(lambda r: write(r, "src/latin.py", "") or open(os.path.join(r, "src/latin.py"), "wb").write(b'x = "caf\xe9"\n'))
+check("challenge: a non-UTF-8 byte in a changed file does not crash", code == 0)
+
+with tempfile.TemporaryDirectory() as root:
+    sh(root, "init", "-q", "-b", "main")
+    sh(root, "config", "user.email", "t@x")
+    sh(root, "config", "user.name", "t")
+    write(root, "a.txt", "a\n")
+    sh(root, "add", "-A")
+    sh(root, "commit", "-q", "-m", "a")
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        code = tamper_check.main(["--base", "main", "--project", root, "--allow", os.path.join(root, "nope")])
+    check("challenge: a missing allow file is exit 2, not a finding", code == 2)
+
+
+def delete_unicode_test(root):
+    on_base(root, {"tests/test_\u00e9.py": "def test_x():\n    assert 1 == 1\n"})
+    os.remove(os.path.join(root, "tests/test_\u00e9.py"))
+
+
+code, f, _ = scenario(delete_unicode_test)
+check("challenge: a deleted test with a non-ASCII name is seen", "test-deleted" in kinds(f))
+
+code, f, refused = scenario(edit("src/price.test.ts", "it('zero'", "it.skip('zero'"), allow="* * because\n")
+check("challenge: an allow line matching everything is refused", refused and code == 1)
 
 
 def base_moves_on(root):
@@ -241,6 +332,19 @@ with tempfile.TemporaryDirectory() as d:
     check("mutation: a missing report is exit 2, not a pass", code == 2)
 check("mutation: an empty run has no score rather than a perfect one",
       mutation_survivors.summarize({"files": {}})["score"] is None)
+with tempfile.TemporaryDirectory() as d:
+    def mrun(name, text, *extra):
+        p = os.path.join(d, name)
+        with open(p, "w") as fh:
+            fh.write(text)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return mutation_survivors.main([p, *extra])
+    check("challenge: an empty mutmut listing is unreadable, exit 2", mrun("e.txt", "", "--mutmut") == 2)
+    check("challenge: a Stryker JSON read as a mutmut listing is exit 2", mrun("s.txt", json.dumps(REPORT), "--mutmut") == 2)
+    check("challenge: an empty object is not a report, exit 2", mrun("o.json", "{}") == 2)
+    check("challenge: a list is not a report, exit 2 rather than a crash", mrun("l.json", "[]") == 2)
+check("challenge: caught by type check counts as killed",
+      mutation_survivors.summarize(mutation_survivors.from_mutmut("    a.x_f__mutmut_1: caught by type check\n"))["killed"] == 1)
 
 # The listing mutmut 3.10 printed for a real run, two weak tests on a fee rule.
 MUTMUT_RESULTS = """    fees.cancel.x_late_cancel_fee__mutmut_1: survived

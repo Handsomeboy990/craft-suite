@@ -4,7 +4,7 @@ description: Keeps a database schema fit for the features actually built. Before
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, database-design]
   outputs: [schema-review, migrations, schema-ledger, ledger-check-report]
 ---
@@ -107,17 +107,23 @@ applied migration is never edited: a mistake is fixed by a new migration.
 `ledger_check.py` fails when:
 
 - a migration added or changed since the branch left its base is cited by no
-  ledger entry;
-- a name an entry lists as removed is still used in the code (migrations and
-  the ledger are history, not use);
-- in production, an applied migration was edited, or a destructive migration's
-  entry has no `Expand` naming an earlier entry or no `Rows affected`;
+  ledger entry, Prisma, Alembic, Rails, Drizzle and plain SQL folders included;
+- a name an entry added in this change lists as removed is still used in the
+  code (migrations and the ledger are history, not use; backticks and a note in
+  parentheses are ignored; older entries are not re-checked against new code);
+- in production, an applied migration was edited, renamed or deleted, or a
+  destructive migration's entry has no `Expand` naming an earlier entry or no
+  `Rows affected` with a count;
 - the ledger is missing while migrations changed, or has no phase line.
 
 Exit status: 0 with no error, 1 with errors, 2 when git cannot answer. Run it
 in the pipeline on every pull request, on a checkout deep enough to hold the
 merge base. `test-integrity`'s tamper check reads destructive SQL too: pass it
 the same phase, `--db-phase production`.
+
+A removed name is searched as a word, so a common one such as `name` matches
+any use of that word: list the identifier the code actually used, such as
+`userName`, and read each hit rather than renaming the entry to silence it.
 
 ## 7. Prohibitions
 

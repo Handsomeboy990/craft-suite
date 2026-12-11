@@ -30,6 +30,7 @@ KILLED = {"Killed", "Timeout"}
 SURVIVED = {"Survived", "NoCoverage"}
 # mutmut 3 statuses, mapped onto the same two families.
 MUTMUT_STATUS = {"killed": "Killed", "timeout": "Timeout", "survived": "Survived",
+                 "caught by type check": "Killed",
                  "no tests": "NoCoverage", "suspicious": "Suspicious", "skipped": "Ignored",
                  "not checked": "Pending", "segfault": "RuntimeError"}
 MUTMUT_LINE = re.compile(r"^\s*(\S+):\s+([a-z][a-z ]*)\s*$")
@@ -105,7 +106,14 @@ def main(argv=None):
     except (OSError, ValueError) as e:
         print(f"mutation_survivors: cannot read {a.report}: {e}", file=sys.stderr)
         return 2
+    if not isinstance(report, dict) or not isinstance(report.get("files"), dict):
+        print(f"mutation_survivors: {a.report} is not a mutation report", file=sys.stderr)
+        return 2
     s = summarize(report)
+    if not s["counts"]:
+        print(f"mutation_survivors: no mutant found in {a.report}; nothing was read, nothing passes",
+              file=sys.stderr)
+        return 2
     print(json.dumps(s, indent=2) if a.json else to_markdown(s))
     return 1 if s["survivors"] else 0
 

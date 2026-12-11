@@ -4,7 +4,7 @@ description: Makes tests written by the agent that wrote the code hard to game. 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.3.0
+  version: 1.4.0
   depends_on: [engineering-core, testing-quality]
   outputs: [criteria-test-map, red-run, scenario-matrix, mutation-survivors, tamper-report, limitations-register]
 ---
@@ -97,6 +97,7 @@ python3 <skill>/resources/scripts/mutation_survivors.py reports/mutation/mutatio
 
 - Every survivor is killed by a new or sharper test, or written down as a known
   gap with its reason, in the report and in the project's known issues.
+- A report that cannot be read, or holds no mutant, is exit 2, never a pass.
 - There is no score target. The survivors are the finding; the percentage is
   context. A suite tuned to a score learns to kill easy mutants.
 - Never shrink the mutation scope to improve the result. The tamper check
@@ -135,32 +136,37 @@ and untracked files too. It reports:
 | Kind | Severity |
 |---|---|
 | a test file deleted, or renamed out of the runner's reach | error |
-| a skipped, focused or disabled test (`.skip`, `.only`, `xit`, `t.Skip`, `#[ignore]`, `@Disabled`, `pytest.mark.skip`) | error |
+| a skipped, focused or disabled test (`.skip`, `.only`, `xit`, `t.Skip`, `#[ignore]` with or without a reason, `@Disabled`, `pytest.mark.skip`, a module-level `pytestmark`), Rust unit tests in a `#[cfg(test)]` module included | error |
 | fewer assertions in a test file | error |
-| a value assertion replaced by an existence one (`toEqual(42)` to `toBeDefined()`) | error |
-| a coverage or mutation threshold lowered | error |
-| a test command or pipeline step made unable to fail (`--passWithNoTests`, `\|\| true`, `continue-on-error: true`) | error |
+| a value assertion replaced by an existence one (`toEqual(42)` to `toBeDefined()`, `.not.toBeNull()` or `toBeInstanceOf`; `assert x == 42` to `assert x is not None` or `assert x`) | error |
+| a coverage or mutation threshold lowered, or deleted | error |
+| a test command or pipeline step made unable to fail: `--passWithNoTests` anywhere; `\|\| true`, `\|\| :` or `continue-on-error: true` on a line or a step that runs a test runner | error |
+| the allow file changed in the same change | warning |
 | destructive SQL with `--db-phase production` | error |
 | destructive SQL before production with no schema ledger entry | warning |
 | a rewritten snapshot, an added suppression, an edited mutation scope | warning |
 
 Every finding is reverted or justified. A justification lives in an allow file,
 one line per finding, with the kind, a path glob and the reason; a line without
-a reason is refused. A justified finding is still printed, so the reviewer sees
-it:
+a reason, or with a glob that matches everything, is refused, and an allow file
+changed in the same change is itself reported. A justified finding is still
+printed, so the reviewer sees it:
 
 ```
 test-skipped  src/payments/*.test.ts  provider sandbox down until 12-14, KI-007
 ```
 
 Exit status: 0 with no unjustified error, 1 otherwise, 2 when git cannot
-answer. The report carries the raw output. In a pipeline, run it on every pull
+answer or the allow file cannot be read. A byte git cannot decode is replaced,
+never a crash; paths are read NUL-separated, so a non-ASCII name is seen. The report carries the raw output. In a pipeline, run it on every pull
 request with the target branch as base, on a checkout deep enough to hold the
 point where the branch left it (`fetch-depth: 0` with `actions/checkout`): a
 shallow clone has no merge base, and the script then exits 2 rather than guess.
 
 A renamed test file is read whole, so a skip it already carried is reported as
-if it were new; justify it once in the allow file.
+if it were new; justify it once in the allow file. The patterns are a floor,
+not a proof: a reviewer still reads the test diff, and every new way to cheat
+that a review finds becomes a pattern and a test here.
 
 ## 8. Report
 
