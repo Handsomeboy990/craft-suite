@@ -1,6 +1,6 @@
 # agents
 
-Forty-two specialised agent definitions for an agent runtime that supports
+Forty-four specialised agent definitions for an agent runtime that supports
 subagents, such as Claude Code.
 
 An agent here is a role with a narrow responsibility. It is thin by design:
@@ -19,7 +19,7 @@ Agent   who owns this piece of work, what they may touch, what they hand on
 Duplicating a skill's content into an agent produces two documents that drift.
 Every agent below references the skills it uses and never restates them.
 
-## The forty-two
+## The forty-four
 
 | Agent | Owns | Primary skills |
 |---|---|---|
@@ -58,6 +58,8 @@ Every agent below references the skills it uses and never restates them.
 | `stack-watcher` | releases, breaking changes and end-of-life for the exact stack a project runs, at project start and on a rhythm | tech-watch, dependency-selection |
 | `vulnerability-watcher` | security advisories against the exact versions a project runs, handed to the fixer | tech-watch, dependency-security |
 | `penetration-tester` | authorized offensive testing driven to bounded proofs, then re-tested after fixes | authorized-pentesting, vulnerability-assessment, security-testing |
+| `pentest-attacker` | the offensive half of the authorized pentest pair; every path found, each driven to a bounded proof | authorized-pentesting, security-testing |
+| `pentest-verifier` | the verifying half; reproduces every claimed proof independently before it is reported | authorized-pentesting, security-core |
 | `ci-cd-engineer` | the integration and delivery pipeline and the gates wired into it | ci-cd-pipelines, workflow-automation, deployment-engineering |
 | `design-director` | the whole design result held to one intentional, authentic identity | design-authenticity, design-system, ui-ux-engineering |
 | `delivery-manager` | the schedule and the deadline, pace kept without cutting a gate | delivery-planning, scope-and-change-control, task-complexity |
