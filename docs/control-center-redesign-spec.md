@@ -4,6 +4,10 @@ Date: 2026-10-22. Implements `docs/control-center-redesign-brief.md`, which the
 owner confirmed on 2026-10-22. Status: proposed, awaiting the owner's approval
 before any code.
 
+Amended 2026-12-11 by the owner: consumption is reported in tokens, never in a
+currency. Section 2.3 now defines the token measure; every cost figure in the
+screens below became a token figure, and the pricing section is dropped.
+
 ## 1. What the data says today
 
 Measured on this machine on 2026-10-22, from `~/.claude/projects`:
@@ -44,28 +48,19 @@ A dispatch's model is the model recorded in its subagent transcript. The model
 requested in the dispatch call is kept beside it as "requested"; "default" is
 shown only when the subagent transcript is missing.
 
-### 2.3 Cost
+### 2.3 Measure: tokens
 
-```
-pricing:
-  source: <URL of the provider's pricing page>
-  read_on: <date>
-  currency: USD
-  models:
-    <model id>:
-      input: <price per million tokens>
-      cache_write: <price per million tokens>
-      cache_read: <price per million tokens>
-      output: <price per million tokens>
-```
+No currency, no price table. Every figure is a token count, the four kinds kept
+apart: fresh input, cache write, cache read, output. Shares and rankings use
+work tokens, fresh input plus output, the same measure the sessions already
+use; cache writes and reads are shown beside it and never added in, because a
+long session rereads its cache on every turn and summing those reads would
+rank sessions by length rather than by work.
 
-A new section of `~/.claude/craft.config.yaml`, documented in
-`config/README.md`. It is pre-filled at implementation from the provider's
-official pricing page, read that day, with the URL and the date recorded. Cost
-is computed per record and token kind. A model absent from the section has no
-cost: its tokens are shown and the cost cell says "no price configured". The
-interface shows the price source and date wherever a cost appears. Nothing is
-ever estimated from a model's name.
+Each period the header offers (7, 30, 90 days, all) has its own totals and its
+breakdowns by project, model, agent and day, each summing to the totals by
+construction. A record with no date counts in all time only, and the number of
+such messages is shown.
 
 ### 2.4 Tier conformance
 
@@ -98,12 +93,12 @@ carries:
 ```
 what         the pattern, in one sentence
 where        sessions, projects, agents concerned, with links
-at stake     tokens, and cost when priced, that the pattern consumed
+at stake     the work tokens the pattern consumed, with its cache reads beside
 action       the change that removes it, naming the skill or setting
 evidence     the records that show it
 ```
 
-Findings are ranked by cost at stake when priced, tokens otherwise.
+Findings are ranked by work tokens at stake.
 
 ## 3. Screens
 
@@ -118,19 +113,19 @@ cell, not measurements.
 ```
 +-----------------------------------------------------------------------------------+
 | Consumption  last 30 days                                    refreshed 17:05      |
-| total cost  $ 1,234.56   output 35.6 M   cache read 25.6 B   cache write 0.71 B   |
-| fresh input 0.19 M       subagents: 41% of cost              price: <source, date>|
+| work 64.4 M   fresh input 0.19 M   output 35.6 M   cache read 25.6 B   write 0.7 B |
+| subagents: 41% of work                                                            |
 +------------------------------------------+----------------------------------------+
-| Cost per day, stacked by token kind      | Where it went                          |
-| (bars, 30 days, values on hover and in   | project      cost    share  sessions   |
+| Work per day, stacked by token kind      | Where it went                          |
+| (bars, 30 days, values on hover and in   | project      work    share  sessions   |
 |  a table below for keyboard and screen   | ...          ...     ...    ...        |
-|  readers)                                | agent        cost    share  dispatches |
+|  readers)                                | agent        work    share  dispatches |
 +------------------------------------------+----------------------------------------+
-| Findings, ranked by cost at stake                                                 |
+| Findings, ranked by work tokens at stake                                          |
 | # | finding                         | where          | at stake | action          |
-| 1 | repeated full-file reads        | 14 sessions    | $ 210    | ...token-opt... |
+| 1 | repeated full-file reads        | 14 sessions    | 2.1 M    | ...token-opt... |
 +-----------------------------------------------------------------------------------+
-| Heaviest sessions: date, project, duration, cost, output, main or with agents     |
+| Heaviest sessions: date, project, duration, work, output, main or with agents     |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -139,14 +134,14 @@ cell, not measurements.
 ```
 +-----------------------------------------------------------------------------------+
 | Models  last 30 days                                                              |
-| model            messages   output    cache read   cost     share of cost         |
+| model            messages   output    cache read   work     share of work         |
 +------------------------------------------+----------------------------------------+
 | Dispatches by agent                      | Tier conformance                       |
-| agent  n  real model(s)  requested  cost | checkable dispatches  n                |
+| agent  n  real model(s)  requested  work | checkable dispatches  n                |
 |                                          | below their floor     n  (list)        |
 |                                          | not checkable         n  (why)         |
 +------------------------------------------+----------------------------------------+
-| Same work, other model: for each agent, cost per dispatch by model where the      |
+| Same work, other model: for each agent, work per dispatch by model where the      |
 | agent ran on more than one model, measured, not projected                         |
 +-----------------------------------------------------------------------------------+
 ```
@@ -171,16 +166,16 @@ cell, not measurements.
 ```
 +-----------------------------------------------------------------------------------+
 | Projects  last 30 days                                                            |
-| project   last worked   sessions   active days   output   cost   agents   trend   |
+| project   last worked   sessions   active days   output   work   agents   trend   |
 +-----------------------------------------------------------------------------------+
-| Selected project: sessions over time, cost per day, its top findings              |
+| Selected project: sessions over time, work per day, its top findings              |
 +-----------------------------------------------------------------------------------+
 ```
 
 ### 3.5 Sources and privacy
 
-What each figure is read from, the files and counts read, the price section and
-its date, what is not readable and why, and the existing clear-derived-data
+What each figure is read from, the files and counts read, the measure and the
+undated records, what is not readable and why, and the existing clear-derived-data
 action. Nothing here is new data; it is the evidence behind the other four.
 
 ## 4. Design system
@@ -192,7 +187,7 @@ type         the system interface font for text; the system monospace,
              tabular figures, for every number; no web font, no download
 scale        12, 13, 14, 16, 20 px; numbers in tables right aligned
 colour       neutral greys for structure; one accent for interaction;
-             semantic colours only: warning (below floor, missing price),
+             semantic colours only: warning (below floor, undated records),
              saving (an action's gain); contrast at least 4.5:1 for text, both
              themes
 charts       inline SVG drawn by the page, each with a table twin
@@ -207,10 +202,10 @@ widths       designed for 1440, verified at 1024 and 1920
 - Reader: subagent records counted once and attributed to the right session,
   project, agent and model; per-kind token sums; real model over requested;
   orphan subagent transcripts; empty directories.
-- Cost: priced and unpriced models, a missing section, a malformed entry
-  refused, totals equal the sum of records.
+- Token accounting: period bounds, undated records, every breakdown summing
+  to the totals, the subagents' share, no currency anywhere.
 - Tier conformance: each rule kind, a missing `agent-tiers.md`.
-- Findings: each detector's tokens and cost at stake, ranking.
+- Findings: each detector's work tokens at stake, ranking.
 - Server and page: the existing checks, plus a browser pass at 1440 and 1024,
   light and dark, no console error, keyboard reach of every control.
 
@@ -219,7 +214,7 @@ widths       designed for 1440, verified at 1024 and 1920
 1. Reader: subagent consumption, per-kind tokens, real dispatch models, the
    suite's repository view, with tests. The current page keeps working and
    already shows corrected totals.
-2. Pricing section and cost computation, with tests and documentation.
+2. Token accounting by period, with tests and documentation.
 3. Advisor: findings with what is at stake and the action; score removed.
 4. The new page, the four screens and sources, and the terminal report.
 5. Documentation, both languages, and the redesign record.

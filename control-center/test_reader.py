@@ -760,6 +760,108 @@ check("drift: not comparable without a repository",
       reader.compare_installation({}, {"found": False}) == {"comparable": False})
 
 
+# Token accounting: a pure function over the cube, tested on a cube built by
+# hand so every expected figure is computed here, not read back.
+import datetime  # noqa: E402
+
+
+def _row(day, project, model, agent, i=0, cw=0, cr=0, o=0, m=1):
+    return {"day": day, "project": project, "model": model, "agent": agent,
+            "input": i, "cache_write": cw, "cache_read": cr, "output": o, "messages": m}
+
+
+TODAY = datetime.date(2026, 12, 11)
+acc_cube = [
+    _row("2026-12-11", "alpha", "claude-opus-5-5", None, i=100, cw=50, cr=9000, o=400, m=3),
+    _row("2026-12-05", "alpha", "claude-sonnet-5-5", "qa-engineer", i=20, cr=500, o=80, m=2),
+    _row("2026-12-05", "beta", "claude-opus-5-5", None, i=300, o=200, m=1),
+    _row("2026-11-12", "beta", "claude-haiku-5-5", "checkup", i=10, o=40, m=1),
+    _row("2026-11-11", "gamma", "claude-opus-5-5", None, i=1000, o=1000, m=4),
+    _row("2026-12-12", "alpha", "claude-opus-5-5", None, i=7, o=7, m=1),
+    _row(None, "beta", "claude-opus-5-5", None, i=5, o=5, m=2),
+]
+acc_sessions = [
+    {"id": "s1", "project": "alpha", "end": "2026-12-11T10:00:00", "work_tokens": 500, "agent_messages": 2},
+    {"id": "s2", "project": "beta", "end": "2026-12-05T09:00:00", "work_tokens": 500, "agent_messages": 0},
+    {"id": "s3", "project": "gamma", "end": "2026-11-11T09:00:00", "work_tokens": 2000, "agent_messages": 0},
+    {"id": "s4", "project": "beta", "end": None, "work_tokens": 9, "agent_messages": 0},
+]
+
+a7 = reader.token_accounting(acc_cube, acc_sessions, 7, TODAY)
+a30 = reader.token_accounting(acc_cube, acc_sessions, 30, TODAY)
+aall = reader.token_accounting(acc_cube, acc_sessions, None, TODAY)
+
+check("accounting: a 7 day period starts six days back and ends today",
+      a7["from"] == "2026-12-05" and a7["to"] == "2026-12-11")
+check("accounting: work is fresh input plus output, cache kept apart",
+      a7["work_total"] == 100 + 400 + 20 + 80 + 300 + 200
+      and a7["totals"]["cache_read"] == 9500 and a7["totals"]["cache_write"] == 50)
+check("accounting: a 30 day period keeps the 12th of November and drops the 11th",
+      a30["work_total"] == a7["work_total"] + 50 and a30["from"] == "2026-11-12")
+check("accounting: a day after today is outside every bounded period",
+      all(r["key"] != "2026-12-12" for r in a30["by_day"]))
+check("accounting: an undated row is counted in all time only, and reported",
+      a30["undated_messages"] == 2 and aall["undated_messages"] == 0
+      and aall["work_total"] == sum(r["input"] + r["output"] for r in acc_cube))
+for name, acc in (("7", a7), ("30", a30), ("all", aall)):
+    for dim in ("by_project", "by_model", "by_agent", "by_day"):
+        check(f"accounting {name}: {dim} sums to the totals",
+              sum(r["work"] for r in acc[dim]) == acc["work_total"]
+              and all(sum(r[k] for r in acc[dim]) == acc["totals"][k]
+                      for k in ("input", "cache_write", "cache_read", "output", "messages")))
+        check(f"accounting {name}: {dim} shares add up to one",
+              abs(sum(r["share"] for r in acc[dim]) - 1) < 0.001)
+check("accounting: groups are ranked by work, heaviest first",
+      [r["key"] for r in a30["by_project"]] == ["alpha", "beta"]
+      and a30["by_project"][0]["work"] == 600)
+check("accounting: days are in calendar order",
+      [r["key"] for r in a30["by_day"]] == ["2026-11-12", "2026-12-05", "2026-12-11"])
+check("accounting: the main session is the agent None",
+      {r["key"] for r in a7["by_agent"]} == {None, "qa-engineer"})
+check("accounting: the subagents' work and share",
+      a30["subagents"]["work"] == 100 + 50
+      and a30["subagents"]["share"] == round(150 / a30["work_total"], 4)
+      and a30["subagents"]["messages"] == 3)
+check("accounting: heaviest sessions are those ending in the period, heaviest first",
+      [s["id"] for s in a30["heaviest_sessions"]] == ["s1", "s2"]
+      and [s["id"] for s in aall["heaviest_sessions"]][:1] == ["s3"]
+      and len(aall["heaviest_sessions"]) == 4)
+after_dated = reader.token_accounting(
+    [_row("2026-12-10", "alpha", "m", None, i=1, o=1),
+     _row(None, "alpha", "m", None, i=50, o=50, m=4),
+     _row("not-a-day", "alpha", "m", None, i=60, o=60, m=5)], [], 7, TODAY)
+check("accounting: an undated row never borrows the day of the row before it",
+      after_dated["work_total"] == 2 and after_dated["undated_messages"] == 9)
+empty = reader.token_accounting([], [], 7, TODAY)
+check("accounting: an empty period has no share rather than a division by zero",
+      empty["work_total"] == 0 and empty["subagents"]["share"] is None
+      and empty["by_project"] == [])
+many = [{"id": f"m{i}", "project": "p", "end": "2026-12-10T00:00:00", "work_tokens": i} for i in range(25)]
+check("accounting: heaviest sessions are capped",
+      len(reader.token_accounting([], many, 7, TODAY)["heaviest_sessions"]) == reader.HEAVIEST_SESSIONS_MAX)
+periods = reader.accounting_by_period({"usage_cube": acc_cube, "sessions": acc_sessions}, TODAY)
+check("accounting: one entry per period the interface offers",
+      sorted(periods) == ["30", "7", "90", "all"] and periods["30"] == a30)
+check("accounting: no currency anywhere in the result",
+      not re.search(r"cost|price|usd|\$", json.dumps(periods), re.I))
+
+
+def build_report_fixture(root):
+    today = datetime.date.today().isoformat()
+    write_fixture(root, "proj", "s-rep", [
+        _assistant("s-rep", today + "T09:00:00Z",
+                   usage={"input_tokens": 1200, "output_tokens": 800,
+                          "cache_read_input_tokens": 3_000_000_000}),
+    ])
+
+
+report = capture_report(build_report_fixture)
+check("report: prints the 30 day work tokens",
+      "Last 30 days" in report and "work                2.0K" in report and "subagents" in report)
+check("report: billions are shown as B", "3.0B" in report)
+check("report: no currency in the report", "$" not in report and "USD" not in report)
+
+
 if __name__ == "__main__":
     print("%d passed, %d failed" % (PASS, FAIL))
     sys.exit(1 if FAIL else 0)
