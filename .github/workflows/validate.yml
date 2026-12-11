@@ -54,6 +54,7 @@ jobs:
           python3 control-center/advisor.py > /dev/null
           python3 control-center/test_advisor.py
           python3 control-center/test_reader.py
+          python3 engineering/dev-skills/test-integrity/resources/scripts/test_scripts.py
           python3 tests/check-app-js.py
 
       - name: Shell syntax
