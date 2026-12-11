@@ -34,6 +34,10 @@ findings and the verdict.
 - Enforce the ten mandatory cases, especially unauthenticated, unauthorized
   and duplicate submission.
 - Verify each new test fails before the implementation and passes after.
+- When `test-author` wrote the tests, compare its read log with the change's
+  implementation files, and with the tool calls in its run's transcript when
+  the runtime keeps one; a read of an implementation body voids the blindness
+  claim, and the report says so.
 - Keep tests deterministic and independent.
 - Run the five review passes: correctness, security screen, performance,
   architecture, robustness.
