@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 189 skills. One line each: what it does, and when to open it.
+Directory of the 190 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -17,6 +17,7 @@ contracts.
 | The API works and I do not trust it | `api-testing` |
 | I want the defects tests do not find | `exploratory-testing`, `bug-hunting` |
 | My suite is green and I do not trust it | `test-integrity` |
+| Someone else must audit this code without me | `living-docs` |
 | Someone asked whether it is accessible | `accessibility-testing` |
 | I have an accessibility audit full of findings to fix | `accessibility-remediation` |
 | I am authorised to test the security of a running system | `security-testing` |
@@ -180,9 +181,9 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 92 skills
+## engineering, 93 skills
 
-### dev-skills, 64
+### dev-skills, 65
 
 | Skill | What it does |
 |---|---|
@@ -214,6 +215,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `code-review-protocol` | senior review that finds defects and fixes them |
 | `adversarial-review` | a challenger attacks a result or a decision until it is defended with evidence or conceded |
 | `technical-documentation` | documentation living in the codebase |
+| `living-docs` | package map, class and flow diagrams, known issues, checked against the code |
 | `project-continuity` | leaves the project resumable by someone else |
 | `git-workflow` | identity, atomic commits, delegation boundaries, pull requests |
 | `release-readiness` | nine gates, then a go or no go verdict |
