@@ -49,18 +49,13 @@ python3 control-center/reader.py --json   # the full data as JSON
 
 ## Sections
 
-| Tab | Purpose |
+| Screen | Purpose |
 |---|---|
-| Dashboard | the four token components, sessions, cache reuse |
-| Sessions | a filterable, searchable table; a row opens a detail view with per-session evidence and optimization findings |
-| Analytics | fresh input, output and messages per day, with a date range |
-| Optimization | the Token Optimization Advisor: findings ranked by tokens at stake, recurring patterns, per-session findings and the methodology |
-| Usage | tool calls and explicit skill invocations |
-| Projects | work tokens grouped by project |
-| Skills | installed skills by category, and the agents |
-| Agents | agent-dispatch telemetry: how often a subagent was dispatched and under which model, from the transcripts, with a measured zero when the layer was not exercised |
-| System health | what the Control Center can see on this machine |
-| Privacy | what is read, and what the tool keeps (nothing of its own) |
+| Consumption | reduce consumption: tokens by kind, the subagents' share, work per day, by project and agent, findings ranked by tokens at stake with their action, the heaviest sessions |
+| Models | choose models: real models per session and agent, tier conformance against `agent-tiers.md`, the same agent's work per dispatch on each model |
+| Suite | clean the suite: the installation against the repository, the inventory with origin, state and use, what was not used in 90 days |
+| Projects | follow projects: last work, sessions, active days, work, agents' share, a project's days and findings |
+| Sources and privacy | what each figure is read from, the measures, and the privacy statement |
 
 ## Token accounting
 
@@ -109,9 +104,9 @@ skill that holds the method, such as `token-optimization`, `task-complexity`,
 `model-routing` or `codebase-mapping`. The command line prints the patterns
 in `--report`.
 
-The current page still has a place for the score, which now reads as not
-available; the page that replaces it is step 4 of the redesign, phase 13 of
-`docs/ROADMAP.md`.
+Every screen reads the period chosen in the header, 7, 30 or 90 days or all
+recorded time, except where a panel says it covers all time. The page is in
+English and French, light and dark, and every chart has a table twin.
 
 ## Reports and export
 
