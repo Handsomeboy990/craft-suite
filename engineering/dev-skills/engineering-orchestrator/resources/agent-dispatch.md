@@ -40,7 +40,7 @@ any behaviour change and `final-verifier` before done.
 | DEBUGGING | the owning implementer of the defect's surface | `principal-engineer` when the defect crosses surfaces |
 | PERFORMANCE | `performance-engineer`, with a measurement only | the owning implementer for the fix |
 | UI_UX | `ui-ux-engineer`; `design-director` when design is owned across a product | `frontend-engineer`, `design-research`, `design-verification` |
-| TESTING | `qa-engineer` | `playwright-engineer` for a browser surface |
+| TESTING | `qa-engineer` | `test-author` before the implementation, `playwright-engineer` for a browser surface |
 | BROWSER_AUTOMATION | `playwright-engineer` | `qa-engineer` for the gate |
 | DOCUMENTATION | `documentation-engineer` | `source-of-truth` when docs and code may disagree |
 | GIT | `pr-author` | `pr-reviewer`, never the author |

@@ -4,7 +4,7 @@ description: Makes tests written by the agent that wrote the code hard to game. 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, testing-quality]
   outputs: [criteria-test-map, red-run, scenario-matrix, mutation-survivors, tamper-report, limitations-register]
 ---
@@ -45,7 +45,9 @@ criteria and its public interface only: the route, the request and response
 shapes, the function signature, the existing fixtures. When the runtime can
 dispatch a separate agent, that agent writes them without reading the
 implementation; otherwise they are written before any implementation file is
-opened, and the report says which of the two happened.
+opened, and the report says which of the two happened. The `test-author`
+agent is that separate author: it returns its red run, its scenario decisions
+and the log of every file it opened, so its blindness can be checked.
 
 Each criterion maps to at least one test, and the test's name carries the
 criterion's id, so the map can be read back from the runner's output:

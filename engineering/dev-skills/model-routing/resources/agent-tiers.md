@@ -72,6 +72,7 @@ gated by a pass classified LOW. An independent gate is held by
 | Agent | Tier rule |
 |---|---|
 | `qa-engineer` | lead for a campaign; for a gate, table on the gate slice, which carries the change's driving risk signal |
+| `test-author` | table, on the slice whose criteria it turns into tests, which carries the change's driving risk signal |
 | `playwright-engineer` | table, on the journey slice, which carries the change's driving risk signal |
 
 ### Security

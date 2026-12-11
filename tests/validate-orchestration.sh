@@ -57,7 +57,7 @@ site-template-engineer
 incident-responder compliance-verifier design-verification web-auditor pr-author pr-reviewer design-research
 source-of-truth checkup final-verifier researcher devils-advocate decision-challenger stack-watcher vulnerability-watcher
 penetration-tester pentest-attacker pentest-verifier reverse-engineer ci-cd-engineer design-director delivery-manager data-collection-engineer
-codebase-cartographer community-manager llm-engineer video-producer motion-designer"
+codebase-cartographer community-manager llm-engineer video-producer motion-designer test-author"
 
 fail() {
   printf 'ERROR   %s\n' "$1"

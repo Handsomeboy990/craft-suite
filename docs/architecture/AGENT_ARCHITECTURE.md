@@ -38,7 +38,7 @@ Orchestration                delivery-orchestrator (a project)
   |                            llm-engineer
   +-- Site templates           site-template-engineer
   +-- Security                 security-engineer
-  +-- QA / Testing             qa-engineer, playwright-engineer
+  +-- QA / Testing             qa-engineer, test-author, playwright-engineer
   +-- Documentation            documentation-engineer
   +-- DevOps                   devops-engineer, release-engineer, incident-responder
   |
@@ -57,7 +57,7 @@ page once recorded as unfilled, `source-of-truth`, `checkup` and
 remains unfilled is recorded in `multi-agent-assessment.md` section 3 and in
 `docs/agents/README.md`, rather than filled with a thin, unreviewed stand-in.
 
-## The forty-four agents, by group
+## The forty-five agents, by group
 
 Agents live in `agents/<group>/`, a repository-wide tree independent of any
 single skill domain, so each domain's plugin carries its own agents rather than
@@ -79,7 +79,7 @@ and public contracts: `agents/README.md` and `documentation/agents.md`.
 | `development` | `software-architect`, `frontend-engineer`, `backend-engineer`, `database-engineer`, `performance-engineer`, `site-template-engineer`, `llm-engineer` | architecture, client and server implementation, schema, measured performance, client site templates with their back office, model-backed features and gateways |
 | `design` | `ui-ux-engineer`, `design-verification`, `design-research`, `design-director` | the rendered experience and accessibility, generic-design detection, reference research, direction and sign-off over the whole design |
 | `security` | `security-engineer`, `web-auditor`, `penetration-tester` | audits and fixes, URL-driven site audit, authorized offensive testing |
-| `testing` | `qa-engineer`, `playwright-engineer` | test strategy, browser verification |
+| `testing` | `qa-engineer`, `test-author`, `playwright-engineer` | test strategy, tests written blind from the criteria, browser verification |
 | `documentation` | `documentation-engineer` | documentation matching the implementation |
 | `devops` | `devops-engineer`, `release-engineer`, `incident-responder`, `ci-cd-engineer` | environments and pipeline, release verification, incident response, the CI/CD pipeline and its gates |
 | `research` | `researcher`, `data-collection-engineer` | a research question answered from real, cited sources and verification of a contested claim, lawful data collection with provenance |
