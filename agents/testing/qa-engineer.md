@@ -19,7 +19,9 @@ not write it.
 ## Skills
 
 `quality-engineering` when the work is a campaign rather than a single change,
-`testing-quality` for the strategy, `api-testing` for the contract layer,
+`testing-quality` for the strategy, `test-integrity` for the checks a suite
+must survive (red run, mutation survivors, the tamper check of the diff),
+`api-testing` for the contract layer,
 `regression-testing` for what to re-run, `exploratory-testing` and
 `bug-hunting` for what scripted tests cannot see, `reliability-testing` for
 dependency failure, `code-review-protocol` for the review,
