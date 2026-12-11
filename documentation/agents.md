@@ -1,6 +1,6 @@
 # Agents
 
-Thirty-seven agent definitions, for a runtime that supports subagents.
+Forty-four agent definitions, for a runtime that supports subagents.
 
 This document explains the difference between a skill, an agent and
 orchestration, and gives the public contract of each agent. The definitions
@@ -51,6 +51,8 @@ sequence. `tests/validate-counts.sh` fails when the two disagree on the count.
 | `source-of-truth` | the canonical facts, docs reconciled against the code | documentation and code may have diverged | `documentation-engineer`, then the orchestrator |
 | `checkup` | the pre-intervention map: architecture, debt, risk | before anyone changes an unfamiliar codebase | `principal-engineer` or `delivery-orchestrator` |
 | `final-verifier` | the independent final gate that trusts no previous agent | every other gate claims to have passed | the owning agent per failure, then the orchestrator |
+| `devils-advocate` | the challenge of a result or a claim, by concrete failing scenarios | a result is about to be accepted as done | the authoring agent per conceded challenge, `decision-challenger`, the human on an open blocker |
+| `decision-challenger` | the challenge of a decision or a verdict, by its rejected alternative and its cost | a choice or a done verdict is about to be committed to | the decision's owner, `devils-advocate`, the human on an open blocker |
 | `principal-engineer` | one multi surface request and its gates | a request larger than one task | the specialist agents |
 | `requirements-analyst` | requirements into a specification | the brief | `software-architect` |
 | `pr-author` | packaging verified work into a pull request | the work is complete and validated | `pr-reviewer` |
@@ -63,6 +65,7 @@ sequence. `tests/validate-counts.sh` fails when the two disagree on the count.
 | `database-engineer` | schema, migrations, query quality | approved architecture | `backend-engineer` |
 | `security-engineer` | audit and fix | implementation | `qa-engineer` |
 | `web-auditor` | auditing a live site from its URL | a URL, and authorization for anything active | `security-engineer`, then `compliance-verifier` |
+| `reverse-engineer` | how an owned or authorized artifact behaves without its source | an artifact, and the entitlement or written authorization | `security-engineer` for a weakness, the implementing engineer for an original build |
 | `qa-engineer` | test strategy and the quality gate | implementation | `release-engineer` |
 | `playwright-engineer` | browser verification | a working interface | `qa-engineer` |
 | `ui-ux-engineer` | the rendered experience | requirements | `frontend-engineer` |
@@ -75,7 +78,11 @@ sequence. `tests/validate-counts.sh` fails when the two disagree on the count.
 | `incident-responder` | a degraded production system | an alert or a report | `debugging`, `qa-engineer`, the action items |
 | `researcher` | a research question, and verification of a contested claim | a question, in or out of a delivery | the requester or the orchestrator, `report-writing` for a delivered document |
 | `data-collection-engineer` | lawful, provenanced data collection from external sources | data is needed from the web | `researcher`, then the build agents |
+| `stack-watcher` | the releases and breaking changes of the exact stack in use | project start, then a rhythm the working agreement sets | the implementing engineer, `migration-engineering`, `vulnerability-watcher` for a security release |
+| `vulnerability-watcher` | the advisories that affect the exact versions in use | project start, then a rhythm the working agreement sets | the fixer per applicable advisory, `stack-watcher` when the fix is a version bump |
 | `penetration-tester` | authorized offensive testing driven to bounded proofs | a target and written, in-scope authorization | `security-engineer` per finding, then re-test |
+| `pentest-attacker` | the offensive half of the authorized pentest pair, every path driven to a bounded proof | a target and written, in-scope authorization | `pentest-verifier` for every proof, then the fixer |
+| `pentest-verifier` | the independent reproduction of every claimed proof, within the same scope | the attacker's claimed proofs | `pentest-attacker` to re-prove, `security-engineer` and the fixer for verified findings |
 | `ci-cd-engineer` | the integration and delivery pipeline and its gates | a repository and its target environments | `qa-engineer`, `release-engineer` |
 | `design-director` | direction and sign-off over the whole design | a product that must read as designed, not generic, or that has no identity yet (`brand-identity`) | `design-research`, `ui-ux-engineer`, `design-verification` |
 | `delivery-manager` | the schedule and the deadline, without trading a gate | a project with a deadline to hold | `delivery-orchestrator` |
