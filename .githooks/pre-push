@@ -66,38 +66,40 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       ;;
   esac
 
-  # Range of commits about to be pushed. A new branch has no remote counterpart,
-  # so the range is everything this push adds that no origin branch already
-  # holds. Scanning shared history instead would refuse a push because of a
-  # commit somebody else already merged, which the author of this push cannot
-  # fix without rewriting a protected branch.
-  if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-    if [ -n "$(git for-each-ref --count=1 --format='%(refname)' refs/remotes/origin 2>/dev/null)" ]; then
-      range="$local_sha --not --remotes=origin"
-      limit=""
-    else
-      range="$local_sha"
-      limit="--max-count=50"
-    fi
+  # Commits this push adds that no origin branch already holds, whether the
+  # branch is new or rewritten. Scanning shared history instead would refuse a
+  # push because of a commit somebody else already merged, which the author of
+  # this push cannot fix without rewriting a protected branch. The arguments
+  # live in an array: passed as one quoted string, git log failed, the error
+  # went to /dev/null, and the check passed without reading a single commit.
+  if [ -n "$(git for-each-ref --count=1 --format='%(refname)' refs/remotes/origin 2>/dev/null)" ]; then
+    range=("$local_sha" --not --remotes=origin)
+  elif [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+    range=(--max-count=50 "$local_sha")
   else
-    range="$remote_sha..$local_sha"
-    limit=""
+    range=("$remote_sha..$local_sha")
   fi
 
-  if git log $limit --format='%an%n%ae%n%s%n%b' "$range" 2>/dev/null \
+  if ! git log --format=%H "${range[@]}" >/dev/null 2>&1; then
+    fail "could not list the commits of $branch to check them."
+    status=1
+    continue
+  fi
+
+  if git log --format='%an%n%ae%n%s%n%b' "${range[@]}" 2>/dev/null \
      | strip_paths | grep -qiE "$forbidden"; then
     fail "a commit in $branch attributes the work to a tool.
 
   Find it:
-    git log --format='%h %an <%ae> %s' $range
-    git log --format='%h %b' $range | grep -i co-authored
+    git log --format='%h %an <%ae> %s' ${range[*]}
+    git log --format='%h %b' ${range[*]} | grep -i co-authored
 
   Amend or rebase it out before pushing. The author of a commit is a person."
     status=1
   fi
 
   # An empty author is worse than a wrong one: it cannot be traced at all.
-  if git log $limit --format='%an|%ae' "$range" 2>/dev/null \
+  if git log --format='%an|%ae' "${range[@]}" 2>/dev/null \
      | grep -qE '^\||\|$'; then
     fail "a commit in $branch has an empty author name or email.
 
