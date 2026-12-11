@@ -248,6 +248,16 @@ def _usage_kinds(usage):
             num("cache_read_input_tokens"), num("output_tokens"))
 
 
+def _result_chars(content):
+    """The size of a tool result in characters, whatever its shape. Only the
+    length is kept; the text itself is never stored."""
+    if isinstance(content, str):
+        return len(content)
+    if isinstance(content, list):
+        return sum(len(b.get("text", "")) for b in content if isinstance(b, dict))
+    return 0
+
+
 def _subagent_meta(transcript_path):
     """(agent type, requested model) from a subagent transcript's meta file.
 
@@ -382,6 +392,13 @@ def read_transcripts():
                         "bash_signatures": Counter(),
                         "bash_count": 0,
                         "output_tokens_per_msg": [],
+                        # Sizes only, never content: the characters a tool
+                        # returned, per read file and per command shape, and
+                        # the characters of each edit's input, per file. They
+                        # put a measured size on a repeated pattern.
+                        "pending_tools": {},
+                        "result_chars": defaultdict(list),
+                        "edit_chars": defaultdict(list),
                         # Agent dispatch evidence for this session alone,
                         # mirroring the run's own totals above.
                         "agent_dispatch_total": 0,
@@ -414,6 +431,14 @@ def read_transcripts():
 
                 if rtype == "user":
                     totals["user_messages"] += 1
+                    if sid:
+                        pending = sessions[sid]["pending_tools"]
+                        content = (rec.get("message") or {}).get("content")
+                        for blk in content if isinstance(content, list) else []:
+                            if isinstance(blk, dict) and blk.get("type") == "tool_result":
+                                key = pending.pop(blk.get("tool_use_id"), None)
+                                if key:
+                                    sessions[sid]["result_chars"][key].append(_result_chars(blk.get("content")))
                     if day:
                         per_day[day]["messages"] += 0  # user turns not counted as cost
                 elif rtype == "assistant":
@@ -461,11 +486,18 @@ def read_transcripts():
                                 # edit churn and command repetition.
                                 if tname in ("Read", "NotebookEdit") and inp.get("file_path"):
                                     s["files_read"][str(inp["file_path"])] += 1
+                                    if blk.get("id"):
+                                        s["pending_tools"][blk["id"]] = ("read", str(inp["file_path"]))
                                 elif tname in ("Edit", "Write") and inp.get("file_path"):
                                     s["files_edited"][str(inp["file_path"])] += 1
+                                    s["edit_chars"][str(inp["file_path"])].append(
+                                        sum(len(str(v)) for k, v in inp.items() if k != "file_path"))
                                 elif tname == "Bash" and inp.get("command"):
                                     s["bash_count"] += 1
-                                    s["bash_signatures"][_bash_signature(str(inp["command"]))] += 1
+                                    sig = _bash_signature(str(inp["command"]))
+                                    s["bash_signatures"][sig] += 1
+                                    if blk.get("id"):
+                                        s["pending_tools"][blk["id"]] = ("bash", sig)
                             if tname == "Skill":
                                 sname = inp.get("skill")
                                 if sname:
@@ -647,6 +679,16 @@ def read_transcripts():
                     {"signature": sig, "count": c}
                     for sig, c in bash_sigs.most_common(5) if c >= 5
                 ],
+                # Characters beyond the first occurrence, for exactly the
+                # files and commands the repetition lists above name. Sizes of
+                # what was returned or written, never the text.
+                "reread_chars": sum(sum(s["result_chars"].get(("read", f), [])[1:])
+                                    for f, c in reads.items() if c >= 3),
+                "repeated_bash_chars": sum(sum(s["result_chars"].get(("bash", sig), [])[1:])
+                                           for sig, c in bash_sigs.items() if c >= 5),
+                "churn_chars": sum(sum(s["edit_chars"].get(f, [])[1:])
+                                   for f, c in edits.items() if c >= 4),
+                "large_output_tokens": sum(v for v in out_msgs if v >= LARGE_OUTPUT_TOKENS),
                 "output_max": max(out_msgs) if out_msgs else 0,
                 "output_median": _median(out_msgs),
                 "large_outputs": sum(1 for v in out_msgs if v >= LARGE_OUTPUT_TOKENS),
@@ -1167,13 +1209,14 @@ def print_report():
             import advisor as _advisor
             adv = _advisor.analyze(data)
             if adv.get("available"):
-                score = adv.get("score")
-                print("Optimization score    "
-                      + (f"{score} / 100" if score is not None else "not available"))
-                print(f"  findings            {adv.get('findings_total', 0)}"
-                      f" across {adv.get('sessions_analysed', 0)} sessions")
+                print(f"Findings              {adv.get('findings_total', 0)}"
+                      f" across {adv.get('sessions_analysed', 0)} sessions,"
+                      f" ranked by tokens at stake")
                 for pat in adv.get("patterns", [])[:6]:
-                    print(f"  {pat['category']:<26} {pat['count']}")
+                    skill = (pat.get("action") or {}).get("skill") or "-"
+                    print(f"  {pat['category']:<30} {pat['count']:>4}"
+                          f"  {_fmt(pat.get('tokens_at_stake', 0)):>8}"
+                          f"  {pat.get('basis', ''):<11}  {skill}")
                 print(line)
         except Exception:  # noqa: BLE001  the report is useful without it
             pass
