@@ -231,14 +231,14 @@ Ce que chaque portée doit afficher, les deux skills communs déjà comptés :
 |---|---|---|
 | `--writing` | 44 | 0 |
 | `--documents` | 11 | 1 |
-| `--dev` | 94 | 33 |
+| `--dev` | 95 | 33 |
 | `--security` | 21 | 6 |
 | `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 189 | 45 |
+| `--all` | 190 | 45 |
 | `--agents` | 0 | 45 |
 
 `~/.claude/skills` est partagé. Il contient tous vos skills, pas seulement ceux

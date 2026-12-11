@@ -106,7 +106,7 @@ write dispatch, whatever this column says.
 | `performance-engineering`, `caching-strategy` | `performance-engineer` | read for the baseline, write for the fix |
 | `code-review-protocol` | `qa-engineer` for the task gate, `pr-reviewer` on the pull request | read |
 | `adversarial-review` | `devils-advocate` contests a result or claim, `decision-challenger` a decision or verdict; on demand, never reviewing their own work | read |
-| `technical-documentation` | `documentation-engineer` | write |
+| `technical-documentation`, `living-docs` | `documentation-engineer` | write |
 | `tech-watch` | `stack-watcher` for releases and breaking changes, `vulnerability-watcher` for advisories against installed versions; at project start and on a rhythm | read, findings handed over |
 | `project-continuity` | the wave's named integrator: the note is a hot file | write, serial |
 | `git-workflow` | each write dispatch commits on its own branch; `pr-author` opens the pull request | write |

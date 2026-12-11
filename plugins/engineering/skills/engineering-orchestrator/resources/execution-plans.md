@@ -146,7 +146,7 @@ plan: project-exploration -> playwright-automation -> testing-quality -> test-in
 ## DOCUMENTATION
 
 category: DOCUMENTATION
-plan: project-exploration -> technical-documentation -> code-review-protocol -> project-continuity -> git-workflow
+plan: project-exploration -> technical-documentation -> living-docs -> code-review-protocol -> project-continuity -> git-workflow
 
 Documentation is reviewed against the implementation it describes, which is
 why the review step stays.
@@ -167,7 +167,7 @@ plan: project-exploration -> testing-quality -> test-integrity -> regression-tes
 ## REFACTORING
 
 category: REFACTORING
-plan: project-exploration -> technical-debt -> testing-quality -> test-integrity -> refactoring -> regression-testing -> code-review-protocol -> performance-engineering -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> technical-debt -> testing-quality -> test-integrity -> refactoring -> regression-testing -> code-review-protocol -> performance-engineering -> technical-documentation -> living-docs -> project-continuity -> git-workflow
 
 Tests come before the refactor, as the behaviour contract that must not move.
 A refactor with no covering test is a rewrite in disguise.
@@ -210,7 +210,7 @@ since a failure there makes the browser results uninterpretable.
 ## MIGRATION
 
 category: MIGRATION
-plan: project-exploration -> legacy-code -> migration-engineering -> database-design -> backend-engineering -> testing-quality -> test-integrity -> database-operations -> regression-testing -> decision-records -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> legacy-code -> migration-engineering -> database-design -> backend-engineering -> testing-quality -> test-integrity -> database-operations -> regression-testing -> decision-records -> code-review-protocol -> technical-documentation -> living-docs -> project-continuity -> git-workflow
 
 `legacy-code` is dropped when the source system is well covered.
 `database-design` and `database-operations` are dropped for a migration that
@@ -219,7 +219,7 @@ does not move data.
 ## LEGACY
 
 category: LEGACY
-plan: project-exploration -> codebase-mapping -> legacy-code -> debugging -> testing-quality -> test-integrity -> refactoring -> technical-debt -> regression-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> codebase-mapping -> legacy-code -> debugging -> testing-quality -> test-integrity -> refactoring -> technical-debt -> regression-testing -> code-review-protocol -> technical-documentation -> living-docs -> project-continuity -> git-workflow
 
 Characterization tests come before any structural change, which is why
 `testing-quality` precedes `refactoring` here.

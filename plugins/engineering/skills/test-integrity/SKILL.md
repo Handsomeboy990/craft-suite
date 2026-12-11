@@ -4,7 +4,7 @@ description: Makes tests written by the agent that wrote the code hard to game. 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.1.0
+  version: 1.2.0
   depends_on: [engineering-core, testing-quality]
   outputs: [criteria-test-map, red-run, scenario-matrix, mutation-survivors, tamper-report, limitations-register]
 ---
@@ -221,5 +221,6 @@ error, or a survivor dropped without a word.
 - Lateral: `code-review-protocol`, which reads this report and reruns the
   tamper check; `adversarial-review` when a survivor or a rejection is
   disputed; `database-operations` for the destructive SQL the check flags.
-- Downstream: `test-reporting`, `release-readiness`, `project-continuity`
+- Downstream: `living-docs`, which keeps and checks the known issues register,
+  `test-reporting`, `release-readiness`, `project-continuity`
   for the limitations that stay open.
