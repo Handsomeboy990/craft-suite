@@ -6,1441 +6,671 @@
 <title>Control Center</title>
 <style>
   :root {
-    --bg: #f5f6f8;
-    --panel: #ffffff;
-    --panel-2: #eef1f5;
-    --panel-3: #e6eaf0;
-    --border: #dfe3ea;
-    --border-strong: #c8cfda;
-    --text: #171a1f;
-    --text-2: #3d434d;
-    --muted: #5c6572;
-    --accent: #2f6feb;
-    --accent-2: #1b5fd9;
-    --accent-soft: #dce8ff;
-    --good: #1a9d5f;
-    --good-soft: #d6f2e3;
-    --warn: #a9760c;
-    --warn-soft: #fbecd0;
-    --bad: #c73d31;
-    --bad-soft: #fbe0dc;
-    --info: #4a5568;
-    --bar: #2f6feb;
-    --bar-2: #7aa5f2;
-    --bar-3: #9db8ee;
-    --grid: #e9edf3;
-    --shadow-sm: 0 1px 2px rgba(20, 24, 33, 0.06);
-    --shadow: 0 1px 3px rgba(20, 24, 33, 0.09), 0 1px 2px rgba(20, 24, 33, 0.05);
-    --shadow-lg: 0 10px 30px rgba(20, 24, 33, 0.16);
-    --radius: 11px;
-    --radius-sm: 7px;
+    --bg: #f4f5f7; --panel: #ffffff; --sunk: #eef0f3; --rule: #dde1e7; --rule-strong: #c3cad4;
+    --text: #15181d; --text-2: #3b414b; --muted: #59616d;
+    --accent: #1f5fd1; --accent-soft: #e3ecfb;
+    --warn: #8a5a00; --warn-bg: #fdf1d8; --saving: #136c44; --saving-bg: #def3e8;
+    --k-input: #1f5fd1; --k-output: #7ea4e6;
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --sev-critical: #c73d31;
-    --sev-high: #d1662a;
-    --sev-medium: #a9760c;
-    --sev-low: #2f6feb;
-    --sev-informational: #5c6572;
-    --t-fast: 120ms;
-    --t-med: 220ms;
-    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    color-scheme: light;
   }
-  :root[data-theme="dark"], :root.dark {
-    --bg: #12151a;
-    --panel: #1a1e25;
-    --panel-2: #222732;
-    --panel-3: #2a3040;
-    --border: #2b313c;
-    --border-strong: #3a4150;
-    --text: #e9ebef;
-    --text-2: #c3c8d1;
-    --muted: #9aa4b2;
-    --accent: #5b8cff;
-    --accent-2: #6f9bff;
-    --accent-soft: #22314f;
-    --good: #45c489;
-    --good-soft: #17352a;
-    --warn: #e0ad4a;
-    --warn-soft: #3a2f16;
-    --bad: #ea6a5c;
-    --bad-soft: #3a1f1c;
-    --info: #9aa4b2;
-    --bar: #5b8cff;
-    --bar-2: #3a5488;
-    --bar-3: #2c3f66;
-    --grid: #262c37;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
-    --shadow-lg: 0 12px 34px rgba(0, 0, 0, 0.55);
-    --sev-critical: #ea6a5c;
-    --sev-high: #e08a4a;
-    --sev-medium: #e0ad4a;
-    --sev-low: #5b8cff;
-    --sev-informational: #9aa4b2;
+  :root[data-theme="dark"] {
+    --bg: #111418; --panel: #181c21; --sunk: #1f242b; --rule: #2b313a; --rule-strong: #3b434e;
+    --text: #e8ebef; --text-2: #c4cad3; --muted: #9aa3ae;
+    --accent: #7aa7ff; --accent-soft: #1d2b45;
+    --warn: #f0be5b; --warn-bg: #3a2c10; --saving: #6fd3a2; --saving-bg: #12352a;
+    --k-input: #7aa7ff; --k-output: #3f6fc4;
+    color-scheme: dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #12151a;
-      --panel: #1a1e25;
-      --panel-2: #222732;
-      --panel-3: #2a3040;
-      --border: #2b313c;
-      --border-strong: #3a4150;
-      --text: #e9ebef;
-      --text-2: #c3c8d1;
-      --muted: #9aa4b2;
-      --accent: #5b8cff;
-      --accent-2: #6f9bff;
-      --accent-soft: #22314f;
-      --good: #45c489;
-      --good-soft: #17352a;
-      --warn: #e0ad4a;
-      --warn-soft: #3a2f16;
-      --bad: #ea6a5c;
-      --bad-soft: #3a1f1c;
-      --info: #9aa4b2;
-      --bar: #5b8cff;
-      --bar-2: #3a5488;
-      --bar-3: #2c3f66;
-      --grid: #262c37;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
-      --shadow-lg: 0 12px 34px rgba(0, 0, 0, 0.55);
-      --sev-critical: #ea6a5c;
-      --sev-high: #e08a4a;
-      --sev-medium: #e0ad4a;
-      --sev-low: #5b8cff;
-      --sev-informational: #9aa4b2;
-    }
-  }
-
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: var(--sans); font-size: 15px; line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    transition: background var(--t-med) var(--ease), color var(--t-med) var(--ease);
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1, h2, h3 { margin: 0; }
-  .visually-hidden {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-
-  header.top {
-    position: sticky; top: 0; z-index: 30;
-    background: var(--panel); border-bottom: 1px solid var(--border);
-    padding: 12px 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  }
-  header.top .brand { display: flex; align-items: baseline; gap: 10px; }
-  header.top h1 { font-size: 16px; font-weight: 660; letter-spacing: -0.01em; }
-  header.top .sub { color: var(--muted); font-size: 12.5px; }
-  header.top .spacer { flex: 1; }
-  header.top .stamp { color: var(--muted); font-size: 11.5px; font-family: var(--mono); }
-  .ctrl {
-    appearance: none; border: 1px solid var(--border-strong); background: var(--panel-2);
-    color: var(--text-2); font: inherit; font-size: 12.5px; padding: 6px 11px;
-    border-radius: var(--radius-sm); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
-  }
-  .ctrl:hover { border-color: var(--accent); color: var(--accent); }
-  .ctrl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .ctrl svg { width: 15px; height: 15px; }
-
-  nav.tabs {
-    display: flex; gap: 2px; flex-wrap: wrap; padding: 6px 16px 0;
-    background: var(--panel); border-bottom: 1px solid var(--border);
-    position: sticky; top: 52px; z-index: 29;
-  }
-  nav.tabs button {
-    appearance: none; border: 0; background: transparent; color: var(--muted);
-    font: inherit; font-size: 13.5px; padding: 9px 13px; cursor: pointer;
-    border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
-    transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast);
-  }
-  nav.tabs button:hover { color: var(--text); background: var(--panel-2); }
-  nav.tabs button[aria-selected="true"] {
-    color: var(--accent); border-bottom-color: var(--accent); font-weight: 620;
-  }
-  nav.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-
-  main { padding: 22px; max-width: 1220px; margin: 0 auto; }
-  section.tabpanel { display: none; }
-  section.tabpanel.active { display: block; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  section.tabpanel.active { animation: fadeUp var(--t-med) var(--ease); }
-
-  .grid { display: grid; gap: 14px; }
-  .tiles { grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); margin-bottom: 18px; }
-  .tile {
-    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 15px 16px; box-shadow: var(--shadow-sm);
-    transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast), border-color var(--t-fast);
-  }
-  .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-strong); }
-  .tile .label { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
-  .tile .value { font-size: 25px; font-weight: 680; margin-top: 6px; letter-spacing: -0.02em; }
-  .tile .value.na { color: var(--muted); font-size: 16px; font-weight: 600; }
-  .tile .value small { font-size: 13px; font-weight: 500; color: var(--muted); }
-  .tile .note { color: var(--muted); font-size: 11.5px; margin-top: 3px; }
-
-  .panel {
-    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
-  }
-  .panel > h2 { font-size: 14px; font-weight: 640; display: flex; align-items: center; gap: 8px; }
-  .panel .desc { color: var(--muted); font-size: 12.5px; margin: 4px 0 14px; }
-  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .panel-head h2 { font-size: 14px; font-weight: 640; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
-  td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  tbody tr { transition: background var(--t-fast); }
-  tbody tr:hover { background: var(--panel-2); }
-  tr:last-child td { border-bottom: 0; }
-  tr.clickable { cursor: pointer; }
-  tr.clickable:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  td.truncate { max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
-  @media (max-width: 820px) { td.truncate { max-width: 200px; } }
-  .scroll { overflow-x: auto; }
-
-  .bars { display: flex; flex-direction: column; gap: 7px; }
-  .barrow { display: grid; grid-template-columns: 160px 1fr 78px; align-items: center; gap: 10px; font-size: 13px; }
-  .barrow .name { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bartrack { background: var(--panel-2); border-radius: 5px; height: 15px; overflow: hidden; }
-  .barfill { background: var(--bar); height: 100%; border-radius: 5px; min-width: 2px; transition: width var(--t-med) var(--ease); }
-  .barrow .val { text-align: right; font-family: var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-
-  .chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .chip.cat { background: var(--panel-2); color: var(--muted); }
-  .pill { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .sev { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 2px 9px; border-radius: 999px; }
-  .sev::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .sev.critical { color: var(--sev-critical); background: var(--bad-soft); }
-  .sev.high { color: var(--sev-high); background: var(--warn-soft); }
-  .sev.medium { color: var(--sev-medium); background: var(--warn-soft); }
-  .sev.low { color: var(--sev-low); background: var(--accent-soft); }
-  .sev.informational { color: var(--sev-informational); background: var(--panel-2); }
-
-  .empty { color: var(--muted); font-size: 13.5px; padding: 22px; text-align: center; border: 1px dashed var(--border-strong); border-radius: var(--radius); }
-  .na-badge { color: var(--warn); font-weight: 600; font-size: 12px; background: var(--warn-soft); padding: 2px 8px; border-radius: 6px; }
-
-  .health-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
-  .health-row:last-child { border-bottom: 0; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-  .dot.ok { background: var(--good); } .dot.no { background: var(--muted); } .dot.warn { background: var(--warn); }
-  .health-row .h-label { flex: 1; } .health-row .h-val { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-  .filter { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .filter input, .filter select {
-    background: var(--panel-2); border: 1px solid var(--border-strong); color: var(--text);
-    border-radius: var(--radius-sm); padding: 7px 10px; font: inherit; font-size: 13px;
-  }
-  .filter input[type=search] { min-width: 190px; }
-  .filter input:focus-visible, .filter select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; }
-  .seg button { appearance: none; border: 0; background: var(--panel-2); color: var(--muted); font: inherit; font-size: 12.5px; padding: 6px 11px; cursor: pointer; border-right: 1px solid var(--border); transition: background var(--t-fast), color var(--t-fast); }
-  .seg button:last-child { border-right: 0; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--sans); }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 12px; top: 8px; background: var(--panel); padding: 6px 10px; z-index: 10; }
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 24px; }
+  .brand { font-weight: 650; font-size: 16px; margin-right: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--text-2); padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--rule-strong); }
   .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-
-  button.action {
-    appearance: none; border: 1px solid var(--border-strong); background: var(--panel-2);
-    color: var(--text); font: inherit; font-size: 13px; padding: 8px 14px; border-radius: var(--radius-sm);
-    cursor: pointer; transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
-  }
-  button.action:hover { border-color: var(--accent); color: var(--accent); }
-  button.action.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  button.action.primary:hover { background: var(--accent-2); color: #fff; }
-  button.action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .finding { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; background: var(--panel); transition: border-color var(--t-fast), box-shadow var(--t-fast); }
-  .finding:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
-  .finding .fhead { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
-  .finding .ftitle { font-weight: 620; font-size: 14px; }
-  .finding .fbody { margin-top: 9px; font-size: 13px; color: var(--text-2); }
-  .finding .fblock { margin-top: 9px; }
-  .finding .fblock .flabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
-  .finding .evidence { font-family: var(--mono); font-size: 12px; background: var(--panel-2); border-radius: var(--radius-sm); padding: 8px 10px; color: var(--text-2); overflow-x: auto; }
-  .finding .example { border-left: 3px solid var(--accent); padding-left: 11px; }
-
-  .score-ring { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .score-ring svg { flex: none; }
-  .score-ring .score-num { font-size: 30px; font-weight: 720; letter-spacing: -0.02em; }
-  .score-ring .score-meta { font-size: 12.5px; color: var(--muted); max-width: 460px; }
-
-  /* Modal */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(10, 13, 18, 0.55); z-index: 50; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; }
-  .modal-backdrop.open { display: flex; animation: fadeIn var(--t-fast) var(--ease); }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .modal { background: var(--panel); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow-lg); width: 100%; max-width: 760px; padding: 0; animation: modalIn var(--t-med) var(--ease); }
-  @keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(0.99); } to { opacity: 1; transform: none; } }
-  .modal .mhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--panel); border-radius: 14px 14px 0 0; }
-  .modal .mhead h3 { font-size: 15px; font-weight: 660; }
-  .modal .mbody { padding: 18px 20px; }
-  .modal .mclose { appearance: none; border: 0; background: var(--panel-2); color: var(--text-2); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 18px; line-height: 1; }
-  .modal .mclose:hover { color: var(--bad); }
-  .modal .mclose:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--bad); color: var(--text); padding: 11px 16px; border-radius: var(--radius); box-shadow: var(--shadow-lg); z-index: 60; font-size: 13px; max-width: 90vw; display: none; }
-  .toast.show { display: block; animation: fadeUp var(--t-fast) var(--ease); }
-
-  svg .axis { stroke: var(--border-strong); }
-  svg .gridline { stroke: var(--grid); }
-  svg text { fill: var(--muted); font-family: var(--sans); }
-  svg .col { fill: var(--bar); transition: fill var(--t-fast); }
-  svg .col:hover { fill: var(--accent-2); }
-
-  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-  .note-foot { color: var(--muted); font-size: 12px; text-align: center; padding: 22px 0 8px; }
-  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 13px; }
-  .kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--mono); }
-
-  @media (max-width: 820px) {
-    .two-col { grid-template-columns: 1fr; }
-    .barrow { grid-template-columns: 116px 1fr 62px; }
-    header.top { padding: 11px 15px; } main { padding: 15px; }
-    nav.tabs { top: 49px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  }
-
-  /* Print / PDF report. Hidden on screen; the only thing shown when printing. */
-  #print-report { display: none; }
-  @media print {
-    @page { size: A4; margin: 18mm 16mm; }
-    header.top, nav.tabs, main, .modal-backdrop, .toast { display: none !important; }
-    #print-report { display: block !important; color: #000; background: #fff; font-size: 11pt; }
-    #print-report h1 { font-size: 20pt; margin-bottom: 2mm; }
-    #print-report h2 { font-size: 13pt; margin: 8mm 0 2mm; border-bottom: 1px solid #999; padding-bottom: 1mm; page-break-after: avoid; }
-    #print-report h3 { font-size: 11pt; margin: 4mm 0 1mm; page-break-after: avoid; }
-    #print-report .rmeta { color: #444; font-size: 9pt; }
-    #print-report table { width: 100%; border-collapse: collapse; font-size: 9pt; page-break-inside: auto; }
-    #print-report th, #print-report td { border: 1px solid #bbb; padding: 3px 5px; text-align: left; }
-    #print-report tr { page-break-inside: avoid; }
-    #print-report .rfinding { border: 1px solid #ccc; padding: 3mm; margin: 2mm 0; page-break-inside: avoid; }
-    #print-report .rsev { font-weight: bold; text-transform: uppercase; font-size: 8pt; }
-    #print-report .rfoot { margin-top: 6mm; font-size: 8pt; color: #555; border-top: 1px solid #999; padding-top: 2mm; }
-    body { background: #fff; }
-  }
+  :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #0c1220; }
+  .spacer { flex: 1; }
+  .meta { color: var(--muted); font-size: 12px; }
+  button.plain { border: 1px solid var(--rule-strong); background: var(--panel); color: var(--text); padding: 5px 11px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
+  button.plain:hover { border-color: var(--accent); }
+  nav.tabs { display: flex; gap: 2px; padding: 0 24px; overflow-x: auto; }
+  nav.tabs button { border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-2); padding: 9px 12px; font: inherit; cursor: pointer; white-space: nowrap; }
+  nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+  main { padding: 20px 24px 40px; max-width: 1920px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .s12 { grid-column: span 12; } .s7 { grid-column: span 7; } .s6 { grid-column: span 6; } .s5 { grid-column: span 5; }
+  @media (max-width: 1100px) { .s7, .s6, .s5 { grid-column: span 12; } }
+  section.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; min-width: 0; }
+  section.panel > h2 { font-size: 14px; font-weight: 650; margin: 0 0 4px; }
+  p.note { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  h3.sub { color: var(--muted); font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
+  .figs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+  @media (max-width: 1100px) { .figs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .figs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 10px; }
+  .fig { padding: 12px 16px; border-left: 1px solid var(--rule); }
+  .fig:first-child { border-left: 0; }
+  .fig .k { color: var(--muted); font-size: 12px; }
+  .fig .v { font: 600 20px/1.2 var(--mono); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .fig .h { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 600; color: var(--text-2); font-size: 12px; white-space: nowrap; }
+  th button { all: unset; cursor: pointer; }
+  th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  th[aria-sort="ascending"] button::after { content: " \2191"; }
+  th[aria-sort="descending"] button::after { content: " \2193"; }
+  td.n, th.n { text-align: right; }
+  td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  code.name { white-space: nowrap; overflow-wrap: normal; }
+  td code, .code { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover td { background: var(--sunk); }
+  tr.selected td { background: var(--accent-soft); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sunk); color: var(--text-2); white-space: nowrap; }
+  .tag.warn { background: var(--warn-bg); color: var(--warn); }
+  .tag.ok { background: var(--saving-bg); color: var(--saving); }
+  .empty, .muted { color: var(--muted); }
+  .empty { padding: 10px 0; }
+  .scroll { overflow-x: auto; }
+  .tall { max-height: 520px; overflow: auto; }
+  details.twin summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); margin: 4px 0 6px; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  input[type="search"], select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--panel); color: var(--text); }
+  dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 13px; }
+  dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .status { padding: 40px 24px; color: var(--muted); }
+  svg text { fill: var(--muted); font: 11px var(--sans); }
+  @media (prefers-reduced-motion: no-preference) { button, tr.clickable td { transition: background-color 150ms, border-color 150ms; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top">
-  <div class="brand">
-    <h1 data-i18n="app.title">Craft Suite</h1>
-    <span class="sub" data-i18n="app.subtitle">Control Center</span>
+  <div class="bar">
+    <span class="brand">Control Center</span>
+    <div class="seg" role="group" id="period" aria-label="Period"></div>
+    <span class="meta" id="refreshed"></span>
+    <span class="spacer"></span>
+    <button class="plain" id="refresh" type="button" data-i18n="refresh">Refresh</button>
+    <button class="plain" id="export-md" type="button" data-i18n="export_md">Export report</button>
+    <button class="plain" id="export-json" type="button" data-i18n="export_json">Export data</button>
+    <div class="seg" role="group" id="lang" aria-label="Language"></div>
+    <button class="plain" id="theme" type="button"></button>
   </div>
-  <span class="spacer"></span>
-  <span class="stamp" id="stamp"></span>
-  <button class="ctrl" id="btn-export" data-i18n-aria="controls.export" aria-label="Export">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-    <span data-i18n="controls.export">Export</span>
-  </button>
-  <button class="ctrl" id="btn-lang" aria-label="Language">
-    <span id="lang-label">EN</span>
-  </button>
-  <button class="ctrl" id="btn-theme" data-i18n-aria="controls.theme" aria-label="Toggle theme">
-    <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4 12H2m20 0h-2m-2.5-7.5L16 6M6 18l-1.5 1.5M18 18l1.5 1.5M6 6 4.5 4.5"/></svg>
-  </button>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
 </header>
-
-<nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
-
-<main>
-  <section class="tabpanel active" id="tab-dashboard" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-sessions" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-analytics" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-optimization" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-usage" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-projects" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-skills" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-agents" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-health" role="tabpanel" tabindex="0"></section>
-  <section class="tabpanel" id="tab-privacy" role="tabpanel" tabindex="0"></section>
-  <p class="note-foot" data-i18n="app.footer">All figures are read from local files on this machine. Nothing is sent anywhere. Token counts are the real usage figures recorded in your transcripts.</p>
-</main>
-
-<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal" id="modal">
-    <div class="mhead">
-      <h3 id="modal-title"></h3>
-      <button class="mclose" id="modal-close" aria-label="Close">&times;</button>
-    </div>
-    <div class="mbody" id="modal-body"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
-<div id="print-report" aria-hidden="true"></div>
-
+<main id="main" tabindex="-1"><div class="status" id="status">Loading...</div></main>
 <script>
 "use strict";
-
-/* ---------------- i18n ---------------- */
 const I18N = {
   en: {
-    "app.title": "Craft Suite", "app.subtitle": "Control Center",
-    "app.footer": "All figures are read from local files on this machine. Nothing is sent anywhere. Token counts are the real usage figures recorded in your transcripts.",
-    "controls.export": "Export", "controls.theme": "Toggle theme",
-    "tab.dashboard": "Dashboard", "tab.sessions": "Sessions", "tab.analytics": "Analytics",
-    "tab.optimization": "Optimization", "tab.usage": "Usage", "tab.projects": "Projects",
-    "tab.skills": "Skills", "tab.agents": "Agents", "tab.health": "System health", "tab.privacy": "Privacy",
-    "agents.title": "Agent dispatches", "agents.desc": "How often a subagent was dispatched, and under which model, read from the local transcripts. Counted only from a well formed dispatch; nothing is estimated.",
-    "agents.total": "Dispatches", "agents.total.note": "Task or Agent tool calls",
-    "agents.sidechain": "Dispatched-work records", "agents.sidechain.note": "Transcript records dispatched work produced",
-    "agents.by_agent": "By agent", "agents.by_agent.desc": "Times each subagent was dispatched.",
-    "agents.by_model": "By model", "agents.by_model.desc": "The model each dispatch requested; default when none was set.",
-    "agents.none": "No agent dispatches recorded. This is a measured zero, not a gap: the agent layer simply has not been exercised in the transcripts on this machine.",
-    "stamp.updated": "updated {time}",
-    "na": "Not available", "na.nodata": "No data available", "na.notcollected": "Not collected",
-    "empty.generic": "Nothing to show.", "empty.nodata": "No session data found. This is not an error; the suite works without it. Once you use the tools locally, activity appears here.",
-    "tile.sessions": "Sessions", "tile.fresh_input": "Fresh input", "tile.cache_read": "Cache read", "tile.cache_creation": "Cache creation",
-    "tile.output": "Output tokens", "tile.messages": "Assistant messages", "tile.skills_installed": "Skills installed", "tile.agents_installed": "Agents installed",
-    "tile.cache_reuse": "Cache reuse", "tile.avg_session": "Avg / session", "tile.median_session": "Median / session", "tile.opt_score": "Optimization score",
-    "note.incl_cache": "incl. cache", "note.fresh": "new, non-cached", "note.reused": "reused context", "note.generated": "generated", "note.real": "real usage",
-    "note.of_input": "of input reused from cache",
-    "panel.models": "Models used", "panel.models.desc": "By number of assistant messages.",
-    "panel.top_tools": "Top tools", "panel.top_tools.desc": "Tool calls across all sessions.",
-    "panel.tokens_day": "Tokens per day", "panel.tokens_day.desc": "Output plus fresh input per day, from the transcript timestamps.",
-    "panel.token_breakdown": "Token breakdown", "panel.token_breakdown.desc": "The four real components. Cache read is context reused cheaply and is shown apart so it does not inflate the headline.",
-    "col.project": "Project", "col.branch": "Branch", "col.started": "Started", "col.duration": "Duration",
-    "col.messages": "Msgs", "col.tools": "Tools", "col.input": "In", "col.output": "Out", "col.total": "Total",
-    "col.date": "Date", "col.score": "Score", "col.tokens": "Tokens", "col.category": "Category", "col.skill": "Skill", "col.description": "Description",
-    "col.sessions": "Sessions", "col.severity": "Severity", "col.count": "Count", "col.findings": "Findings",
-    "sessions.title": "Sessions", "sessions.desc": "{count} sessions, newest first. Durations are the span between the first and last recorded message. Select a row for detail.",
-    "filter.search": "Filter by project or branch...", "filter.project": "All projects", "filter.severity": "All severities", "filter.range": "Range",
-    "range.all": "All", "range.today": "Today", "range.7d": "7 days", "range.30d": "30 days", "range.month": "This month",
-    "usage.tools.title": "Tool calls", "usage.tools.desc": "Every tool used, across all sessions.",
-    "usage.skills.title": "Skill invocations", "usage.skills.desc": "Skills explicitly invoked through the Skill tool.",
-    "usage.skills.none": "No skill invocations recorded. Skills used implicitly are not counted here; only explicit Skill-tool calls are. This is not the same as no skills being used.",
-    "projects.title": "Token use by project", "projects.desc": "Output plus fresh input per project.",
-    "projects.all": "All projects",
-    "analytics.input.title": "Fresh input tokens per day", "analytics.output.title": "Output tokens per day", "analytics.messages.title": "Assistant messages per day",
-    "analytics.table": "Daily table", "analytics.legend.input": "fresh input", "analytics.legend.output": "output",
-    "skills.by_cat": "Installed skills by category", "skills.all": "All installed skills", "skills.agents": "Installed agents",
-    "skills.filter": "Filter skills...", "skills.none": "No skills installed. Run install.sh to add some.",
-    "health.title": "System health", "health.desc": "What the Control Center can see on this machine.",
-    "health.skills": "Skills installed", "health.agents": "Agents installed", "health.config": "Configuration written",
-    "health.data": "Session data readable", "health.config.absent": "run install.sh --configure",
-    "health.config.section": "Configuration", "health.config.section.desc": "Read from the configuration file. Secrets are never stored here or shown.",
-    "privacy.title": "Privacy", "privacy.p1": "The Control Center is local-first. It binds to 127.0.0.1 only, reads your transcripts and configuration live, and keeps no separate store of its own. Nothing it shows leaves this machine, and it saves nothing you did not already have.",
-    "privacy.p2": "Session history lives in your transcript files. The Control Center only reads them. To clear history, delete those files yourself; the button below confirms the Control Center holds nothing of its own to clear.",
-    "privacy.clear": "Clear Control Center analytics", "privacy.sources": "Where the data comes from",
-    "privacy.clear_result": "The Control Center keeps no separate analytics store; it reads your transcripts live and saves nothing of its own. To remove session history, delete the transcript files yourself:",
-    "privacy.src.transcripts": "Session transcripts (read-only)", "privacy.src.config": "Configuration (read-only, no secrets)",
-    "opt.title": "Optimization score", "opt.none": "No sessions to analyse yet. The advisor needs recorded activity to find opportunities, and it never invents findings.",
-    "opt.score.na": "Not available", "opt.score.na.desc": "There is no analysable session data, so no score is computed. Absence of data is not evidence of efficiency.",
-    "opt.patterns": "Recurring patterns", "opt.patterns.desc": "How often each kind of opportunity appears across your sessions.",
-    "opt.top": "Top opportunities", "opt.top.desc": "The highest-leverage findings first. Most token findings are medium or lower; that is expected.",
-    "opt.by_session": "By session", "opt.by_session.desc": "Sessions with the most findings first. Select one for the full detail.",
-    "opt.methodology": "Methodology", "opt.no_findings": "No optimization findings. On the evidence available, these sessions show no repeated exploration, edit churn, command repetition or other flagged pattern above the thresholds.",
-    "opt.finding": "Finding", "opt.observed": "Observed", "opt.recommendation": "Recommendation", "opt.example": "Concrete example", "opt.benefit": "Potential benefit", "opt.evidence": "Evidence",
-    "opt.session_score": "session score", "opt.findings_in": "{n} findings",
-    "sev.critical": "Critical", "sev.high": "High", "sev.medium": "Medium", "sev.low": "Low", "sev.informational": "Informational",
-    "detail.title": "Session detail", "detail.summary": "Summary", "detail.evidence": "Evidence", "detail.findings": "Optimization findings",
-    "detail.no_findings": "No optimization findings for this session.",
-    "detail.tokens_total": "Total tokens", "detail.fresh_input": "Fresh input", "detail.cache_read": "Cache read", "detail.cache_creation": "Cache creation",
-    "detail.output": "Output", "detail.messages": "Messages", "detail.tool_calls": "Tool calls", "detail.duration": "Duration",
-    "detail.reads": "Files read", "detail.edits": "File edits", "detail.bash": "Shell commands", "detail.score": "Session score",
-    "skill.view": "View", "skill.purpose": "What it is for", "skill.depends": "Depends on", "skill.no_deps": "Nothing. It works on its own.", "skill.outputs": "Produces",
-    "export.title": "Export a report", "export.scope": "Scope", "export.format": "Format", "export.generate": "Generate",
-    "export.scope.full": "Complete report", "export.scope.optimization": "Optimization report", "export.scope.usage": "Usage report",
-    "export.fmt.html": "HTML", "export.fmt.json": "JSON", "export.fmt.csv": "CSV (sessions)", "export.fmt.pdf": "PDF (via print)",
-    "export.pdf_hint": "PDF uses your browser's print dialog: choose Save as PDF. This produces a real PDF with no external dependency.",
-    "report.title": "Craft Suite usage and optimization report", "report.generated": "Generated", "report.period": "Period", "report.sources": "Data sources",
-    "report.usage": "Usage statistics", "report.optimization": "Optimization findings", "report.methodology": "Methodology", "report.limitations": "Data limitations", "report.privacy": "Privacy",
-    "report.privacy.text": "This report is generated locally from your own transcripts. It contains aggregate statistics and finding summaries, not raw transcript content.",
-    "report.limitations.text": "Only metrics with a reliable local source are reported. Agent dispatch telemetry is shown in the Agents tab, and also in the command line report and the JSON output. Resource-level and quality-audit telemetry are not collected and are omitted rather than estimated. Token counts include cache reads where the runtime recorded them, shown separately.",
-    "report.sources.text": "Local session transcripts and the installed skill and agent directories.",
-    "toast.load_fail": "Could not load local data from the server.",
-    "toast.export_fail": "Could not generate the export.",
-    "unit.sessions": "sessions",
+    skip: "Skip to content", refresh: "Refresh", export_md: "Export report", export_json: "Export data",
+    theme_dark: "Dark theme", theme_light: "Light theme", period: "Period", language: "Language",
+    p7: "7 days", p30: "30 days", p90: "90 days", pall: "All", refreshed: "Refreshed {t}", loading: "Loading...",
+    load_failed: "The data could not be read: {e}",
+    tab_consumption: "Consumption", tab_models: "Models", tab_suite: "Suite", tab_projects: "Projects", tab_sources: "Sources and privacy",
+    work: "Work tokens", work_h: "fresh input plus output", fresh: "Fresh input", output: "Output", cread: "Cache read", cwrite: "Cache write",
+    subagents: "Subagents", subagents_h: "share of the work",
+    per_day: "Work per day, by token kind", per_day_note: "Fresh input and output, stacked. Cache reads and writes are in the table, never added in.",
+    table_twin: "Show as a table", day: "Day", messages: "Messages", share: "Share", sessions: "Sessions", dispatches: "Dispatches",
+    where_went: "Where it went", by_project: "By project", by_agent: "By agent", main_session: "main session",
+    findings: "Findings, ranked by tokens at stake",
+    findings_note: "Measured or estimated costs rank before upper bounds; an upper bound says where a pattern happened, not what it cost.",
+    finding: "Finding", where: "Where", at_stake: "At stake", action: "Action", skill: "Skill", no_findings: "No finding in this period.",
+    heaviest: "Heaviest sessions", date: "Date", project: "Project", duration: "Duration", with_agents: "With agents", yes: "yes", no: "no",
+    nothing: "Nothing recorded in this period.",
+    models: "Models", model: "Model", dispatch_by_agent: "Dispatches by agent", agent: "Agent", real_models: "Real models", requested: "Requested",
+    all_time: "All recorded time.", tiers: "Tier conformance",
+    tiers_note: "A floor rule requires the strongest tier on every dispatch; rules that depend on the slice are shown, never judged.",
+    checkable: "Checkable dispatches", below_floor: "Below the floor", not_checkable: "Not checkable", rule: "Rule",
+    strongest_src: "Strongest tier: {m}, from the {s}.", kind_floor: "floor", kind_table: "table", kind_lead: "lead", kind_conditional: "conditional", kind_unknown: "no rule",
+    same_work: "Same work, other model", same_work_note: "Work tokens per dispatch for each agent that ran on more than one model. Measured, not projected.",
+    per_dispatch: "Work per dispatch", none_multi: "No agent ran on more than one model.",
+    suite_title: "Installation against the repository", installed: "Installed", repository: "Repository", differ: "Differ from the repository",
+    linked_elsewhere: "Linked from elsewhere", not_installed: "In the repository, not installed", inventory: "Inventory",
+    inventory_note: "Every installed skill and agent: where it comes from, whether it is the repository's own copy, and its explicit use.",
+    search: "Search", all_kinds: "All kinds", kind_skill: "skill", kind_agent: "agent", all_states: "All states",
+    state_current: "current", state_differs: "differs", state_none: "not in the repository", name: "Name", kind: "Kind", origin: "Origin", state: "State",
+    uses: "Uses", last_used: "Last used", description: "Description", never_used: "Not used in 90 days",
+    never_used_note: "Counts explicit Skill calls and agent dispatches only; a skill used implicitly is not counted. A candidate to uninstall from this machine, never deleted from here.",
+    reinstall: "To bring this machine level with the repository:", projects: "Projects", last_worked: "Last worked", active_days: "Active days",
+    agents_share: "Agents", trend: "Trend", select_project: "Select a project to see its days and findings.", project_days: "{p}: work per day",
+    sources: "Sources", privacy: "Privacy", generated: "Generated", transcripts: "Transcript files", skills_dir: "Skills directory",
+    agents_dir: "Agents directory", repo: "Repository", tiers_file: "Tier rules", config: "Configuration", undated: "Messages with no date",
+    found: "found", absent: "absent", measures: "Measures",
+    measures_text: "Work tokens are fresh input plus output. Cache reads and writes are shown beside them. Findings carry a measure and a basis: measured, estimated (characters divided by four), or upper bound.",
+    privacy_text: "Everything is read from local files on this machine and nothing is sent anywhere. The reader records sizes and counts, never the text of a prompt or a tool result. The Control Center keeps no store of its own.",
+    clear: "Clear derived data", clear_result: "Nothing to clear: the Control Center keeps no data of its own; it reads {d} live.",
+    basis_measured: "measured", basis_estimated: "estimated", "basis_upper-bound": "upper bound",
+    "cat_repeated-exploration": "Files read again and again", "cat_edit-churn": "One file edited many times", "cat_command-repetition": "One command shape repeated",
+    "cat_low-cache-reuse": "Context rebuilt instead of reused", "cat_large-output": "Several very large outputs", "cat_broad-scope": "One session spanning many concerns",
+    "cat_agent-fan-out": "One agent dispatched many times", "cat_agent-on-light-session": "An agent dispatched for light work",
+    "cat_dispatch-without-recorded-work": "Dispatches with no recorded work", "cat_missing-project-context": "A project explored from scratch repeatedly",
+    "act_read-by-range-or-map": "Read by range, or keep a map", "act_edit-in-place-after-a-plan": "Plan, then edit in place", "act_script-the-repeated-command": "Script the repeated command",
+    "act_keep-one-subject-per-session": "One subject per session", "act_compact-tool-output": "Compact tool output", "act_split-the-work-into-sessions": "Split the work into sessions",
+    "act_batch-the-dispatches": "Batch the dispatches", "act_do-light-work-directly": "Do light work directly", "act_keep-subagent-transcripts": "Keep subagent transcripts",
+    "act_build-a-durable-map": "Build a durable map", sessions_n: "{n} sessions", projects_n: "{n} projects", report_title: "Control Center report",
+    "src_default mapping": "documented default mapping", src_configuration: "configuration", no_model: "no model recorded",
+    origin_copy: "repository copy", origin_linked_repo: "repository, linked", origin_linked: "linked from {p}", origin_none: "not in the repository",
   },
   fr: {
-    "app.title": "Craft Suite", "app.subtitle": "Control Center",
-    "app.footer": "Tous les chiffres sont lus depuis des fichiers locaux de cette machine. Rien n'est envoyé ailleurs. Les comptes de tokens sont les chiffres réels enregistrés dans vos transcriptions.",
-    "controls.export": "Exporter", "controls.theme": "Basculer le thème",
-    "tab.dashboard": "Tableau de bord", "tab.sessions": "Sessions", "tab.analytics": "Analytique",
-    "tab.optimization": "Optimisation", "tab.usage": "Utilisation", "tab.projects": "Projets",
-    "tab.skills": "Skills", "tab.agents": "Agents", "tab.health": "État du système", "tab.privacy": "Confidentialité",
-    "agents.title": "Dispatchs d'agents", "agents.desc": "Combien de fois un sous-agent a été dispatché, et sous quel modèle, lu depuis les transcriptions locales. Compté seulement à partir d'un dispatch bien formé ; rien n'est estimé.",
-    "agents.total": "Dispatchs", "agents.total.note": "Appels d'outil Task ou Agent",
-    "agents.sidechain": "Enregistrements de travail dispatché", "agents.sidechain.note": "Enregistrements produits par le travail dispatché",
-    "agents.by_agent": "Par agent", "agents.by_agent.desc": "Nombre de dispatchs de chaque sous-agent.",
-    "agents.by_model": "Par modèle", "agents.by_model.desc": "Le modèle demandé par chaque dispatch ; défaut si aucun n'était défini.",
-    "agents.none": "Aucun dispatch d'agent enregistré. C'est un zéro mesuré, pas une lacune : la couche d'agents n'a simplement pas été exercée dans les transcriptions de cette machine.",
-    "stamp.updated": "mis à jour {time}",
-    "na": "Non disponible", "na.nodata": "Aucune donnée disponible", "na.notcollected": "Non collecté",
-    "empty.generic": "Rien à afficher.", "empty.nodata": "Aucune donnée de session trouvée. Ce n'est pas une erreur ; la suite fonctionne sans. Dès que vous utilisez les outils localement, l'activité apparaît ici.",
-    "tile.sessions": "Sessions", "tile.fresh_input": "Entrée nouvelle", "tile.cache_read": "Cache lu", "tile.cache_creation": "Cache créé",
-    "tile.output": "Tokens de sortie", "tile.messages": "Messages assistant", "tile.skills_installed": "Skills installés", "tile.agents_installed": "Agents installés",
-    "tile.cache_reuse": "Réutilisation cache", "tile.avg_session": "Moy. / session", "tile.median_session": "Médiane / session", "tile.opt_score": "Score d'optimisation",
-    "note.incl_cache": "cache inclus", "note.fresh": "nouveau, hors cache", "note.reused": "contexte réutilisé", "note.generated": "généré", "note.real": "usage réel",
-    "note.of_input": "de l'entrée réutilisée depuis le cache",
-    "panel.models": "Modèles utilisés", "panel.models.desc": "Par nombre de messages assistant.",
-    "panel.top_tools": "Principaux outils", "panel.top_tools.desc": "Appels d'outils sur toutes les sessions.",
-    "panel.tokens_day": "Tokens par jour", "panel.tokens_day.desc": "Sortie plus entrée nouvelle par jour, d'après les horodatages.",
-    "panel.token_breakdown": "Répartition des tokens", "panel.token_breakdown.desc": "Les quatre composantes réelles. Le cache lu est du contexte réutilisé à moindre coût, montré à part pour ne pas gonfler le total.",
-    "col.project": "Projet", "col.branch": "Branche", "col.started": "Début", "col.duration": "Durée",
-    "col.messages": "Msgs", "col.tools": "Outils", "col.input": "Entrée", "col.output": "Sortie", "col.total": "Total",
-    "col.date": "Date", "col.score": "Score", "col.tokens": "Tokens", "col.category": "Catégorie", "col.skill": "Skill", "col.description": "Description",
-    "col.sessions": "Sessions", "col.severity": "Sévérité", "col.count": "Nombre", "col.findings": "Constats",
-    "sessions.title": "Sessions", "sessions.desc": "{count} sessions, la plus récente d'abord. La durée est l'écart entre le premier et le dernier message. Sélectionnez une ligne pour le détail.",
-    "filter.search": "Filtrer par projet ou branche...", "filter.project": "Tous les projets", "filter.severity": "Toutes sévérités", "filter.range": "Période",
-    "range.all": "Tout", "range.today": "Aujourd'hui", "range.7d": "7 jours", "range.30d": "30 jours", "range.month": "Ce mois",
-    "usage.tools.title": "Appels d'outils", "usage.tools.desc": "Chaque outil utilisé, sur toutes les sessions.",
-    "usage.skills.title": "Invocations de skills", "usage.skills.desc": "Skills invoqués explicitement via l'outil Skill.",
-    "usage.skills.none": "Aucune invocation de skill enregistrée. Les skills utilisés implicitement ne sont pas comptés ici ; seuls les appels explicites de l'outil Skill le sont. Cela ne signifie pas qu'aucun skill n'a été utilisé.",
-    "projects.title": "Tokens par projet", "projects.desc": "Sortie plus entrée nouvelle par projet.",
-    "projects.all": "Tous les projets",
-    "analytics.input.title": "Entrée nouvelle par jour", "analytics.output.title": "Sortie par jour", "analytics.messages.title": "Messages assistant par jour",
-    "analytics.table": "Tableau journalier", "analytics.legend.input": "entrée nouvelle", "analytics.legend.output": "sortie",
-    "skills.by_cat": "Skills installés par catégorie", "skills.all": "Tous les skills installés", "skills.agents": "Agents installés",
-    "skills.filter": "Filtrer les skills...", "skills.none": "Aucun skill installé. Lancez install.sh pour en ajouter.",
-    "skill.view": "Voir", "skill.purpose": "À quoi ça sert", "skill.depends": "Dépend de", "skill.no_deps": "Rien. Il fonctionne seul.", "skill.outputs": "Produit",
-    "health.title": "État du système", "health.desc": "Ce que le Control Center voit sur cette machine.",
-    "health.skills": "Skills installés", "health.agents": "Agents installés", "health.config": "Configuration écrite",
-    "health.data": "Données de session lisibles", "health.config.absent": "lancez install.sh --configure",
-    "health.config.section": "Configuration", "health.config.section.desc": "Lue depuis le fichier de configuration. Aucun secret n'y est stocké ni affiché.",
-    "privacy.title": "Confidentialité", "privacy.p1": "Le Control Center est local d'abord. Il n'écoute que sur 127.0.0.1, lit vos transcriptions et votre configuration en direct, et ne garde aucun stockage propre. Rien de ce qu'il montre ne quitte cette machine.",
-    "privacy.p2": "L'historique des sessions vit dans vos fichiers de transcription. Le Control Center ne fait que les lire. Pour effacer l'historique, supprimez ces fichiers vous-même ; le bouton ci-dessous confirme qu'il n'a rien en propre à effacer.",
-    "privacy.clear": "Effacer l'analytique du Control Center", "privacy.sources": "D'où viennent les données",
-    "privacy.clear_result": "Le Control Center ne garde aucun stockage d'analytique propre ; il lit vos transcriptions en direct et n'enregistre rien. Pour effacer l'historique, supprimez vous-même les fichiers de transcription :",
-    "privacy.src.transcripts": "Transcriptions de session (lecture seule)", "privacy.src.config": "Configuration (lecture seule, sans secrets)",
-    "opt.title": "Score d'optimisation", "opt.none": "Aucune session à analyser pour l'instant. L'advisor a besoin d'activité enregistrée pour trouver des opportunités, et il n'invente jamais de constat.",
-    "opt.score.na": "Non disponible", "opt.score.na.desc": "Aucune donnée de session analysable, donc aucun score. L'absence de données n'est pas une preuve d'efficacité.",
-    "opt.patterns": "Motifs récurrents", "opt.patterns.desc": "Fréquence de chaque type d'opportunité sur vos sessions.",
-    "opt.top": "Principales opportunités", "opt.top.desc": "Les constats à plus fort levier d'abord. La plupart des constats sont moyens ou moins ; c'est attendu.",
-    "opt.by_session": "Par session", "opt.by_session.desc": "Les sessions avec le plus de constats d'abord. Sélectionnez-en une pour le détail complet.",
-    "opt.methodology": "Méthodologie", "opt.no_findings": "Aucun constat d'optimisation. Sur les preuves disponibles, ces sessions ne montrent ni ré-exploration, ni churn d'édition, ni répétition de commande au-delà des seuils.",
-    "opt.finding": "Constat", "opt.observed": "Observé", "opt.recommendation": "Recommandation", "opt.example": "Exemple concret", "opt.benefit": "Bénéfice potentiel", "opt.evidence": "Preuve",
-    "opt.session_score": "score de session", "opt.findings_in": "{n} constats",
-    "sev.critical": "Critique", "sev.high": "Élevé", "sev.medium": "Moyen", "sev.low": "Faible", "sev.informational": "Informatif",
-    "detail.title": "Détail de session", "detail.summary": "Résumé", "detail.evidence": "Preuves", "detail.findings": "Constats d'optimisation",
-    "detail.no_findings": "Aucun constat d'optimisation pour cette session.",
-    "detail.tokens_total": "Tokens totaux", "detail.fresh_input": "Entrée nouvelle", "detail.cache_read": "Cache lu", "detail.cache_creation": "Cache créé",
-    "detail.output": "Sortie", "detail.messages": "Messages", "detail.tool_calls": "Appels d'outils", "detail.duration": "Durée",
-    "detail.reads": "Fichiers lus", "detail.edits": "Éditions", "detail.bash": "Commandes shell", "detail.score": "Score de session",
-    "export.title": "Exporter un rapport", "export.scope": "Portée", "export.format": "Format", "export.generate": "Générer",
-    "export.scope.full": "Rapport complet", "export.scope.optimization": "Rapport d'optimisation", "export.scope.usage": "Rapport d'utilisation",
-    "export.fmt.html": "HTML", "export.fmt.json": "JSON", "export.fmt.csv": "CSV (sessions)", "export.fmt.pdf": "PDF (via impression)",
-    "export.pdf_hint": "Le PDF passe par la boîte d'impression du navigateur : choisissez Enregistrer au format PDF. Cela produit un vrai PDF sans dépendance externe.",
-    "report.title": "Rapport d'utilisation et d'optimisation Craft Suite", "report.generated": "Généré le", "report.period": "Période", "report.sources": "Sources de données",
-    "report.usage": "Statistiques d'utilisation", "report.optimization": "Constats d'optimisation", "report.methodology": "Méthodologie", "report.limitations": "Limites des données", "report.privacy": "Confidentialité",
-    "report.privacy.text": "Ce rapport est généré localement depuis vos propres transcriptions. Il contient des statistiques agrégées et des résumés de constats, pas le contenu brut des transcriptions.",
-    "report.limitations.text": "Seules les métriques avec une source locale fiable sont rapportées. La télémétrie de dispatch d'agents est affichée dans l'onglet Agents, ainsi que dans le rapport en ligne de commande et la sortie JSON. La télémétrie par ressource et d'audit qualité n'est pas collectée et est omise plutôt qu'estimée. Les comptes de tokens incluent le cache lu là où le runtime l'a enregistré, montré séparément.",
-    "report.sources.text": "Transcriptions de session locales et répertoires des skills et agents installés.",
-    "toast.load_fail": "Impossible de charger les données locales depuis le serveur.",
-    "toast.export_fail": "Impossible de générer l'export.",
-    "unit.sessions": "sessions",
+    skip: "Aller au contenu", refresh: "Actualiser", export_md: "Exporter le rapport", export_json: "Exporter les données",
+    theme_dark: "Thème sombre", theme_light: "Thème clair", period: "Période", language: "Langue",
+    p7: "7 jours", p30: "30 jours", p90: "90 jours", pall: "Tout", refreshed: "Actualisé à {t}", loading: "Chargement...",
+    load_failed: "Les données n'ont pas pu être lues : {e}",
+    tab_consumption: "Consommation", tab_models: "Modèles", tab_suite: "Suite", tab_projects: "Projets", tab_sources: "Sources et confidentialité",
+    work: "Tokens de travail", work_h: "entrée fraîche plus sortie", fresh: "Entrée fraîche", output: "Sortie", cread: "Lecture du cache", cwrite: "Écriture du cache",
+    subagents: "Subagents", subagents_h: "part du travail",
+    per_day: "Travail par jour, par type de token", per_day_note: "Entrée fraîche et sortie, empilées. Lectures et écritures du cache sont dans le tableau, jamais ajoutées.",
+    table_twin: "Afficher en tableau", day: "Jour", messages: "Messages", share: "Part", sessions: "Sessions", dispatches: "Dispatches",
+    where_went: "Où c'est allé", by_project: "Par projet", by_agent: "Par agent", main_session: "session principale",
+    findings: "Constats, classés par tokens en jeu",
+    findings_note: "Les coûts mesurés ou estimés passent avant les plafonds ; un plafond dit où un motif s'est produit, pas ce qu'il a coûté.",
+    finding: "Constat", where: "Où", at_stake: "En jeu", action: "Action", skill: "Skill", no_findings: "Aucun constat sur cette période.",
+    heaviest: "Sessions les plus lourdes", date: "Date", project: "Projet", duration: "Durée", with_agents: "Avec agents", yes: "oui", no: "non",
+    nothing: "Rien d'enregistré sur cette période.",
+    models: "Modèles", model: "Modèle", dispatch_by_agent: "Dispatches par agent", agent: "Agent", real_models: "Modèles réels", requested: "Demandé",
+    all_time: "Tout l'historique enregistré.", tiers: "Conformité des tiers",
+    tiers_note: "Une règle plancher exige le tier le plus fort à chaque dispatch ; les règles qui dépendent de la tranche sont affichées, jamais jugées.",
+    checkable: "Dispatches vérifiables", below_floor: "Sous le plancher", not_checkable: "Non vérifiables", rule: "Règle",
+    strongest_src: "Tier le plus fort : {m}, d'après {s}.", kind_floor: "plancher", kind_table: "table", kind_lead: "pilote", kind_conditional: "conditionnelle", kind_unknown: "sans règle",
+    same_work: "Même travail, autre modèle", same_work_note: "Tokens de travail par dispatch pour chaque agent qui a tourné sur plus d'un modèle. Mesuré, pas projeté.",
+    per_dispatch: "Travail par dispatch", none_multi: "Aucun agent n'a tourné sur plus d'un modèle.",
+    suite_title: "Installation comparée au repository", installed: "Installé", repository: "Repository", differ: "Différents du repository",
+    linked_elsewhere: "Liés depuis ailleurs", not_installed: "Dans le repository, non installés", inventory: "Inventaire",
+    inventory_note: "Chaque skill et agent installé : sa provenance, s'il est la copie du repository, et son usage explicite.",
+    search: "Rechercher", all_kinds: "Tous les types", kind_skill: "skill", kind_agent: "agent", all_states: "Tous les états",
+    state_current: "à jour", state_differs: "différent", state_none: "hors repository", name: "Nom", kind: "Type", origin: "Provenance", state: "État",
+    uses: "Usages", last_used: "Dernier usage", description: "Description", never_used: "Inutilisés depuis 90 jours",
+    never_used_note: "Ne compte que les appels explicites au Skill et les dispatches d'agents ; un skill utilisé implicitement n'est pas compté. Candidat à la désinstallation sur cette machine, jamais supprimé d'ici.",
+    reinstall: "Pour aligner cette machine sur le repository :", projects: "Projets", last_worked: "Dernier travail", active_days: "Jours actifs",
+    agents_share: "Agents", trend: "Tendance", select_project: "Choisissez un projet pour voir ses jours et ses constats.", project_days: "{p} : travail par jour",
+    sources: "Sources", privacy: "Confidentialité", generated: "Généré", transcripts: "Fichiers de transcripts", skills_dir: "Dossier des skills",
+    agents_dir: "Dossier des agents", repo: "Repository", tiers_file: "Règles des tiers", config: "Configuration", undated: "Messages sans date",
+    found: "trouvé", absent: "absent", measures: "Mesures",
+    measures_text: "Les tokens de travail sont l'entrée fraîche plus la sortie. Lectures et écritures du cache sont affichées à côté. Les constats portent une mesure et une base : mesurée, estimée (caractères divisés par quatre) ou plafond.",
+    privacy_text: "Tout est lu dans des fichiers locaux de cette machine et rien n'est envoyé nulle part. Le lecteur relève des tailles et des comptes, jamais le texte d'un prompt ni d'un résultat d'outil. Le Control Center ne garde aucune donnée à lui.",
+    clear: "Effacer les données dérivées", clear_result: "Rien à effacer : le Control Center ne garde aucune donnée ; il lit {d} en direct.",
+    basis_measured: "mesuré", basis_estimated: "estimé", "basis_upper-bound": "plafond",
+    "cat_repeated-exploration": "Fichiers relus encore et encore", "cat_edit-churn": "Un fichier modifié de nombreuses fois", "cat_command-repetition": "Une même commande répétée",
+    "cat_low-cache-reuse": "Contexte reconstruit au lieu d'être réutilisé", "cat_large-output": "Plusieurs sorties très volumineuses", "cat_broad-scope": "Une session qui couvre trop de sujets",
+    "cat_agent-fan-out": "Un même agent dispatché de nombreuses fois", "cat_agent-on-light-session": "Un agent dispatché pour un travail léger",
+    "cat_dispatch-without-recorded-work": "Dispatches sans travail enregistré", "cat_missing-project-context": "Un projet réexploré depuis zéro à chaque fois",
+    "act_read-by-range-or-map": "Lire par plage, ou garder une carte", "act_edit-in-place-after-a-plan": "Planifier, puis éditer sur place", "act_script-the-repeated-command": "Scripter la commande répétée",
+    "act_keep-one-subject-per-session": "Un sujet par session", "act_compact-tool-output": "Compacter la sortie des outils", "act_split-the-work-into-sessions": "Découper le travail en sessions",
+    "act_batch-the-dispatches": "Regrouper les dispatches", "act_do-light-work-directly": "Faire le travail léger directement", "act_keep-subagent-transcripts": "Conserver les transcripts des subagents",
+    "act_build-a-durable-map": "Construire une carte durable", sessions_n: "{n} sessions", projects_n: "{n} projets", report_title: "Rapport du Control Center",
+    "src_default mapping": "la correspondance documentée par défaut", src_configuration: "la configuration", no_model: "aucun modèle enregistré",
+    origin_copy: "copie du repository", origin_linked_repo: "repository, lié", origin_linked: "lié depuis {p}", origin_none: "hors repository",
   },
 };
 
-/* Advisor finding templates: title, observed, recommendation, example, benefit.
-   Placeholders {file},{count},{sessions},... are filled from real evidence. */
-const FINDINGS_I18N = {
-  en: {
-    "repeated-exploration": {
-      title: "Repeated exploration of the same files",
-      observed: "One file was read {top_count} times in this session ({reads_total} reads over {reads_unique} files). Top: {file_list}.",
-      recommendation: "Capture what these files establish once, in a short project or architecture map, and reference it instead of re-reading.",
-      example: "Create docs/architecture.md describing the modules and their boundaries, then point later tasks at it rather than re-opening the same files.",
-      benefit: "Less repeated context loading and fewer exploratory reads on the next task in this project.",
-    },
-    "edit-churn": {
-      title: "High edit churn on a file",
-      observed: "One file was edited {top_count} times ({edits_total} edits total). Top: {file_list}.",
-      recommendation: "A clearer specification or acceptance criteria before editing tends to reduce correction cycles on the same file.",
-      example: "Before implementing, write the acceptance checks the change must satisfy, then edit once against them instead of iterating.",
-      benefit: "Fewer correction iterations, which is where much of a session's tokens are spent.",
-    },
-    "command-repetition": {
-      title: "The same command shape repeated",
-      observed: "A command of the form '{signature}' ran {top_count} times ({bash_total} shell commands total).",
-      recommendation: "Wrap a repeated command sequence in a small script, or set a working directory once, so it is issued once rather than many times.",
-      example: "If 'cd <dir> && ...' repeats, run the shell from that directory, or add a Makefile target that encapsulates the sequence.",
-      benefit: "Fewer near-identical tool calls and the context they carry.",
-    },
-    "low-cache-reuse": {
-      title: "Low context reuse",
-      observed: "Cache reuse was {cache_reuse_ratio} for this session ({cache_creation} tokens of context created against {cache_read} reused).",
-      recommendation: "Context that changes often is re-cached rather than reused. Keeping the working set and instructions stable across a task improves reuse.",
-      example: "Settle the file set and the plan before deep work, so the cached context stays stable and is reused rather than rebuilt.",
-      benefit: "More of the context is reused cheaply instead of being recreated.",
-    },
-    "large-output": {
-      title: "Several large outputs",
-      observed: "{large_outputs} responses exceeded the large-output threshold (largest {output_max} tokens, median output {output_median}).",
-      recommendation: "This is informational, not a fault: a large output can be exactly what the task required. Where a concise answer would satisfy the task, asking for one reduces output tokens.",
-      example: "For a summary or a decision, request the conclusion and the key evidence rather than an exhaustive write-up.",
-      benefit: "Lower output tokens where brevity does not cost information. Judge by the task, not by size alone.",
-    },
-    "broad-scope": {
-      title: "Broad single session",
-      observed: "This session ran {messages} messages across {tool_types} tool types and {files_touched} distinct files.",
-      recommendation: "A single very broad session mixing architecture, implementation, testing and documentation is harder to keep efficient. A phased workflow with a checkpoint between phases helps.",
-      example: "Split into: design and agree the plan, then implement, then test, then document, each as its own focused pass.",
-      benefit: "Tighter context per phase and fewer wide, exploratory passes.",
-    },
-    "missing-project-context": {
-      title: "A project re-explored across sessions",
-      observed: "The project '{project}' was explored from scratch in {sessions} separate sessions, each with substantial reads.",
-      recommendation: "Maintain project-level documentation or memory so the architecture and conventions do not have to be rediscovered each session.",
-      example: "Keep a short docs/architecture.md and a conventions note, and reference them at the start of a session in this project.",
-      benefit: "Less repeated rediscovery of the same project structure across sessions.",
-    },
-    "agent-fan-out": {
-      title: "The same agent dispatched repeatedly",
-      observed: "The agent '{agent}' was dispatched {top_count} times in this session ({dispatches_total} dispatches in total).",
-      recommendation: "Check whether one dispatch with a wider brief, or a skill applied directly, would have covered the same ground. Repetition is not waste by itself, but it is worth a look.",
-      example: "Instead of dispatching the same reviewer once per file, dispatch it once over the changed set and let it report file by file.",
-      benefit: "Fewer dispatch round trips, and one context built once rather than rebuilt per call.",
-    },
-    "agent-on-light-session": {
-      title: "An agent dispatched in a light session",
-      observed: "{dispatches} agent dispatch(es) in a session that produced {work_tokens} work tokens, below the {threshold} threshold.",
-      recommendation: "For a small task, consider acting directly or loading the governing skill instead of dispatching an agent. The telemetry cannot tell whether the agent was needed, only that the session was small.",
-      example: "A one file rename or a single lookup rarely needs a subagent; the dispatch itself costs a turn and a context.",
-      benefit: "Less overhead on tasks a direct action finishes.",
-    },
-    "dispatch-without-recorded-work": {
-      title: "Dispatch with no recorded dispatched work",
-      observed: "{dispatches} dispatch(es) happened, but no subagent transcript record was found for this session.",
-      recommendation: "Informational only. Check whether the dispatched work ran and produced nothing, or whether its transcripts are simply not on this machine.",
-      example: "Subagent transcripts live one level deeper, under the session folder; a missing folder reads as zero here.",
-      benefit: "Confirms whether a dispatch actually produced work before you trust that it did.",
-    },
-  },
-  fr: {
-    "repeated-exploration": {
-      title: "Ré-exploration des mêmes fichiers",
-      observed: "Un fichier a été lu {top_count} fois dans cette session ({reads_total} lectures sur {reads_unique} fichiers). En tête : {file_list}.",
-      recommendation: "Consignez une fois ce que ces fichiers établissent, dans une courte carte de projet ou d'architecture, et référez-vous-y au lieu de relire.",
-      example: "Créez docs/architecture.md décrivant les modules et leurs frontières, puis pointez-y les tâches suivantes plutôt que de rouvrir les mêmes fichiers.",
-      benefit: "Moins de chargement répété de contexte et moins de lectures exploratoires à la prochaine tâche de ce projet.",
-    },
-    "edit-churn": {
-      title: "Fort churn d'édition sur un fichier",
-      observed: "Un fichier a été édité {top_count} fois ({edits_total} éditions au total). En tête : {file_list}.",
-      recommendation: "Une spécification plus claire ou des critères d'acceptation avant d'éditer réduisent souvent les cycles de correction sur le même fichier.",
-      example: "Avant d'implémenter, écrivez les vérifications que le changement doit satisfaire, puis éditez une fois contre elles au lieu d'itérer.",
-      benefit: "Moins d'itérations de correction, là où une grande part des tokens d'une session est dépensée.",
-    },
-    "command-repetition": {
-      title: "Même forme de commande répétée",
-      observed: "Une commande de la forme '{signature}' a été lancée {top_count} fois ({bash_total} commandes shell au total).",
-      recommendation: "Encapsulez une séquence répétée dans un petit script, ou fixez un répertoire de travail une fois, pour ne l'émettre qu'une fois.",
-      example: "Si 'cd <dir> && ...' se répète, lancez le shell depuis ce répertoire, ou ajoutez une cible Makefile qui encapsule la séquence.",
-      benefit: "Moins d'appels d'outils quasi identiques et du contexte qu'ils portent.",
-    },
-    "low-cache-reuse": {
-      title: "Faible réutilisation du contexte",
-      observed: "La réutilisation du cache était de {cache_reuse_ratio} pour cette session ({cache_creation} tokens de contexte créés contre {cache_read} réutilisés).",
-      recommendation: "Un contexte qui change souvent est re-caché plutôt que réutilisé. Garder l'ensemble de travail et les instructions stables améliore la réutilisation.",
-      example: "Fixez l'ensemble des fichiers et le plan avant le travail de fond, pour que le contexte caché reste stable et soit réutilisé plutôt que reconstruit.",
-      benefit: "Une plus grande part du contexte est réutilisée à moindre coût au lieu d'être recréée.",
-    },
-    "large-output": {
-      title: "Plusieurs sorties volumineuses",
-      observed: "{large_outputs} réponses ont dépassé le seuil de grande sortie (max {output_max} tokens, sortie médiane {output_median}).",
-      recommendation: "C'est informatif, pas un défaut : une grande sortie peut être exactement ce que la tâche exigeait. Quand une réponse concise suffit, la demander réduit les tokens de sortie.",
-      example: "Pour un résumé ou une décision, demandez la conclusion et les preuves clés plutôt qu'un exposé exhaustif.",
-      benefit: "Moins de tokens de sortie là où la concision ne coûte pas d'information. Jugez par la tâche, pas par la taille seule.",
-    },
-    "broad-scope": {
-      title: "Session unique très large",
-      observed: "Cette session a compté {messages} messages sur {tool_types} types d'outils et {files_touched} fichiers distincts.",
-      recommendation: "Une seule session très large mêlant architecture, implémentation, tests et documentation est plus difficile à garder efficace. Un flux par phases avec un point de contrôle entre phases aide.",
-      example: "Découpez en : concevoir et valider le plan, puis implémenter, puis tester, puis documenter, chacun en une passe ciblée.",
-      benefit: "Un contexte plus serré par phase et moins de larges passes exploratoires.",
-    },
-    "missing-project-context": {
-      title: "Un projet ré-exploré d'une session à l'autre",
-      observed: "Le projet '{project}' a été exploré de zéro dans {sessions} sessions distinctes, chacune avec des lectures substantielles.",
-      recommendation: "Maintenez une documentation ou une mémoire de projet pour que l'architecture et les conventions n'aient pas à être redécouvertes à chaque session.",
-      example: "Gardez un court docs/architecture.md et une note de conventions, et référez-vous-y au début d'une session sur ce projet.",
-      benefit: "Moins de redécouverte répétée de la même structure de projet d'une session à l'autre.",
-    },
-    "agent-fan-out": {
-      title: "Le même agent dispatché de façon répétée",
-      observed: "L'agent '{agent}' a été dispatché {top_count} fois dans cette session ({dispatches_total} dispatchs au total).",
-      recommendation: "Vérifiez si un seul dispatch au périmètre plus large, ou un skill appliqué directement, aurait couvert le même terrain. La répétition n'est pas un gaspillage en soi, mais elle mérite un coup d'oeil.",
-      example: "Plutôt que de dispatcher le même relecteur une fois par fichier, dispatchez-le une fois sur l'ensemble modifié et laissez-le rapporter fichier par fichier.",
-      benefit: "Moins d'allers-retours de dispatch, et un contexte construit une fois au lieu d'être reconstruit à chaque appel.",
-    },
-    "agent-on-light-session": {
-      title: "Un agent dispatché dans une session légère",
-      observed: "{dispatches} dispatch(s) d'agent dans une session qui a produit {work_tokens} tokens de travail, sous le seuil de {threshold}.",
-      recommendation: "Pour une petite tâche, envisagez d'agir directement ou de charger le skill gouvernant plutôt que de dispatcher un agent. La télémétrie ne dit pas si l'agent était nécessaire, seulement que la session était petite.",
-      example: "Un renommage d'un fichier ou une simple recherche n'a que rarement besoin d'un sous-agent ; le dispatch lui-même coûte un tour et un contexte.",
-      benefit: "Moins de surcoût sur les tâches qu'une action directe termine.",
-    },
-    "dispatch-without-recorded-work": {
-      title: "Dispatch sans trace de travail dispatché",
-      observed: "{dispatches} dispatch(s) ont eu lieu, mais aucune trace de transcription de sous-agent n'a été trouvée pour cette session.",
-      recommendation: "Informatif seulement. Vérifiez si le travail dispatché a tourné sans rien produire, ou si ses transcriptions ne sont simplement pas sur cette machine.",
-      example: "Les transcriptions de sous-agents vivent un niveau plus bas, sous le dossier de session ; un dossier absent se lit ici comme un zéro.",
-      benefit: "Confirme qu'un dispatch a bien produit du travail avant de le croire.",
-    },
-  },
-};
+const STATE = { data: null, period: "30", tab: "consumption", lang: "en", theme: "light", project: null, filter: { q: "", kind: "", state: "" } };
+const TABS = ["consumption", "models", "suite", "projects", "sources"];
+const PERIODS = ["7", "30", "90", "all"];
+const BASIS_ORDER = ["measured", "estimated", "upper-bound"];
 
-let LANG = "en";
 function t(key, vars) {
-  let s = (I18N[LANG] && I18N[LANG][key]) || (I18N.en[key]) || key;
-  if (vars) for (const k in vars) s = s.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]);
+  let s = (I18N[STATE.lang] && I18N[STATE.lang][key]) || I18N.en[key] || key;
+  if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
   return s;
 }
-function findingText(cat) {
-  return (FINDINGS_I18N[LANG] && FINDINGS_I18N[LANG][cat]) || FINDINGS_I18N.en[cat] || null;
-}
+function store(k, v) { try { localStorage.setItem("cc." + k, v); } catch (e) { /* private mode */ } }
+function load(k) { try { return localStorage.getItem("cc." + k); } catch (e) { return null; } }
 
-/* ---------------- state ---------------- */
-const TABS = ["dashboard", "sessions", "analytics", "optimization", "usage", "projects", "skills", "agents", "health", "privacy"];
-let DATA = null;
-const state = { tab: "dashboard", range: "all", sevFilter: "", projFilter: "", sessionSearch: "" };
-
-/* ---------------- storage (guarded) ---------------- */
-function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-
-/* ---------------- dom helper ---------------- */
 function el(tag, attrs, children) {
-  const e = document.createElement(tag);
+  const n = document.createElement(tag);
   if (attrs) for (const k in attrs) {
-    // No innerHTML sink: elements are built from text nodes only, so a project
-    // name, branch or file path from the transcripts can never inject markup.
-    if (k === "class") e.className = attrs[k];
-    else if (k.startsWith("on") && typeof attrs[k] === "function") e.addEventListener(k.slice(2), attrs[k]);
-    else if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
   }
-  if (children != null) (Array.isArray(children) ? children : [children]).forEach(c => {
-    if (c == null || c === false) return;
-    e.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
-  });
-  return e;
+  for (const c of [].concat(children == null ? [] : children)) {
+    if (c == null || c === false) continue;
+    n.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+  }
+  return n;
 }
-function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
 
-/* ---------------- formatters ---------------- */
-function fmt(n) {
+function num(n, digits) { return new Intl.NumberFormat(STATE.lang, { maximumFractionDigits: digits == null ? 1 : digits }).format(n); }
+function tok(n) {
   n = Number(n) || 0;
-  if (n >= 1e9) return (n / 1e9).toFixed(1) + "B";
-  if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
-  if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
-  return new Intl.NumberFormat(LANG).format(n);
+  const a = Math.abs(n);
+  if (a >= 1e9) return num(n / 1e9) + " B";
+  if (a >= 1e6) return num(n / 1e6) + " M";
+  if (a >= 1e3) return num(n / 1e3) + " K";
+  return num(n, 0);
 }
-function fmtInt(n) { return new Intl.NumberFormat(LANG).format(Number(n) || 0); }
-function fmtDur(s) {
-  if (s == null) return "-";
-  if (s < 60) return s + "s";
-  if (s < 3600) return Math.round(s / 60) + "m";
-  return (s / 3600).toFixed(1) + "h";
-}
-function fmtDate(iso) {
-  if (!iso) return "-";
-  try { return new Date(iso).toLocaleString(LANG, { dateStyle: "medium", timeStyle: "short" }); }
-  catch (e) { return iso; }
-}
-function fmtDay(iso) { try { return new Date(iso).toLocaleDateString(LANG, { month: "short", day: "numeric" }); } catch (e) { return iso; } }
-function pct(x) { return x == null ? t("na") : Math.round(x * 100) + "%"; }
+function pct(x) { return x == null ? "-" : num(x * 100) + " %"; }
+function day(iso) { if (!iso) return "-"; try { return new Date(iso).toLocaleDateString(STATE.lang, { year: "numeric", month: "short", day: "numeric" }); } catch (e) { return iso; } }
+function dur(s) { if (s == null) return "-"; const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + " h " + m + " min" : m + " min"; }
 
-/* ---------------- reusable components ---------------- */
-function tile(label, valueNode, note) {
-  return el("div", { class: "tile" }, [
-    el("div", { class: "label" }, label),
-    el("div", { class: "value" + (valueNode && valueNode.na ? " na" : "") }, valueNode && valueNode.na ? valueNode.text : valueNode),
-    note ? el("div", { class: "note" }, note) : null,
-  ]);
+function panel(cls, title, note, body) {
+  return el("section", { class: "panel " + cls, "aria-label": title }, [el("h2", { text: title }), note ? el("p", { class: "note", text: note }) : null].concat(body));
 }
-function naValue(text) { return { na: true, text: text || t("na") }; }
+function fig(k, v, h) { return el("div", { class: "fig" }, [el("div", { class: "k", text: k }), el("div", { class: "v", text: v }), h ? el("div", { class: "h", text: h }) : null]); }
 
-function barlist(rows, opts) {
+// A sortable table. Every header is a button, so it is operable by keyboard,
+// and aria-sort states the order to assistive technology.
+function table(cols, rows, opts) {
   opts = opts || {};
-  if (!rows.length) return el("div", { class: "empty" }, t("empty.generic"));
-  const max = Math.max.apply(null, rows.map(r => r.value)) || 1;
-  return el("div", { class: "bars", role: "list" }, rows.map(r => {
-    const w = Math.max(2, Math.round((r.value / max) * 100));
-    return el("div", { class: "barrow", role: "listitem", "aria-label": r.name + ": " + fmtInt(r.value) }, [
-      el("div", { class: "name", title: r.name }, r.name),
-      el("div", { class: "bartrack" }, el("div", { class: "barfill", style: "width:" + w + "%" })),
-      el("div", { class: "val" }, opts.raw ? fmtInt(r.value) : fmt(r.value)),
-    ]);
-  }));
-}
-
-// Hand-authored SVG bar chart with an accessible table alternative.
-function barChart(series, opts) {
-  opts = opts || {};
-  if (!series.length) return el("div", { class: "empty" }, t("empty.generic"));
-  const W = 320, H = 130, padB = 18, padL = 4, padT = 6;
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-  svg.setAttribute("width", "100%"); svg.setAttribute("preserveAspectRatio", "none");
-  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", opts.label || "chart");
-  svg.style.height = "150px"; svg.style.display = "block";
-  const max = Math.max.apply(null, series.map(d => d.a || 0)) || 1;
-  const n = series.length, slot = (W - padL * 2) / n, bw = Math.min(slot * 0.62, 22);
-  // gridlines
-  for (let g = 1; g <= 3; g++) {
-    const y = padT + ((H - padB - padT) * g / 4);
-    const ln = document.createElementNS(NS, "line");
-    ln.setAttribute("x1", padL); ln.setAttribute("x2", W - padL);
-    ln.setAttribute("y1", y); ln.setAttribute("y2", y);
-    ln.setAttribute("class", "gridline"); ln.setAttribute("stroke-width", "0.5");
-    svg.appendChild(ln);
+  let sortKey = opts.sort || null, dir = opts.dir || "desc";
+  const wrap = el("div", { class: "scroll" + (opts.tall ? " tall" : "") });
+  function draw() {
+    clear(wrap);
+    const sorted = rows.slice();
+    if (sortKey) {
+      const c = cols.find(x => x.key === sortKey);
+      const val = r => (c && c.sortValue ? c.sortValue(r) : r[sortKey]);
+      sorted.sort((a, b) => {
+        const va = val(a), vb = val(b);
+        const cmp = (typeof va === "number" && typeof vb === "number") ? va - vb : String(va == null ? "" : va).localeCompare(String(vb == null ? "" : vb));
+        return dir === "asc" ? cmp : -cmp;
+      });
+    }
+    const head = el("tr", null, cols.map(c => {
+      const th = el("th", { class: c.num ? "n" : null, scope: "col", "aria-sort": sortKey === c.key ? (dir === "asc" ? "ascending" : "descending") : null });
+      th.appendChild(el("button", { type: "button", onclick: () => { if (sortKey === c.key) dir = dir === "asc" ? "desc" : "asc"; else { sortKey = c.key; dir = c.num ? "desc" : "asc"; } draw(); } }, c.label));
+      return th;
+    }));
+    const body = sorted.length ? sorted.map(r => {
+      const tr = el("tr", { class: (opts.onRow ? "clickable" : "") + (opts.selected && opts.selected(r) ? " selected" : "") });
+      if (opts.onRow) {
+        tr.tabIndex = 0;
+        tr.addEventListener("click", () => opts.onRow(r));
+        tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); opts.onRow(r); } });
+      }
+      for (const c of cols) {
+        const v = c.fmt ? c.fmt(r) : r[c.key];
+        tr.appendChild(el("td", { class: c.num ? "n" : null }, v == null ? "-" : v));
+      }
+      return tr;
+    }) : [el("tr", null, el("td", { colspan: cols.length, class: "empty", text: opts.empty || t("nothing") }))];
+    wrap.appendChild(el("table", null, [el("thead", null, head), el("tbody", null, body)]));
   }
-  series.forEach((d, i) => {
-    const x = padL + i * slot + slot / 2;
-    const h = ((d.a || 0) / max) * (H - padB - padT);
-    const r = document.createElementNS(NS, "rect");
-    r.setAttribute("x", x - bw / 2); r.setAttribute("y", H - padB - h);
-    r.setAttribute("width", bw); r.setAttribute("height", Math.max(0.5, h));
-    r.setAttribute("rx", "1.5"); r.setAttribute("class", "col");
-    const ti = document.createElementNS(NS, "title");
-    ti.textContent = d.label + ": " + fmtInt(d.a || 0);
-    r.appendChild(ti); svg.appendChild(r);
-  });
-  const base = document.createElementNS(NS, "line");
-  base.setAttribute("x1", padL); base.setAttribute("x2", W - padL);
-  base.setAttribute("y1", H - padB); base.setAttribute("y2", H - padB);
-  base.setAttribute("class", "axis"); base.setAttribute("stroke-width", "0.6");
-  svg.appendChild(base);
-  // accessible table alternative
-  const wrap = el("div", null, [svg, el("table", { class: "visually-hidden" }, [
-    el("caption", null, opts.label || "chart"),
-    el("tbody", null, series.map(d => el("tr", null, [el("th", null, d.label), el("td", null, fmtInt(d.a || 0))]))),
-  ])]);
+  draw();
   return wrap;
 }
 
-function panel(titleText, descText, body) {
-  return el("div", { class: "panel" }, [
-    el("h2", null, titleText),
-    descText ? el("p", { class: "desc" }, descText) : null,
-    body,
-  ]);
-}
-function sevBadge(sev) { return el("span", { class: "sev " + sev }, t("sev." + sev)); }
-
-/* ---------------- date range filtering ---------------- */
-function inRange(iso) {
-  if (state.range === "all" || !iso) return true;
-  const d = new Date(iso); const now = new Date();
-  if (state.range === "today") return d.toDateString() === now.toDateString();
-  if (state.range === "7d") return (now - d) <= 7 * 864e5;
-  if (state.range === "30d") return (now - d) <= 30 * 864e5;
-  if (state.range === "month") return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
-  return true;
-}
-function filteredSessions() {
-  const u = DATA.usage;
-  return (u.sessions || []).filter(s => inRange(s.end));
-}
-function filteredDays() {
-  return (DATA.usage.days || []).filter(d => inRange(d.date + "T12:00:00"));
+function svgEl(name, attrs) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const k in attrs || {}) n.setAttribute(k, attrs[k]);
+  return n;
 }
 
-function rangeControl(onChange) {
-  const ranges = ["all", "today", "7d", "30d", "month"];
-  const seg = el("div", { class: "seg", role: "group", "aria-label": t("filter.range") },
-    ranges.map(r => el("button", {
-      "aria-pressed": state.range === r ? "true" : "false",
-      onclick: () => { state.range = r; onChange(); },
-    }, t("range." + r))));
-  return seg;
-}
-
-/* ---------------- renderers ---------------- */
-function renderDashboard() {
-  const root = document.getElementById("tab-dashboard"); clear(root);
-  const u = DATA.usage, inst = DATA.installed, adv = DATA.advisor, tot = u.totals || {};
-  if (!u.available) { root.appendChild(panel(t("tab.dashboard"), "", el("div", { class: "empty" }, t("empty.nodata")))); return; }
-  const ov = u.overview || {};
-  const scoreNode = (adv && adv.score != null) ? String(adv.score) : naValue(t("na"));
-  root.appendChild(el("div", { class: "grid tiles" }, [
-    tile(t("tile.sessions"), String(u.session_count), t("note.real")),
-    tile(t("tile.output"), fmt(tot.output_tokens), t("note.generated")),
-    tile(t("tile.fresh_input"), fmt(tot.input_tokens), t("note.fresh")),
-    tile(t("tile.cache_read"), fmt(tot.cache_read_tokens), t("note.reused")),
-    tile(t("tile.opt_score"), typeof scoreNode === "string" ? scoreNode : scoreNode, (adv && adv.score != null) ? "/ 100" : t("na.nodata")),
-    tile(t("tile.cache_reuse"), ov.cache_reuse_ratio != null ? pct(ov.cache_reuse_ratio) : naValue(t("na")), t("note.of_input")),
-    tile(t("tile.skills_installed"), String(inst.skill_count)),
-    tile(t("tile.agents_installed"), String(inst.agent_count)),
-  ]));
-  root.appendChild(el("div", { class: "two-col" }, [
-    panel(t("panel.models"), t("panel.models.desc"), barlist((u.models || []).map(m => ({ name: m[0], value: m[1] })), { raw: true })),
-    panel(t("panel.top_tools"), t("panel.top_tools.desc"), barlist((u.tools || []).slice(0, 8).map(x => ({ name: x[0], value: x[1] })), { raw: true })),
-  ]));
-  root.appendChild(panel(t("panel.tokens_day"), t("panel.tokens_day.desc"),
-    barChart((u.days || []).map(d => ({ label: fmtDay(d.date), a: (d.tokens_out || 0) + (d.fresh_in || 0) })), { label: t("panel.tokens_day") })));
-}
-
-function renderSessions() {
-  const root = document.getElementById("tab-sessions"); clear(root);
-  const u = DATA.usage;
-  if (!u.available || !u.sessions.length) { root.appendChild(panel(t("sessions.title"), "", el("div", { class: "empty" }, t("na.nodata")))); return; }
-  const projects = Array.from(new Set(u.sessions.map(s => s.project))).sort();
-  const search = el("input", { type: "search", "aria-label": t("filter.search"), placeholder: t("filter.search"), value: state.sessionSearch });
-  const projSel = el("select", { "aria-label": t("filter.project") },
-    [el("option", { value: "" }, t("filter.project"))].concat(projects.map(p => el("option", { value: p, selected: state.projFilter === p ? "selected" : null }, p))));
-  const tblWrap = el("div", { class: "scroll" });
-  function draw() {
-    const q = (search.value || "").toLowerCase();
-    const rows = filteredSessions().filter(s =>
-      (!q || (s.project || "").toLowerCase().includes(q) || (s.branch || "").toLowerCase().includes(q)) &&
-      (!projSel.value || s.project === projSel.value));
-    clear(tblWrap);
-    const table = el("table", null, [
-      el("thead", null, el("tr", null, [
-        el("th", null, t("col.project")), el("th", null, t("col.branch")), el("th", null, t("col.started")),
-        el("th", { class: "num" }, t("col.duration")), el("th", { class: "num" }, t("col.messages")),
-        el("th", { class: "num" }, t("col.input")), el("th", { class: "num" }, t("col.output")), el("th", { class: "num" }, t("col.total")),
-      ])),
-      el("tbody", null, rows.map(s => el("tr", {
-        class: "clickable", tabindex: "0", role: "button", "aria-label": s.project + " " + fmtDate(s.start),
-        onclick: () => openSession(s.id),
-        onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openSession(s.id); } },
-      }, [
-        el("td", null, s.project),
-        el("td", null, s.branch ? el("span", { class: "pill" }, s.branch) : "-"),
-        el("td", null, fmtDate(s.start)),
-        el("td", { class: "num" }, fmtDur(s.duration_seconds)),
-        el("td", { class: "num" }, fmtInt(s.messages)),
-        el("td", { class: "num" }, fmt(s.fresh_in)),
-        el("td", { class: "num" }, fmt(s.tokens_out)),
-        el("td", { class: "num" }, fmt(s.work_tokens)),
-      ]))),
-    ]);
-    tblWrap.appendChild(table);
-    if (!rows.length) tblWrap.appendChild(el("div", { class: "empty" }, t("empty.generic")));
+// Stacked bars per day as inline SVG, with its table twin for keyboard and
+// screen reader users.
+function dayChart(rows, kinds) {
+  const W = 760, H = 180, pad = { l: 48, r: 8, t: 8, b: 22 };
+  const max = Math.max(1, ...rows.map(r => kinds.reduce((s, k) => s + (r[k.key] || 0), 0)));
+  const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img", "aria-label": t("per_day") });
+  const bw = (W - pad.l - pad.r) / Math.max(1, rows.length);
+  for (let g = 0; g <= 2; g++) {
+    const y = pad.t + (H - pad.t - pad.b) * (1 - g / 2);
+    svg.appendChild(svgEl("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: "var(--rule)" }));
+    const tx = svgEl("text", { x: pad.l - 6, y: y + 4, "text-anchor": "end" }); tx.textContent = tok(max * g / 2); svg.appendChild(tx);
   }
-  search.addEventListener("input", () => { state.sessionSearch = search.value; draw(); });
-  projSel.addEventListener("change", () => { state.projFilter = projSel.value; draw(); });
-  const head = el("div", { class: "panel-head" }, [
-    el("h2", null, t("sessions.title")),
-    el("div", { class: "filter" }, [search, projSel, rangeControl(draw)]),
-  ]);
-  const p = el("div", { class: "panel" }, [head, el("p", { class: "desc" }, t("sessions.desc", { count: u.session_count })), tblWrap]);
-  root.appendChild(p); draw();
-}
-
-function renderAnalytics() {
-  const root = document.getElementById("tab-analytics"); clear(root);
-  const u = DATA.usage;
-  if (!u.available || !u.days.length) { root.appendChild(panel(t("tab.analytics"), "", el("div", { class: "empty" }, t("na.nodata")))); return; }
-  const tot = u.totals || {};
-  root.appendChild(panel(t("panel.token_breakdown"), t("panel.token_breakdown.desc"),
-    el("div", null, [
-      barlist([
-        { name: t("tile.output"), value: tot.output_tokens },
-        { name: t("tile.fresh_input"), value: tot.input_tokens },
-        { name: t("tile.cache_creation"), value: tot.cache_creation_tokens },
-        { name: t("tile.cache_read"), value: tot.cache_read_tokens },
-      ], { raw: true }),
-    ])));
-  const controls = el("div", { class: "panel-head" }, [el("h2", null, t("tab.analytics")), rangeControl(renderAnalytics)]);
-  root.appendChild(el("div", { class: "panel" }, [controls, el("p", { class: "desc" }, t("panel.tokens_day.desc"))]));
-  const days = filteredDays();
-  root.appendChild(panel(t("analytics.input.title"), "", barChart(days.map(d => ({ label: fmtDay(d.date), a: d.fresh_in })), { label: t("analytics.input.title") })));
-  root.appendChild(panel(t("analytics.output.title"), "", barChart(days.map(d => ({ label: fmtDay(d.date), a: d.tokens_out })), { label: t("analytics.output.title") })));
-  root.appendChild(panel(t("analytics.messages.title"), "", barChart(days.map(d => ({ label: fmtDay(d.date), a: d.messages })), { label: t("analytics.messages.title") })));
-  const table = el("div", { class: "scroll" }, el("table", null, [
-    el("thead", null, el("tr", null, [el("th", null, t("col.date")), el("th", { class: "num" }, t("col.sessions")), el("th", { class: "num" }, t("col.messages")), el("th", { class: "num" }, t("col.input")), el("th", { class: "num" }, t("col.output"))])),
-    el("tbody", null, days.slice().reverse().map(d => el("tr", null, [
-      el("td", null, d.date), el("td", { class: "num" }, fmtInt(d.sessions)), el("td", { class: "num" }, fmtInt(d.messages)),
-      el("td", { class: "num" }, fmt(d.fresh_in)), el("td", { class: "num" }, fmt(d.tokens_out)),
-    ]))),
-  ]));
-  root.appendChild(panel(t("analytics.table"), "", table));
-}
-
-function buildFinding(f) {
-  const tpl = findingText(f.category);
-  const ev = f.evidence || {};
-  const vars = Object.assign({}, ev);
-  if (ev.files) vars.file_list = ev.files.map(x => x.file + " (" + x.count + ")").join(", ");
-  if (ev.file) vars.file = ev.file;
-  if (ev.commands) vars.signature = ev.commands[0] ? ev.commands[0].signature : "";
-  const node = el("div", { class: "finding" });
-  node.appendChild(el("div", { class: "fhead" }, [
-    el("div", { class: "ftitle" }, tpl ? tpl.title : f.category),
-    sevBadge(f.severity),
-  ]));
-  if (tpl) {
-    node.appendChild(el("div", { class: "fblock" }, [el("div", { class: "flabel" }, t("opt.observed")), el("div", { class: "fbody" }, t2(tpl.observed, vars))]));
-    node.appendChild(el("div", { class: "fblock" }, [el("div", { class: "flabel" }, t("opt.recommendation")), el("div", { class: "fbody" }, tpl.recommendation)]));
-    node.appendChild(el("div", { class: "fblock" }, [el("div", { class: "flabel" }, t("opt.example")), el("div", { class: "fbody example" }, tpl.example)]));
-    node.appendChild(el("div", { class: "fblock" }, [el("div", { class: "flabel" }, t("opt.benefit")), el("div", { class: "fbody" }, tpl.benefit)]));
-  }
-  return node;
-}
-function t2(str, vars) { let s = str; if (vars) for (const k in vars) s = s.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]); return s; }
-
-function renderOptimization() {
-  const root = document.getElementById("tab-optimization"); clear(root);
-  const adv = DATA.advisor;
-  if (!adv || !adv.available) { root.appendChild(panel(t("opt.title"), "", el("div", { class: "empty" }, t("opt.none")))); return; }
-  // score ring
-  const score = adv.score;
-  const ring = el("div", { class: "panel" });
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", "88"); svg.setAttribute("height", "88"); svg.setAttribute("viewBox", "0 0 88 88"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", t("opt.title") + ": " + (score == null ? t("na") : score));
-  const bg = document.createElementNS(NS, "circle"); bg.setAttribute("cx", "44"); bg.setAttribute("cy", "44"); bg.setAttribute("r", "38"); bg.setAttribute("fill", "none"); bg.setAttribute("stroke", "var(--panel-2)"); bg.setAttribute("stroke-width", "9");
-  svg.appendChild(bg);
-  if (score != null) {
-    const c = 2 * Math.PI * 38; const off = c * (1 - score / 100);
-    const fg = document.createElementNS(NS, "circle"); fg.setAttribute("cx", "44"); fg.setAttribute("cy", "44"); fg.setAttribute("r", "38"); fg.setAttribute("fill", "none");
-    fg.setAttribute("stroke", score >= 80 ? "var(--good)" : score >= 55 ? "var(--warn)" : "var(--bad)");
-    fg.setAttribute("stroke-width", "9"); fg.setAttribute("stroke-linecap", "round");
-    fg.setAttribute("stroke-dasharray", c.toFixed(1)); fg.setAttribute("stroke-dashoffset", off.toFixed(1));
-    fg.setAttribute("transform", "rotate(-90 44 44)");
-    svg.appendChild(fg);
-  }
-  ring.appendChild(el("h2", null, t("opt.title")));
-  ring.appendChild(el("div", { class: "score-ring" }, [
-    svg,
-    el("div", null, [
-      el("div", { class: "score-num" }, score == null ? t("opt.score.na") : String(score)),
-      el("div", { class: "score-meta" }, score == null ? t("opt.score.na.desc") : (t("opt.session_score") + ": " + adv.sessions_analysed + " " + t("unit.sessions") + ". " + adv.score_method)),
-    ]),
-  ]));
-  root.appendChild(ring);
-
-  if (adv.findings_total === 0) { root.appendChild(el("div", { class: "empty" }, t("opt.no_findings"))); return; }
-
-  // patterns
-  root.appendChild(panel(t("opt.patterns"), t("opt.patterns.desc"),
-    barlist((adv.patterns || []).map(p => ({ name: (findingText(p.category) || {}).title || p.category, value: p.count })), { raw: true })));
-
-  // top opportunities
-  const topWrap = el("div", null, (adv.top_opportunities || []).map(buildFinding));
-  root.appendChild(panel(t("opt.top"), t("opt.top.desc"), topWrap));
-
-  // by session
-  const sessRows = (adv.session_reports || []).filter(r => r.findings.length).sort((a, b) => b.findings.length - a.findings.length);
-  const table = el("div", { class: "scroll" }, el("table", null, [
-    el("thead", null, el("tr", null, [el("th", null, t("col.project")), el("th", { class: "num" }, t("col.score")), el("th", { class: "num" }, t("col.findings")), el("th", { class: "num" }, t("col.tokens"))])),
-    el("tbody", null, sessRows.map(r => el("tr", {
-      class: "clickable", tabindex: "0", role: "button",
-      onclick: () => openSession(r.session_id),
-      onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openSession(r.session_id); } },
-    }, [
-      el("td", null, r.project), el("td", { class: "num" }, String(r.score)), el("td", { class: "num" }, String(r.findings.length)), el("td", { class: "num" }, fmt(r.tokens_total)),
-    ]))),
-  ]));
-  root.appendChild(panel(t("opt.by_session"), t("opt.by_session.desc"), table));
-
-  // methodology
-  const th = adv.thresholds || {};
-  root.appendChild(panel(t("opt.methodology"), "", el("dl", { class: "kv" }, [
-    el("dt", null, "score"), el("dd", null, adv.score_method),
-    el("dt", null, "repeated_read_min"), el("dd", null, String(th.repeated_read_min)),
-    el("dt", null, "edit_churn_min"), el("dd", null, String(th.edit_churn_min)),
-    el("dt", null, "bash_repeat_min"), el("dd", null, String(th.bash_repeat_min)),
-    el("dt", null, "large_output_min"), el("dd", null, String(th.large_output_min)),
-    el("dt", null, "low_cache_ratio"), el("dd", null, String(th.low_cache_ratio)),
-  ])));
-}
-
-function renderUsage() {
-  const root = document.getElementById("tab-usage"); clear(root);
-  const u = DATA.usage;
-  if (!u.available) { root.appendChild(panel(t("tab.usage"), "", el("div", { class: "empty" }, t("na.nodata")))); return; }
-  root.appendChild(panel(t("usage.tools.title"), t("usage.tools.desc"), barlist((u.tools || []).slice(0, 20).map(x => ({ name: x[0], value: x[1] })), { raw: true })));
-  const skills = u.skills || [];
-  root.appendChild(panel(t("usage.skills.title"), skills.length ? t("usage.skills.desc") : "",
-    skills.length ? barlist(skills.map(x => ({ name: x[0], value: x[1] })), { raw: true }) : el("div", { class: "empty" }, t("usage.skills.none"))));
-}
-
-function renderProjects() {
-  const root = document.getElementById("tab-projects"); clear(root);
-  const u = DATA.usage;
-  if (!u.available || !u.projects.length) { root.appendChild(panel(t("tab.projects"), "", el("div", { class: "empty" }, t("na.nodata")))); return; }
-  root.appendChild(panel(t("projects.title"), t("projects.desc"), barlist(u.projects.map(p => ({ name: p.name, value: (p.tokens_out || 0) + (p.fresh_in || 0) })), { raw: true })));
-  const table = el("div", { class: "scroll" }, el("table", null, [
-    el("thead", null, el("tr", null, [el("th", null, t("col.project")), el("th", { class: "num" }, t("col.sessions")), el("th", { class: "num" }, t("col.messages")), el("th", { class: "num" }, t("col.input")), el("th", { class: "num" }, t("col.output"))])),
-    el("tbody", null, u.projects.map(p => el("tr", null, [
-      el("td", null, p.name), el("td", { class: "num" }, String(p.sessions)), el("td", { class: "num" }, fmtInt(p.messages)), el("td", { class: "num" }, fmt(p.fresh_in)), el("td", { class: "num" }, fmt(p.tokens_out)),
-    ]))),
-  ]));
-  root.appendChild(panel(t("projects.all"), "", table));
-}
-
-function renderSkills() {
-  const root = document.getElementById("tab-skills"); clear(root);
-  const inst = DATA.installed;
-  if (!inst.skills.length) { root.appendChild(panel(t("skills.all"), "", el("div", { class: "empty" }, t("skills.none")))); return; }
-  const byCat = {};
-  inst.skills.forEach(s => { (byCat[s.category || "other"] = byCat[s.category || "other"] || []).push(s); });
-  const cats = Object.keys(byCat).sort();
-  root.appendChild(panel(t("skills.by_cat"), inst.skill_count + " / " + inst.skills_dir, el("div", { class: "grid tiles" }, cats.map(c => tile(c, String(byCat[c].length), t("tab.skills"))))));
-  const input = el("input", { type: "search", "aria-label": t("skills.filter"), placeholder: t("skills.filter") });
-  const listWrap = el("div", { class: "scroll" });
-  function draw() {
-    const q = (input.value || "").toLowerCase();
-    const rows = inst.skills.filter(s => !q || s.name.toLowerCase().includes(q) || (s.description || "").toLowerCase().includes(q) || (s.category || "").toLowerCase().includes(q));
-    clear(listWrap);
-    listWrap.appendChild(el("table", null, [
-      el("thead", null, el("tr", null, [el("th", null, t("col.skill")), el("th", null, t("col.category")), el("th", null, t("col.description")), el("th", null, "")])),
-      el("tbody", null, rows.map(s => el("tr", {
-        class: "clickable", tabindex: "0", role: "button", "aria-label": s.name,
-        onclick: () => openSkill(s.name),
-        onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openSkill(s.name); } },
-      }, [
-        el("td", null, el("strong", null, s.name)),
-        el("td", null, el("span", { class: "chip cat" }, s.category || "-")),
-        el("td", { class: "truncate" }, s.description || ""),
-        el("td", { class: "num", style: "color:var(--accent);white-space:nowrap" }, t("skill.view")),
-      ]))),
-    ]));
-    if (!rows.length) listWrap.appendChild(el("div", { class: "empty" }, t("empty.generic")));
-  }
-  input.addEventListener("input", draw);
-  const head = el("div", { class: "panel-head" }, [el("h2", null, t("skills.all")), el("div", { class: "filter" }, input)]);
-  root.appendChild(el("div", { class: "panel" }, [head, listWrap])); draw();
-  if (inst.agents.length) root.appendChild(panel(t("skills.agents"), inst.agent_count + " / " + inst.agents_dir,
-    el("div", { class: "scroll" }, el("table", null, [el("tbody", null, inst.agents.map(a => el("tr", null, el("td", null, a))))]))));
-}
-
-function renderAgents() {
-  const root = document.getElementById("tab-agents"); clear(root);
-  const u = DATA.usage;
-  if (!u.available) { root.appendChild(panel(t("agents.title"), t("agents.desc"), el("div", { class: "empty" }, t("na.nodata")))); return; }
-  const ad = u.agent_dispatches || { total: 0, by_agent: [], by_model: [], sidechain_records: 0 };
-  root.appendChild(el("div", { class: "grid tiles" }, [
-    tile(t("agents.total"), fmtInt(ad.total), t("agents.total.note")),
-    tile(t("agents.sidechain"), fmtInt(ad.sidechain_records), t("agents.sidechain.note")),
-  ]));
-  if (ad.total > 0) {
-    root.appendChild(el("div", { class: "two-col" }, [
-      panel(t("agents.by_agent"), t("agents.by_agent.desc"), barlist((ad.by_agent || []).map(x => ({ name: x[0], value: x[1] })), { raw: true })),
-      panel(t("agents.by_model"), t("agents.by_model.desc"), barlist((ad.by_model || []).map(x => ({ name: x[0], value: x[1] })), { raw: true })),
-    ]));
-  } else {
-    root.appendChild(panel(t("agents.title"), t("agents.desc"), el("div", { class: "empty" }, t("agents.none"))));
-  }
-}
-
-function renderHealth() {
-  const root = document.getElementById("tab-health"); clear(root);
-  const inst = DATA.installed, u = DATA.usage, cfg = DATA.config;
-  function row(label, cls, val) { return el("div", { class: "health-row" }, [el("span", { class: "dot " + cls }), el("span", { class: "h-label" }, label), el("span", { class: "h-val" }, val)]); }
-  root.appendChild(panel(t("health.title"), t("health.desc"), el("div", null, [
-    row(t("health.skills"), inst.skill_count > 0 ? "ok" : "no", inst.skill_count + " / " + inst.skills_dir),
-    row(t("health.agents"), inst.agent_count > 0 ? "ok" : "no", inst.agent_count + " / " + inst.agents_dir),
-    row(t("health.config"), cfg.present ? "ok" : "warn", cfg.present ? cfg.path : t("health.config.absent")),
-    row(t("health.data"), u.available ? "ok" : "warn", u.available ? u.transcript_files + " files" : t("na.nodata")),
-  ])));
-  if (cfg.present && cfg.fields && Object.keys(cfg.fields).length) {
-    const secs = Object.keys(cfg.fields);
-    root.appendChild(panel(t("health.config.section"), t("health.config.section.desc"), el("div", null, secs.map(sec => {
-      const kv = cfg.fields[sec]; const keys = Object.keys(kv); if (!keys.length) return null;
-      return el("div", { style: "margin-bottom:12px" }, [el("div", { class: "chip cat", style: "margin-bottom:6px" }, sec),
-        el("div", { class: "scroll" }, el("table", null, el("tbody", null, keys.map(k => el("tr", null, [el("td", { style: "width:230px" }, k), el("td", null, el("span", { class: "pill" }, kv[k] || "-"))])))))]);
-    }))));
-  }
-}
-
-function renderPrivacy() {
-  const root = document.getElementById("tab-privacy"); clear(root);
-  const u = DATA.usage;
-  const out = el("div", { class: "note", style: "margin-top:10px;color:var(--muted);font-size:13px" });
-  const btn = el("button", { class: "action", onclick: async () => {
-    out.textContent = "...";
-    try { const r = await fetch("/api/privacy/clear-derived", { method: "POST" }); const j = await r.json(); out.textContent = t("privacy.clear_result") + (j.projects_dir ? " " + j.projects_dir : ""); }
-    catch (e) { out.textContent = t("toast.load_fail"); }
-  } }, t("privacy.clear"));
-  root.appendChild(panel(t("privacy.title"), "", el("div", null, [
-    el("p", { class: "desc" }, t("privacy.p1")), el("p", { class: "desc" }, t("privacy.p2")), btn, out,
-  ])));
-  root.appendChild(panel(t("privacy.sources"), "", el("div", null, [
-    el("div", { class: "health-row" }, [el("span", { class: "dot ok" }), el("span", { class: "h-label" }, t("privacy.src.transcripts")), el("span", { class: "h-val" }, u.available ? u.transcript_files + " files" : t("na.nodata"))]),
-    el("div", { class: "health-row" }, [el("span", { class: "dot ok" }), el("span", { class: "h-label" }, t("privacy.src.config")), el("span", { class: "h-val" }, DATA.config.present ? "present" : "absent")]),
-  ])));
-}
-
-const RENDERERS = { dashboard: renderDashboard, sessions: renderSessions, analytics: renderAnalytics, optimization: renderOptimization, usage: renderUsage, projects: renderProjects, skills: renderSkills, agents: renderAgents, health: renderHealth, privacy: renderPrivacy };
-
-/* ---------------- session detail modal ---------------- */
-let lastFocus = null;
-function openSession(id) {
-  const s = (DATA.usage.sessions || []).find(x => x.id === id);
-  if (!s) return;
-  const adv = DATA.advisor;
-  const rep = adv && adv.session_reports ? adv.session_reports.find(r => r.session_id === id) : null;
-  const body = document.getElementById("modal-body"); clear(body);
-  document.getElementById("modal-title").textContent = t("detail.title") + " - " + s.project;
-  const e = s.evidence || {};
-  const dl = el("dl", { class: "kv" }, [
-    el("dt", null, t("detail.tokens_total")), el("dd", null, fmtInt(s.work_tokens)),
-    el("dt", null, t("detail.fresh_input")), el("dd", null, fmtInt(s.fresh_in)),
-    el("dt", null, t("detail.cache_read")), el("dd", null, fmtInt(s.cache_read)),
-    el("dt", null, t("detail.cache_creation")), el("dd", null, fmtInt(s.cache_creation)),
-    el("dt", null, t("detail.output")), el("dd", null, fmtInt(s.tokens_out)),
-    el("dt", null, t("detail.messages")), el("dd", null, fmtInt(s.messages)),
-    el("dt", null, t("detail.tool_calls")), el("dd", null, fmtInt(s.tool_calls)),
-    el("dt", null, t("detail.duration")), el("dd", null, fmtDur(s.duration_seconds)),
-    el("dt", null, t("detail.reads")), el("dd", null, fmtInt(e.reads_total) + " (" + fmtInt(e.reads_unique) + ")"),
-    el("dt", null, t("detail.edits")), el("dd", null, fmtInt(e.edits_total)),
-    el("dt", null, t("detail.bash")), el("dd", null, fmtInt(e.bash_total)),
-    el("dt", null, t("detail.score")), el("dd", null, rep && rep.score != null ? String(rep.score) : "-"),
-  ]);
-  body.appendChild(el("h3", { style: "font-size:13px;margin-bottom:8px" }, t("detail.summary")));
-  body.appendChild(dl);
-  body.appendChild(el("h3", { style: "font-size:13px;margin:16px 0 8px" }, t("detail.findings")));
-  if (rep && rep.findings.length) rep.findings.forEach(f => body.appendChild(buildFinding(f)));
-  else body.appendChild(el("div", { class: "empty" }, t("detail.no_findings")));
-  const backdrop = document.getElementById("modal-backdrop");
-  lastFocus = document.activeElement;
-  backdrop.classList.add("open");
-  document.getElementById("modal-close").focus();
-}
-function closeModal() {
-  document.getElementById("modal-backdrop").classList.remove("open");
-  if (lastFocus && lastFocus.focus) lastFocus.focus();
-}
-
-function openSkill(name) {
-  const s = (DATA.installed.skills || []).find(x => x.name === name);
-  if (!s) return;
-  const body = document.getElementById("modal-body"); clear(body);
-  document.getElementById("modal-title").textContent = s.name;
-  const meta = el("div", { class: "filter", style: "margin-bottom:14px" }, [
-    el("span", { class: "chip cat" }, s.category || "-"),
-    s.version ? el("span", { class: "pill" }, "v" + s.version) : null,
-  ]);
-  body.appendChild(meta);
-  body.appendChild(el("div", { class: "fblock" }, [
-    el("div", { class: "flabel" }, t("skill.purpose")),
-    el("div", { class: "fbody" }, s.description || t("na")),
-  ]));
-  if (s.depends_on && s.depends_on.length) {
-    body.appendChild(el("div", { class: "fblock" }, [
-      el("div", { class: "flabel" }, t("skill.depends")),
-      el("div", { class: "filter" }, s.depends_on.map(d => el("span", { class: "chip cat" }, d))),
-    ]));
-  } else {
-    body.appendChild(el("div", { class: "fblock" }, [
-      el("div", { class: "flabel" }, t("skill.depends")),
-      el("div", { class: "fbody" }, t("skill.no_deps")),
-    ]));
-  }
-  if (s.outputs && s.outputs.length) {
-    body.appendChild(el("div", { class: "fblock" }, [
-      el("div", { class: "flabel" }, t("skill.outputs")),
-      el("div", { class: "filter" }, s.outputs.map(o => el("span", { class: "chip" }, o))),
-    ]));
-  }
-  lastFocus = document.activeElement;
-  document.getElementById("modal-backdrop").classList.add("open");
-  document.getElementById("modal-close").focus();
-}
-
-/* ---------------- export / report ---------------- */
-function buildReport(scope) {
-  const u = DATA.usage, adv = DATA.advisor, tot = u.totals || {};
-  const period = t("range." + state.range);
-  const rep = {
-    title: t("report.title"), generated: new Date().toLocaleString(LANG),
-    period: period, sources: t("report.sources.text"),
-    usage: {
-      sessions: u.session_count, output: tot.output_tokens, fresh_input: tot.input_tokens,
-      cache_read: tot.cache_read_tokens, cache_creation: tot.cache_creation_tokens,
-      assistant_messages: tot.assistant_messages,
-    },
-    sessions: (u.sessions || []).map(s => ({ project: s.project, started: s.start, messages: s.messages, tokens_in: s.fresh_in, tokens_out: s.tokens_out, tokens_total: s.work_tokens })),
-    advisor: adv && adv.available ? { score: adv.score, method: adv.score_method, patterns: adv.patterns, top: (adv.top_opportunities || []).map(f => ({ category: f.category, severity: f.severity, title: (findingText(f.category) || {}).title })) } : null,
-    limitations: t("report.limitations.text"), privacy: t("report.privacy.text"),
-    scope: scope,
-  };
-  return rep;
-}
-function download(filename, content, mime) {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = el("a", { href: url, download: filename });
-  document.body.appendChild(a); a.click();
-  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
-}
-function reportToHTML(rep) {
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let h = "<!doctype html><html><head><meta charset='utf-8'><title>" + esc(rep.title) + "</title>";
-  h += "<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px}h2{font-size:15px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:28px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:4px 6px;text-align:left}.meta{color:#555;font-size:12px}.sev{font-weight:bold;text-transform:uppercase;font-size:10px}.foot{color:#666;font-size:11px;margin-top:24px;border-top:1px solid #999;padding-top:8px}</style></head><body>";
-  h += "<h1>" + esc(rep.title) + "</h1>";
-  h += "<p class='meta'>" + esc(t("report.generated")) + ": " + esc(rep.generated) + " &middot; " + esc(t("report.period")) + ": " + esc(rep.period) + "</p>";
-  h += "<h2>" + esc(t("report.usage")) + "</h2><table><tbody>";
-  h += "<tr><th>" + esc(t("tile.sessions")) + "</th><td>" + rep.usage.sessions + "</td></tr>";
-  h += "<tr><th>" + esc(t("tile.output")) + "</th><td>" + fmtInt(rep.usage.output) + "</td></tr>";
-  h += "<tr><th>" + esc(t("tile.fresh_input")) + "</th><td>" + fmtInt(rep.usage.fresh_input) + "</td></tr>";
-  h += "<tr><th>" + esc(t("tile.cache_read")) + "</th><td>" + fmtInt(rep.usage.cache_read) + "</td></tr>";
-  h += "<tr><th>" + esc(t("tile.cache_creation")) + "</th><td>" + fmtInt(rep.usage.cache_creation) + "</td></tr>";
-  h += "</tbody></table>";
-  if (rep.advisor) {
-    h += "<h2>" + esc(t("report.optimization")) + "</h2>";
-    h += "<p>" + esc(t("opt.title")) + ": <strong>" + (rep.advisor.score == null ? esc(t("na")) : rep.advisor.score) + "</strong> / 100</p>";
-    h += "<table><thead><tr><th>" + esc(t("col.category")) + "</th><th>" + esc(t("col.severity")) + "</th></tr></thead><tbody>";
-    rep.advisor.top.forEach(f => { h += "<tr><td>" + esc(f.title || f.category) + "</td><td class='sev'>" + esc(t("sev." + f.severity)) + "</td></tr>"; });
-    h += "</tbody></table>";
-    h += "<h2>" + esc(t("report.methodology")) + "</h2><p class='meta'>" + esc(rep.advisor.method) + "</p>";
-  }
-  if (rep.scope !== "optimization") {
-    h += "<h2>" + esc(t("tab.sessions")) + "</h2><table><thead><tr><th>" + esc(t("col.project")) + "</th><th>" + esc(t("col.messages")) + "</th><th>" + esc(t("col.total")) + "</th></tr></thead><tbody>";
-    rep.sessions.slice(0, 60).forEach(s => { h += "<tr><td>" + esc(s.project) + "</td><td>" + fmtInt(s.messages) + "</td><td>" + fmtInt(s.tokens_total) + "</td></tr>"; });
-    h += "</tbody></table>";
-  }
-  h += "<h2>" + esc(t("report.limitations")) + "</h2><p class='meta'>" + esc(rep.limitations) + "</p>";
-  h += "<h2>" + esc(t("report.privacy")) + "</h2><p class='meta'>" + esc(rep.privacy) + "</p>";
-  h += "<p class='foot'>" + esc(t("report.sources")) + ": " + esc(rep.sources) + "</p>";
-  h += "</body></html>";
-  return h;
-}
-function reportToCSV(rep) {
-  const esc = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
-  let rows = [["project", "started", "messages", "tokens_in", "tokens_out", "tokens_total"].join(",")];
-  rep.sessions.forEach(s => rows.push([esc(s.project), esc(s.started), s.messages, s.tokens_in, s.tokens_out, s.tokens_total].join(",")));
-  return rows.join("\n");
-}
-function buildPrintReport(rep) {
-  const host = document.getElementById("print-report");
-  host.innerHTML = reportToHTML(rep)
-    .replace(/^[\s\S]*<body>/, "").replace(/<\/body>[\s\S]*$/, "")
-    .replace(/<h2>/g, "<h2>").replace(/class='meta'/g, "class='rmeta'").replace(/class='sev'/g, "class='rsev'").replace(/class='foot'/g, "class='rfoot'");
-}
-function doExport(scope, fmt) {
-  try {
-    const rep = buildReport(scope);
-    const base = "skill-suite-report-" + new Date().toISOString().slice(0, 10);
-    if (fmt === "json") download(base + ".json", JSON.stringify(rep, null, 2), "application/json");
-    else if (fmt === "csv") download(base + ".csv", reportToCSV(rep), "text/csv");
-    else if (fmt === "html") download(base + ".html", reportToHTML(rep), "text/html");
-    else if (fmt === "pdf") { buildPrintReport(rep); setTimeout(() => window.print(), 60); }
-  } catch (e) { showToast(t("toast.export_fail")); }
-}
-function openExport() {
-  const body = document.getElementById("modal-body"); clear(body);
-  document.getElementById("modal-title").textContent = t("export.title");
-  const scopeSel = el("select", null, [
-    el("option", { value: "full" }, t("export.scope.full")),
-    el("option", { value: "optimization" }, t("export.scope.optimization")),
-    el("option", { value: "usage" }, t("export.scope.usage")),
-  ]);
-  const fmts = [["html", t("export.fmt.html")], ["json", t("export.fmt.json")], ["csv", t("export.fmt.csv")], ["pdf", t("export.fmt.pdf")]];
-  const btns = el("div", { class: "filter", style: "margin-top:14px" }, fmts.map(([f, label]) =>
-    el("button", { class: "action" + (f === "pdf" ? " primary" : ""), onclick: () => { doExport(scopeSel.value, f); if (f !== "pdf") closeModal(); } }, label)));
-  body.appendChild(el("div", { class: "filter" }, [el("label", { style: "font-size:13px;color:var(--muted)" }, t("export.scope")), scopeSel]));
-  body.appendChild(btns);
-  body.appendChild(el("p", { class: "desc", style: "margin-top:14px" }, t("export.pdf_hint")));
-  lastFocus = document.activeElement;
-  document.getElementById("modal-backdrop").classList.add("open");
-  document.getElementById("modal-close").focus();
-}
-
-/* ---------------- toast ---------------- */
-let toastTimer = null;
-function showToast(msg) {
-  const el0 = document.getElementById("toast"); el0.textContent = msg; el0.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el0.classList.remove("show"), 5000);
-}
-
-/* ---------------- tabs, theme, lang ---------------- */
-function buildTabs() {
-  const nav = document.getElementById("tabs"); clear(nav);
-  TABS.forEach((id, i) => nav.appendChild(el("button", {
-    role: "tab", id: "tabbtn-" + id, "aria-controls": "tab-" + id, "aria-selected": id === state.tab ? "true" : "false",
-    onclick: () => selectTab(id),
-  }, t("tab." + id))));
-}
-function selectTab(id) {
-  state.tab = id;
-  TABS.forEach(tid => {
-    document.getElementById("tab-" + tid).classList.toggle("active", tid === id);
-    const b = document.getElementById("tabbtn-" + tid); if (b) b.setAttribute("aria-selected", tid === id ? "true" : "false");
+  rows.forEach((r, i) => {
+    let y = H - pad.b;
+    for (const k of kinds) {
+      const v = r[k.key] || 0, h = (H - pad.t - pad.b) * v / max;
+      if (h <= 0) continue;
+      const rc = svgEl("rect", { x: pad.l + i * bw + bw * 0.12, width: Math.max(1, bw * 0.76), y: y - h, height: h, fill: k.color });
+      const ti = svgEl("title"); ti.textContent = r.key + ", " + k.label + ": " + tok(v); rc.appendChild(ti);
+      svg.appendChild(rc); y -= h;
+    }
   });
-  if (DATA && RENDERERS[id]) RENDERERS[id]();
+  const step = Math.max(1, Math.ceil(rows.length / 8));
+  rows.forEach((r, i) => { if (i % step === 0 && r.key) { const tx = svgEl("text", { x: pad.l + i * bw + bw / 2, y: H - 6, "text-anchor": "middle" }); tx.textContent = String(r.key).slice(5); svg.appendChild(tx); } });
+  const legend = el("div", { class: "legend" }, kinds.map(k => el("span", null, [el("span", { class: "sw", style: "background:" + k.color }), k.label])));
+  const twin = el("details", { class: "twin" }, [el("summary", { text: t("table_twin") }), table([
+    { key: "key", label: t("day") },
+    { key: "input", label: t("fresh"), num: true, fmt: r => tok(r.input) },
+    { key: "output", label: t("output"), num: true, fmt: r => tok(r.output) },
+    { key: "cache_write", label: t("cwrite"), num: true, fmt: r => tok(r.cache_write) },
+    { key: "cache_read", label: t("cread"), num: true, fmt: r => tok(r.cache_read) },
+    { key: "messages", label: t("messages"), num: true, fmt: r => num(r.messages, 0) },
+  ], rows, { sort: "key", dir: "asc", tall: true })]);
+  return [legend, rows.length ? svg : el("p", { class: "empty", text: t("nothing") }), twin];
 }
-function applyStaticI18n() {
-  document.documentElement.lang = LANG;
-  document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t(n.getAttribute("data-i18n")); });
-  document.querySelectorAll("[data-i18n-aria]").forEach(n => { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-aria"))); });
-  document.getElementById("lang-label").textContent = LANG.toUpperCase();
-  if (DATA) document.getElementById("stamp").textContent = t("stamp.updated", { time: fmtDate(DATA.generated_at) });
-}
-function setLang(l) { LANG = l; store("cc_lang", l); applyStaticI18n(); buildTabs(); selectTab(state.tab); }
-function currentTheme() { return document.documentElement.getAttribute("data-theme"); }
-function setTheme(mode) {
-  if (mode) document.documentElement.setAttribute("data-theme", mode);
-  else document.documentElement.removeAttribute("data-theme");
-  store("cc_theme", mode || "");
-}
-function effectiveDark() {
-  const th = currentTheme();
-  if (th === "dark") return true; if (th === "light") return false;
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-function toggleTheme() { setTheme(effectiveDark() ? "light" : "dark"); }
 
-/* ---------------- load ---------------- */
-async function loadData() {
-  buildTabs(); applyStaticI18n();
+function spark(values) {
+  const W = 90, H = 22, max = Math.max(1, ...values);
+  const svg = svgEl("svg", { width: W, height: H, "aria-hidden": "true" });
+  const pts = values.map((v, i) => (values.length < 2 ? W / 2 : i * W / (values.length - 1)) + "," + (H - 2 - (H - 4) * v / max)).join(" ");
+  svg.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: "var(--accent)", "stroke-width": "1.5" }));
+  return svg;
+}
+
+// The accounting block is per period; sessions and findings are placed in a
+// period by the day a session ended.
+function acc() { return (STATE.data.accounting || {})[STATE.period] || {}; }
+function inPeriod(iso) {
+  const a = acc();
+  if (STATE.period === "all" || !a.from) return true;
+  if (!iso) return false;
+  const d = String(iso).slice(0, 10);
+  return d >= a.from && d <= a.to;
+}
+function sessionsById() { const m = {}; for (const s of (STATE.data.usage.sessions || [])) m[s.id] = s; return m; }
+function periodFindings() {
+  const adv = STATE.data.advisor || {}, byId = sessionsById(), out = [];
+  for (const rep of adv.session_reports || []) {
+    const s = byId[rep.session_id];
+    if (!s || !inPeriod(s.end)) continue;
+    for (const f of rep.findings || []) out.push(f);
+  }
+  for (const f of adv.aggregate_findings || []) {
+    if (((f.where || {}).sessions || []).some(id => byId[id] && inPeriod(byId[id].end))) out.push(f);
+  }
+  out.sort((a, b) => (BASIS_ORDER.indexOf(a.at_stake.basis) - BASIS_ORDER.indexOf(b.at_stake.basis)) || (b.at_stake.tokens - a.at_stake.tokens));
+  return out;
+}
+function whereText(f) {
+  const w = f.where || {}, p = w.projects || [], s = w.sessions || [], parts = [];
+  if (p.length) parts.push(p.length > 2 ? t("projects_n", { n: p.length }) : p.join(", "));
+  if (s.length > 1) parts.push(t("sessions_n", { n: s.length }));
+  if (w.agents && w.agents.length) parts.push(w.agents.slice(0, 2).join(", "));
+  return parts.join(", ");
+}
+function stakeCell(f) {
+  return el("span", null, [tok(f.at_stake.tokens) + " ", el("span", { class: "tag" + (f.at_stake.basis === "upper-bound" ? "" : " ok"), text: t("basis_" + f.at_stake.basis) })]);
+}
+function originText(o) {
+  o = String(o || "");
+  if (o === "repository copy") return t("origin_copy");
+  if (o === "repository, linked") return t("origin_linked_repo");
+  if (o === "not in the repository") return t("origin_none");
+  if (o.startsWith("linked from ")) return t("origin_linked", { p: o.slice(12) });
+  return o;
+}
+function dispatchCount(u) { return (u.dispatch_models || []).reduce((s, m) => s + m[1], 0); }
+
+function renderConsumption(root) {
+  const a = acc(), k = a.totals || {}, sub = a.subagents || {};
+  root.appendChild(el("div", { class: "figs s12", role: "group", "aria-label": t("tab_consumption") }, [
+    fig(t("work"), tok(a.work_total), t("work_h")), fig(t("fresh"), tok(k.input)), fig(t("output"), tok(k.output)),
+    fig(t("cread"), tok(k.cache_read)), fig(t("cwrite"), tok(k.cache_write)), fig(t("subagents"), pct(sub.share), t("subagents_h")),
+  ]));
+  root.appendChild(panel("s7", t("per_day"), t("per_day_note"), dayChart(a.by_day || [], [
+    { key: "input", label: t("fresh"), color: "var(--k-input)" }, { key: "output", label: t("output"), color: "var(--k-output)" }])));
+  const sessionsOf = {};
+  for (const s of STATE.data.usage.sessions || []) if (inPeriod(s.end)) sessionsOf[s.project] = (sessionsOf[s.project] || 0) + 1;
+  const dispatchesOf = {};
+  for (const u of STATE.data.usage.agent_usage || []) dispatchesOf[u.agent] = dispatchCount(u);
+  root.appendChild(panel("s5", t("where_went"), null, [
+    el("h3", { class: "sub", text: t("by_project") }),
+    table([{ key: "key", label: t("project"), fmt: r => r.key || "-" }, { key: "work", label: t("work"), num: true, fmt: r => tok(r.work) },
+      { key: "share", label: t("share"), num: true, fmt: r => pct(r.share) },
+      { key: "sessions", label: t("sessions"), num: true, sortValue: r => sessionsOf[r.key] || 0, fmt: r => num(sessionsOf[r.key] || 0, 0) }],
+      (a.by_project || []).filter(r => r.work).slice(0, 8), { sort: "work" }),
+    el("h3", { class: "sub", text: t("by_agent") }),
+    table([{ key: "key", label: t("agent"), sortValue: r => r.key || "", fmt: r => r.key || t("main_session") }, { key: "work", label: t("work"), num: true, fmt: r => tok(r.work) },
+      { key: "share", label: t("share"), num: true, fmt: r => pct(r.share) },
+      { key: "d", label: t("dispatches"), num: true, sortValue: r => dispatchesOf[r.key] || 0, fmt: r => r.key ? num(dispatchesOf[r.key] || 0, 0) : "-" }],
+      (a.by_agent || []).filter(r => r.work).slice(0, 8), { sort: "work" }),
+  ]));
+  root.appendChild(panel("s12", t("findings"), t("findings_note"), table([
+    { key: "category", label: t("finding"), fmt: f => t("cat_" + f.category) },
+    { key: "where", label: t("where"), sortValue: f => whereText(f), fmt: f => whereText(f) },
+    { key: "stake", label: t("at_stake"), num: true, sortValue: f => f.at_stake.tokens, fmt: stakeCell },
+    { key: "action", label: t("action"), sortValue: f => (f.action || {}).key || "", fmt: f => (f.action && f.action.key) ? t("act_" + f.action.key) : "-" },
+    { key: "skill", label: t("skill"), sortValue: f => (f.action || {}).skill || "", fmt: f => (f.action && f.action.skill) ? el("code", { text: f.action.skill }) : "-" },
+  ], periodFindings().slice(0, 15), { empty: t("no_findings") })));
+  const byId = sessionsById();
+  root.appendChild(panel("s12", t("heaviest"), null, table([
+    { key: "end", label: t("date"), fmt: r => day(r.end) }, { key: "project", label: t("project") },
+    { key: "dur", label: t("duration"), num: true, sortValue: r => (byId[r.id] || {}).duration_seconds || 0, fmt: r => dur((byId[r.id] || {}).duration_seconds) },
+    { key: "work_tokens", label: t("work"), num: true, fmt: r => tok(r.work_tokens) },
+    { key: "out", label: t("output"), num: true, sortValue: r => (byId[r.id] || {}).tokens_out || 0, fmt: r => tok((byId[r.id] || {}).tokens_out) },
+    { key: "agent_messages", label: t("with_agents"), fmt: r => r.agent_messages ? t("yes") : t("no") },
+  ], a.heaviest_sessions || [], { sort: "work_tokens" })));
+}
+
+function renderModels(root) {
+  const a = acc(), d = STATE.data;
+  root.appendChild(panel("s12", t("models"), null, table([
+    { key: "key", label: t("model"), fmt: r => r.key ? el("code", { text: r.key }) : el("span", { class: "muted", text: t("no_model") }) },
+    { key: "messages", label: t("messages"), num: true, fmt: r => num(r.messages, 0) },
+    { key: "output", label: t("output"), num: true, fmt: r => tok(r.output) },
+    { key: "cache_read", label: t("cread"), num: true, fmt: r => tok(r.cache_read) },
+    { key: "work", label: t("work"), num: true, fmt: r => tok(r.work) },
+    { key: "share", label: t("share"), num: true, fmt: r => pct(r.share) },
+  ], (a.by_model || []).filter(r => r.messages), { sort: "work" })));
+  const usage = d.usage.agent_usage || [];
+  root.appendChild(panel("s6", t("dispatch_by_agent"), t("all_time"), table([
+    { key: "agent", label: t("agent") },
+    { key: "n", label: t("dispatches"), num: true, sortValue: dispatchCount, fmt: r => num(dispatchCount(r), 0) },
+    { key: "models", label: t("real_models"), sortValue: r => ((r.dispatch_models || [])[0] || [])[0] || "", fmt: r => (r.dispatch_models || []).map(m => (m[0] || "?") + " " + m[1]).join(", ") },
+    { key: "requested", label: t("requested"), sortValue: r => ((r.requested || [])[0] || [])[0] || "", fmt: r => (r.requested || []).map(m => m[0] + " " + m[1]).join(", ") || "-" },
+  ], usage, { sort: "n", tall: true })));
+  const tc = d.tier_conformance || {};
+  root.appendChild(panel("s6", t("tiers"), t("tiers_note"), [
+    el("div", { class: "figs three" }, [fig(t("checkable"), num(tc.checkable_dispatches || 0, 0)), fig(t("below_floor"), num(tc.below_floor || 0, 0)), fig(t("not_checkable"), num(tc.not_checkable_dispatches || 0, 0))]),
+    el("p", { class: "note", text: t("strongest_src", { m: tc.strongest || "-", s: t("src_" + (tc.strongest_source || "")) }) }),
+    table([
+      { key: "agent", label: t("agent") },
+      { key: "kind", label: t("rule"), fmt: r => el("span", { class: "tag", title: r.rule || "", text: t("kind_" + r.kind) }) },
+      { key: "dispatches", label: t("dispatches"), num: true, fmt: r => num(r.dispatches, 0) },
+      { key: "below_floor", label: t("below_floor"), num: true, sortValue: r => r.below_floor || 0, fmt: r => r.checkable ? el("span", { class: "tag " + (r.below_floor ? "warn" : "ok"), text: num(r.below_floor || 0, 0) }) : "-" },
+    ], (tc.agents || []).filter(r => r.dispatches), { sort: "below_floor", tall: true })]));
+  const per = {};
+  for (const r of d.usage.usage_cube || []) { if (!r.agent) continue; const key = r.agent + "|" + (r.model || ""); per[key] = (per[key] || 0) + (r.input || 0) + (r.output || 0); }
+  const rows = [];
+  for (const u of usage) {
+    const dm = (u.dispatch_models || []).filter(m => m[0]);
+    if (dm.length < 2) continue;
+    for (const [m, n] of dm) rows.push({ agent: u.agent, model: m, dispatches: n, per: n ? (per[u.agent + "|" + m] || 0) / n : 0 });
+  }
+  root.appendChild(panel("s12", t("same_work"), t("same_work_note") + " " + t("all_time"), table([
+    { key: "agent", label: t("agent") }, { key: "model", label: t("model"), fmt: r => el("code", { text: r.model }) },
+    { key: "dispatches", label: t("dispatches"), num: true, fmt: r => num(r.dispatches, 0) },
+    { key: "per", label: t("per_dispatch"), num: true, fmt: r => tok(r.per) },
+  ], rows, { sort: "agent", dir: "asc", empty: t("none_multi") })));
+}
+
+function renderSuite(root) {
+  const d = STATE.data, inv = d.inventory || { items: [], missing: [] };
+  const linked = inv.items.filter(i => String(i.origin || "").startsWith("linked from")).length;
+  root.appendChild(el("div", { class: "figs s12", role: "group", "aria-label": t("suite_title") }, [
+    fig(t("installed"), num(inv.installed_skills || 0, 0) + " / " + num(inv.installed_agents || 0, 0), "skills / agents"),
+    fig(t("repository"), d.repository && d.repository.found ? num((d.repository.skills || []).length, 0) + " / " + num((d.repository.agents || []).length, 0) : t("absent"), "skills / agents"),
+    fig(t("differ"), num(inv.differs || 0, 0)), fig(t("linked_elsewhere"), num(linked, 0)), fig(t("not_installed"), num((inv.missing || []).length, 0)),
+  ]));
+  if ((inv.missing || []).length || inv.differs) {
+    root.appendChild(panel("s12", t("not_installed"), t("reinstall"), [
+      el("p", null, el("code", { class: "code", text: "cd " + ((d.repository || {}).path || "<repository>") + " && bash install.sh --all" })),
+      el("p", { class: "muted", text: (inv.missing || []).map(m => m.name).join(", ") || "-" })]));
+  }
+  const host = el("div");
+  const f = STATE.filter;
+  const q = el("input", { type: "search", placeholder: t("search"), "aria-label": t("search"), value: f.q, oninput: e => { f.q = e.target.value; draw(); } });
+  const kind = el("select", { "aria-label": t("kind"), onchange: e => { f.kind = e.target.value; draw(); } },
+    [["", t("all_kinds")], ["skill", t("kind_skill")], ["agent", t("kind_agent")]].map(([v, l]) => el("option", { value: v, selected: f.kind === v }, l)));
+  const state = el("select", { "aria-label": t("state"), onchange: e => { f.state = e.target.value; draw(); } },
+    [["", t("all_states")], ["current", t("state_current")], ["differs", t("state_differs")], ["none", t("state_none")]].map(([v, l]) => el("option", { value: v, selected: f.state === v }, l)));
+  function draw() {
+    clear(host);
+    const ql = f.q.toLowerCase();
+    const items = inv.items.filter(i => (!f.kind || i.kind === f.kind) && (!f.state || (f.state === "none" ? !i.state : i.state === f.state))
+      && (!ql || (i.name + " " + (i.description || "") + " " + (i.origin || "")).toLowerCase().includes(ql)));
+    host.appendChild(table([
+      { key: "name", label: t("name"), fmt: i => el("code", { class: "name", text: i.name }) },
+      { key: "kind", label: t("kind"), fmt: i => t("kind_" + i.kind) },
+      { key: "origin", label: t("origin"), fmt: i => el("span", { title: i.link || i.path || "", text: originText(i.origin) }) },
+      { key: "state", label: t("state"), sortValue: i => i.state || "", fmt: i => el("span", { class: "tag" + (i.state === "differs" ? " warn" : i.state === "current" ? " ok" : ""), text: i.state ? t("state_" + i.state) : t("state_none") }) },
+      { key: "uses", label: t("uses"), num: true, fmt: i => num(i.uses || 0, 0) },
+      { key: "last_used", label: t("last_used"), sortValue: i => i.last_used || "", fmt: i => day(i.last_used) },
+      { key: "description", label: t("description"), fmt: i => el("span", { title: i.description || "", text: (i.description || "").length > 120 ? i.description.slice(0, 117) + "..." : (i.description || "-") }) },
+    ], items, { sort: "name", dir: "asc", tall: true }));
+  }
+  draw();
+  root.appendChild(panel("s12", t("inventory"), t("inventory_note"), [el("div", { class: "filters" }, [q, kind, state]), host]));
+  const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  const idle = inv.items.filter(i => !i.last_used || String(i.last_used).slice(0, 10) < cutoff);
+  root.appendChild(panel("s12", t("never_used"), t("never_used_note"), el("p", { class: "muted", text: idle.map(i => i.name).join(", ") || "-" })));
+}
+
+function renderProjects(root) {
+  const a = acc(), d = STATE.data;
+  const cube = (d.usage.usage_cube || []).filter(r => inPeriod(r.day)), sessions = (d.usage.sessions || []).filter(s => inPeriod(s.end));
+  const info = {};
+  for (const r of cube) {
+    const p = info[r.project] = info[r.project] || { days: {}, agentWork: 0, work: 0 };
+    const w = (r.input || 0) + (r.output || 0);
+    p.work += w; if (r.agent) p.agentWork += w;
+    if (r.day) p.days[r.day] = (p.days[r.day] || 0) + w;
+  }
+  const last = {}, count = {};
+  for (const s of sessions) { count[s.project] = (count[s.project] || 0) + 1; if (!last[s.project] || s.end > last[s.project]) last[s.project] = s.end; }
+  const rows = (a.by_project || []).filter(r => r.work).map(r => Object.assign({}, r, {
+    last: last[r.key] || null, sessions: count[r.key] || 0, active: Object.keys((info[r.key] || {}).days || {}).length,
+    agents: info[r.key] && info[r.key].work ? info[r.key].agentWork / info[r.key].work : 0,
+    series: Object.keys((info[r.key] || {}).days || {}).sort().map(k => info[r.key].days[k]),
+  }));
+  const host = el("div");
+  function draw() {
+    clear(host);
+    host.appendChild(table([
+      { key: "key", label: t("project"), fmt: r => r.key || "-" }, { key: "last", label: t("last_worked"), sortValue: r => r.last || "", fmt: r => day(r.last) },
+      { key: "sessions", label: t("sessions"), num: true, fmt: r => num(r.sessions, 0) }, { key: "active", label: t("active_days"), num: true, fmt: r => num(r.active, 0) },
+      { key: "output", label: t("output"), num: true, fmt: r => tok(r.output) }, { key: "work", label: t("work"), num: true, fmt: r => tok(r.work) },
+      { key: "agents", label: t("agents_share"), num: true, fmt: r => pct(r.agents) }, { key: "trend", label: t("trend"), sortValue: r => r.work, fmt: r => spark(r.series) },
+    ], rows, { sort: "work", onRow: r => { STATE.project = r.key; draw(); }, selected: r => r.key === STATE.project }));
+    const p = STATE.project && rows.find(r => r.key === STATE.project);
+    if (!p) { host.appendChild(el("p", { class: "note", style: "margin-top:10px", text: t("select_project") })); return; }
+    const byDay = {};
+    for (const r of cube) {
+      if (r.project !== p.key || !r.day) continue;
+      const x = byDay[r.day] = byDay[r.day] || { key: r.day, input: 0, output: 0, cache_read: 0, cache_write: 0, messages: 0 };
+      x.input += r.input || 0; x.output += r.output || 0; x.cache_read += r.cache_read || 0; x.cache_write += r.cache_write || 0; x.messages += r.messages || 0;
+    }
+    const days = Object.keys(byDay).sort().map(k => byDay[k]);
+    const findings = periodFindings().filter(f => ((f.where || {}).projects || []).includes(p.key)).slice(0, 8);
+    host.appendChild(el("div", { class: "grid", style: "margin-top:14px" }, [
+      panel("s7", t("project_days", { p: p.key }), null, dayChart(days, [{ key: "input", label: t("fresh"), color: "var(--k-input)" }, { key: "output", label: t("output"), color: "var(--k-output)" }])),
+      panel("s5", t("findings"), null, table([{ key: "category", label: t("finding"), fmt: f => t("cat_" + f.category) },
+        { key: "stake", label: t("at_stake"), num: true, sortValue: f => f.at_stake.tokens, fmt: stakeCell }], findings, { empty: t("no_findings") })),
+    ]));
+  }
+  draw();
+  root.appendChild(panel("s12", t("projects"), null, host));
+}
+
+function renderSources(root) {
+  const d = STATE.data, u = d.usage || {}, a = acc();
+  const kv = pairs => el("dl", { class: "kv" }, pairs.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", null, v)]));
+  root.appendChild(panel("s6", t("sources"), null, kv([
+    [t("generated"), d.generated_at || "-"], [t("transcripts"), num(u.transcript_files || 0, 0)], [t("sessions"), num(u.session_count || 0, 0)],
+    [t("skills_dir"), el("code", { text: (d.installed || {}).skills_dir || "-" })], [t("agents_dir"), el("code", { text: (d.installed || {}).agents_dir || "-" })],
+    [t("repo"), d.repository && d.repository.found ? el("code", { text: d.repository.path }) : t("absent")],
+    [t("tiers_file"), (d.tier_conformance || {}).rules_file ? el("code", { text: d.tier_conformance.rules_file }) : t("absent")],
+    [t("config"), (d.config || {}).present ? t("found") : t("absent")], [t("undated"), num(a.undated_messages || 0, 0)],
+  ])));
+  const out = el("p", { class: "muted", role: "status" });
+  root.appendChild(panel("s6", t("privacy"), null, [
+    el("p", { text: t("privacy_text") }), el("h3", { class: "sub", text: t("measures") }), el("p", { text: t("measures_text") }),
+    el("button", { class: "plain", type: "button", onclick: async () => {
+      try { const r = await fetch("/api/privacy/clear-derived", { method: "POST" }); const j = await r.json(); out.textContent = t("clear_result", { d: j.projects_dir || "" }); }
+      catch (e) { out.textContent = String(e); }
+    } }, t("clear")), out]));
+}
+
+function segment(id, options, current, onPick, label) {
+  const host = document.getElementById(id); clear(host); host.setAttribute("aria-label", label);
+  for (const [v, l] of options) host.appendChild(el("button", { type: "button", "aria-pressed": String(v === current), onclick: () => onPick(v) }, l));
+}
+
+function render() {
+  document.documentElement.lang = STATE.lang;
+  document.documentElement.dataset.theme = STATE.theme;
+  for (const n of document.querySelectorAll("[data-i18n]")) n.textContent = t(n.dataset.i18n);
+  document.getElementById("theme").textContent = STATE.theme === "dark" ? t("theme_light") : t("theme_dark");
+  segment("period", PERIODS.map(p => [p, t("p" + p)]), STATE.period, v => { STATE.period = v; store("period", v); render(); }, t("period"));
+  segment("lang", [["en", "EN"], ["fr", "FR"]], STATE.lang, v => { STATE.lang = v; store("lang", v); render(); }, t("language"));
+  const tabs = document.getElementById("tabs"); clear(tabs);
+  for (const name of TABS) {
+    tabs.appendChild(el("button", {
+      type: "button", role: "tab", id: "tab-" + name, "aria-selected": String(STATE.tab === name), "aria-controls": "view", tabindex: STATE.tab === name ? "0" : "-1",
+      onclick: () => { STATE.tab = name; store("tab", name); render(); },
+      onkeydown: e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const i = TABS.indexOf(name), next = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+        STATE.tab = next; store("tab", next); render(); document.getElementById("tab-" + next).focus();
+      },
+    }, t("tab_" + name)));
+  }
+  if (!STATE.data) return;
+  const main = document.getElementById("main"); clear(main);
+  document.getElementById("refreshed").textContent = t("refreshed", { t: new Date(STATE.data.generated_at).toLocaleTimeString(STATE.lang, { hour: "2-digit", minute: "2-digit" }) });
+  const view = el("div", { class: "grid", id: "view", role: "tabpanel", "aria-labelledby": "tab-" + STATE.tab });
+  main.appendChild(view);
+  ({ consumption: renderConsumption, models: renderModels, suite: renderSuite, projects: renderProjects, sources: renderSources })[STATE.tab](view);
+}
+
+function report() {
+  const a = acc(), k = a.totals || {}, tc = STATE.data.tier_conformance || {}, inv = STATE.data.inventory || {};
+  const lines = ["# " + t("report_title"), "",
+    t("period") + ": " + t("p" + STATE.period) + (a.from ? " (" + a.from + " to " + a.to + ")" : ""), t("generated") + ": " + STATE.data.generated_at, "",
+    "## " + t("tab_consumption"), "", "| | |", "|---|---|",
+    "| " + t("work") + " | " + tok(a.work_total) + " |", "| " + t("fresh") + " | " + tok(k.input) + " |", "| " + t("output") + " | " + tok(k.output) + " |",
+    "| " + t("cread") + " | " + tok(k.cache_read) + " |", "| " + t("cwrite") + " | " + tok(k.cache_write) + " |", "| " + t("subagents") + " | " + pct((a.subagents || {}).share) + " |", "",
+    "## " + t("findings"), "", "| " + [t("finding"), t("where"), t("at_stake"), t("action"), t("skill")].join(" | ") + " |", "|---|---|---|---|---|"];
+  for (const f of periodFindings().slice(0, 15)) {
+    lines.push("| " + [t("cat_" + f.category), whereText(f) || "-", tok(f.at_stake.tokens) + " (" + t("basis_" + f.at_stake.basis) + ")",
+      f.action && f.action.key ? t("act_" + f.action.key) : "-", (f.action || {}).skill || "-"].join(" | ") + " |");
+  }
+  lines.push("", "## " + t("tiers"), "", t("checkable") + ": " + (tc.checkable_dispatches || 0) + ", " + t("below_floor") + ": " + (tc.below_floor || 0) + ", " + t("not_checkable") + ": " + (tc.not_checkable_dispatches || 0),
+    "", "## " + t("suite_title"), "", t("differ") + ": " + (inv.differs || 0) + ", " + t("not_installed") + ": " + (inv.missing || []).length, "");
+  return lines.join("\n");
+}
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type: type }));
+  const link = el("a", { href: url, download: name }); document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function fetchData() {
+  const status = document.getElementById("status");
+  if (status) status.textContent = t("loading");
   try {
-    const r = await fetch("/api/data");
-    if (!r.ok) throw new Error("http " + r.status);
-    DATA = await r.json();
-    if (DATA.error) throw new Error(DATA.error);
+    const r = await fetch("/api/data", { cache: "no-store" });
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error || String(r.status));
+    STATE.data = j;
   } catch (e) {
-    showToast(t("toast.load_fail"));
-    document.getElementById("tab-dashboard").appendChild(el("div", { class: "panel" }, el("div", { class: "empty" }, t("toast.load_fail"))));
+    const main = document.getElementById("main"); clear(main);
+    main.appendChild(el("div", { class: "status", role: "alert", text: t("load_failed", { e: e.message || e }) }));
     return;
   }
-  applyStaticI18n();
-  selectTab(state.tab);
+  render();
 }
 
-/* ---------------- events ---------------- */
-document.getElementById("btn-theme").addEventListener("click", toggleTheme);
-document.getElementById("btn-lang").addEventListener("click", () => setLang(LANG === "en" ? "fr" : "en"));
-document.getElementById("btn-export").addEventListener("click", openExport);
-document.getElementById("modal-close").addEventListener("click", closeModal);
-document.getElementById("modal-backdrop").addEventListener("click", (e) => { if (e.target.id === "modal-backdrop") closeModal(); });
-// Focus trap: while the dialog is open, keep Tab within it.
-document.getElementById("modal-backdrop").addEventListener("keydown", (e) => {
-  if (e.key !== "Tab") return;
-  const modal = document.getElementById("modal");
-  const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-  if (!focusable.length) return;
-  const first = focusable[0], last = focusable[focusable.length - 1];
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
-  if (document.getElementById("modal-backdrop").classList.contains("open")) return;
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
-  const tag = (e.target.tagName || "").toLowerCase();
-  if (tag === "input" || tag === "select" || tag === "textarea") return;
-  const idx = TABS.indexOf(state.tab);
-  if (e.key === "ArrowRight" && idx >= 0) { e.preventDefault(); selectTab(TABS[(idx + 1) % TABS.length]); document.getElementById("tabbtn-" + state.tab).focus(); }
-  if (e.key === "ArrowLeft" && idx >= 0) { e.preventDefault(); selectTab(TABS[(idx - 1 + TABS.length) % TABS.length]); document.getElementById("tabbtn-" + state.tab).focus(); }
-});
-
-/* ---------------- init ---------------- */
 (function init() {
-  const savedLang = load("cc_lang"); if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
-  const savedTheme = load("cc_theme"); if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
-  loadData();
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  STATE.lang = load("lang") || ((navigator.language || "en").startsWith("fr") ? "fr" : "en");
+  STATE.theme = load("theme") || (prefersDark ? "dark" : "light");
+  STATE.period = PERIODS.includes(load("period")) ? load("period") : "30";
+  STATE.tab = TABS.includes(load("tab")) ? load("tab") : "consumption";
+  document.getElementById("theme").addEventListener("click", () => { STATE.theme = STATE.theme === "dark" ? "light" : "dark"; store("theme", STATE.theme); render(); });
+  document.getElementById("refresh").addEventListener("click", fetchData);
+  document.getElementById("export-md").addEventListener("click", () => STATE.data && download("control-center-" + STATE.period + ".md", report(), "text/markdown"));
+  document.getElementById("export-json").addEventListener("click", () => STATE.data && download("control-center-data.json", JSON.stringify(STATE.data, null, 2), "application/json"));
+  render();
+  fetchData();
 })();
 </script>
 </body>
