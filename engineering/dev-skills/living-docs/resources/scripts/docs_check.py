@@ -35,14 +35,15 @@ BLOCK = re.compile(r"```mermaid\s*\n(.*?)```", re.S)
 SOURCE = re.compile(r"^\s*%%\s*source:\s*(.+?)\s*$", re.M)
 EXTERNAL = re.compile(r"^\s*%%\s*external:\s*(.+?)\s*$", re.M)
 CLASS_DECL = re.compile(r"^\s*class\s+([A-Za-z_]\w*)", re.M)
-CLASS_BODY = re.compile(r"^\s*class\s+[A-Za-z_]\w*\s*(?:~[^~]*~)?\s*\{(.*?)\}", re.M | re.S)
+CLASS_BODY = re.compile(r"^\s*class\s+([A-Za-z_]\w*)\s*(?:~[^~]*~)?\s*\{(.*?)\}", re.M | re.S)
 METHOD_NAME = re.compile(r"([A-Za-z_]\w*)\s*\(")
 WORD = re.compile(r"[A-Za-z_]\w*")
 RELATION = re.compile(
     r"^\s*([A-Za-z_]\w*)\s*(?:\"[^\"]*\"\s*)?"
     r"(?:<\|--|--\|>|\*--|--\*|o--|--o|-->|<--|\.\.>|<\.\.|\.\.\|>|<\|\.\.|--|\.\.)"
     r"\s*(?:\"[^\"]*\"\s*)?([A-Za-z_]\w*)", re.M)
-PARTICIPANT = re.compile(r"^\s*participant\s+([A-Za-z_]\w*)", re.M)
+PARTICIPANT = re.compile(r"^\s*(?:participant|actor)\s+([A-Za-z_]\w*)", re.M)
+MESSAGE = re.compile(r"^\s*([A-Za-z_]\w*)\s*(?:-->>|->>|-->|->|--x|-x|--\)|-\))\s*[+-]?\s*([A-Za-z_]\w*)\s*:", re.M)
 SOURCE_EXT = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".py", ".prisma", ".java", ".kt",
               ".go", ".cs", ".rb", ".php", ".rs", ".swift"}
 # Tool output only: a business package may well be called "reports" or "build".
@@ -85,26 +86,63 @@ def diagram_names(block, kind):
     its words may be the name; the claim fails only when none is defined.
     """
     if kind == "sequenceDiagram":
-        return set(PARTICIPANT.findall(block)), set()
+        names = set(PARTICIPANT.findall(block))
+        for a, b in MESSAGE.findall(block):
+            names.update((a, b))
+        return names, set()
     members = set()
-    for body in CLASS_BODY.findall(block):
+    for owner, body in CLASS_BODY.findall(block):
         for line in body.splitlines():
             line = line.strip().lstrip("+-#~").strip()
             if not line or line.startswith(("%%", "<<")):
                 continue
             method = METHOD_NAME.match(line)
             if method:
-                members.add((method.group(1),))
+                members.add((owner, (method.group(1),)))
             else:
                 words = tuple(w for w in WORD.findall(re.sub(r"<[^>]*>", "", line)) if w not in MERMAID_WORDS)
                 if words:
-                    members.add(words)
+                    members.add((owner, words))
     flat = CLASS_BODY.sub(lambda m: m.group(0).split("{")[0], block)
     flat = re.sub(r"^\s*(%%|note\b).*$", "", flat, flags=re.M)
     types = set(CLASS_DECL.findall(flat))
     for a, b in RELATION.findall(flat):
         types.update((a, b))
     return types - MERMAID_WORDS, members
+
+
+TYPE_START = r"\b(class|interface|struct|record|object|trait|enum|type|model)\s+{name}\b"
+
+
+def type_body(text, name):
+    """The source of one type's body, so a member is looked for in its own type
+    and not anywhere a key of the same name appears. Braced languages by brace
+    matching; Python by indentation. None when the type is not found."""
+    m = re.search(TYPE_START.format(name=re.escape(name)), text)
+    if not m:
+        return None
+    rest = text[m.end():]
+    line_end = rest.find("\n")
+    head = rest if line_end < 0 else rest[:line_end]
+    if head.rstrip().endswith(":") and "{" not in head:
+        start_line = text.rfind("\n", 0, m.start()) + 1
+        indent = len(text[start_line:m.start()]) - len(text[start_line:m.start()].lstrip())
+        out = []
+        for l in rest[line_end + 1:].splitlines():
+            if l.strip() and len(l) - len(l.lstrip()) <= indent:
+                break
+            out.append(l)
+        return "\n".join(out)
+    open_at = rest.find("{")
+    if open_at < 0:
+        return head
+    depth = 0
+    for i, ch in enumerate(rest[open_at:], open_at):
+        depth += ch == "{"
+        depth -= ch == "}"
+        if depth == 0:
+            return rest[open_at + 1:i]
+    return rest[open_at + 1:]
 
 
 def git_time(root, *paths):
@@ -149,11 +187,17 @@ def check_diagrams(root, docs, errors, warnings):
             for name in sorted(types - external):
                 if not defines(name).search(text):
                     errors.append(f"{rel}: '{name}' not defined under {', '.join(sources)}")
-            for claim in sorted(members):
+            for owner, claim in sorted(members):
                 if external.intersection(claim):
                     continue
-                if not any(defines(n, member=True).search(text) for n in claim):
-                    errors.append(f"{rel}: member '{' '.join(claim)}' not found under {', '.join(sources)}")
+                body = type_body(text, owner)
+                if body is None:
+                    continue  # the type itself is already reported missing
+                if not any(defines(n, member=True).search(body) for n in claim):
+                    errors.append(f"{rel}: member '{' '.join(claim)}' not found in {owner} under {', '.join(sources)}")
+            for name in sorted(external):
+                if name and defines(name).search(text):
+                    warnings.append(f"{rel}: '{name}' is listed as external but the code defines it")
             doc_t, src_t = git_time(root, str(md.relative_to(root))), git_time(root, *sources)
             if doc_t and src_t and src_t > doc_t:
                 warnings.append(f"{rel}: its source changed after the diagram was last updated")
@@ -171,7 +215,9 @@ def check_packages(root, docs, package_roots, errors, warnings):
             continue
         for pkg in sorted(d for d in base.iterdir()
                           if d.is_dir() and d.name not in SKIP_DIRS and not d.name.startswith((".", "_"))):
-            if not re.search(rf"(^|[\s|`/]){re.escape(pkg.name)}([\s|`/]|$)", listed, re.M):
+            cells = {c.strip().strip("`").rstrip("/") for row in listed.splitlines()
+                     if row.strip().startswith("|") for c in row.strip().strip("|").split("|")}
+            if not any(c == pkg.name or c.endswith("/" + pkg.name) for c in cells):
                 errors.append(f"packages.md: package '{r}/{pkg.name}' not listed")
             if not (docs / "architecture" / pkg.name / "classes.md").exists():
                 warnings.append(f"{(docs / 'architecture' / pkg.name / 'classes.md').relative_to(root)}: no class diagram yet")
@@ -196,25 +242,30 @@ def check_known_issues(root, docs, errors, warnings):
     if not ki.exists():
         warnings.append(f"{ki.relative_to(root)}: no known issues register yet")
         return
-    header, seen = None, set()
+    header, id_col, seen = None, None, set()
     for n, line in enumerate(ki.read_text(errors="replace").splitlines(), 1):
         s = line.strip()
         if not s.startswith("|"):
-            header = None if not s else header
+            header, id_col = None, None
             continue
         cells = [c.strip() for c in s.strip("|").split("|")]
         if re.match(r"^\|\s*:?-", s):
             continue
         if header is None:
             header = cells
+            names = [c.lower() for c in cells]
+            id_col = names.index("id") if "id" in names else None
             continue
+        if id_col is None:
+            continue  # a table that is not the register, a legend for instance
         if len(cells) != len(header) or not all(cells):
             errors.append(f"KNOWN_ISSUES.md:{n}: {sum(1 for c in cells if c)} of {len(header)} columns filled")
-        if not KI_ID.fullmatch(cells[0]):
-            errors.append(f"KNOWN_ISSUES.md:{n}: id '{cells[0]}' is not KI-NNN")
-        elif cells[0] in seen:
-            errors.append(f"KNOWN_ISSUES.md:{n}: id {cells[0]} used twice")
-        seen.add(cells[0])
+        ident = cells[id_col] if id_col < len(cells) else ""
+        if not KI_ID.fullmatch(ident):
+            errors.append(f"KNOWN_ISSUES.md:{n}: id '{ident}' is not KI-NNN")
+        elif ident in seen:
+            errors.append(f"KNOWN_ISSUES.md:{n}: id {ident} used twice")
+        seen.add(ident)
         for path, lineno in PATH_LINE.findall(s):
             target, candidates = resolve(root, path)
             if candidates > 1:
