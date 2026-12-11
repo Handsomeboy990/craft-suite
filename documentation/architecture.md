@@ -3,7 +3,7 @@
 ## Overview
 
 The Craft Suite is a library of 189 skills in nineteen groups across
-nine trees, plus forty-four agents, shared resources, the configuration contract,
+nine trees, plus forty-five agents, shared resources, the configuration contract,
 an optional local dashboard, per-domain plugins, documentation, a demonstration
 project and validation scripts. The repository was called
 `claude-writer-suite` until 3.0.0.
@@ -34,7 +34,7 @@ craft-suite/
 │   ├── dev-skills/        64
 │   ├── delivery-skills/   11
 │   └── devops-skills/     17
-├── agents/                44 role definitions, repository wide
+├── agents/                45 role definitions, repository wide
 │   ├── core/              13
 │   ├── development/        7
 │   ├── design/             4
@@ -148,7 +148,7 @@ Three layers, kept apart.
 
 | Layer | Value |
 |---|---|
-| Skill language | English, all 189 skills and all 44 agents |
+| Skill language | English, all 189 skills and all 45 agents |
 | System language | English: paths, identifiers, config keys, commits, technical documentation |
 | Output language | the recipient's, set per project in the configuration |
 

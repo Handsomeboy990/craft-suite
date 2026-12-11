@@ -1,6 +1,6 @@
 # Craft Suite
 
-**Craft, encoded.** 189 skills and 44 agents that hold an agent to a
+**Craft, encoded.** 189 skills and 45 agents that hold an agent to a
 professional standard: write, produce documents, build software, secure it,
 research, run a job search, evaluate opportunities, and review its own work.
 
@@ -34,7 +34,7 @@ the optional Control Center and the report also want `python3`.
 git clone https://github.com/Handsomeboy990/craft-suite.git
 cd craft-suite
 bash install.sh              # a menu, pick the trees you want
-bash install.sh --all        # or take all 189 and the 44 agents
+bash install.sh --all        # or take all 189 and the 45 agents
 bash install.sh --configure
 ```
 
@@ -58,7 +58,7 @@ tree dependency those skills declare.
 |---|---|---|---|
 | `craft-writing` | novelist, screenwriter, editor, critic, proofreader | 42 | 44 |
 | `craft-documents` | technical writer, report author, PDF producer, editorial lead, community manager | 9 | 11 and 1 agent |
-| `craft-engineering` | a delivery team, from specification to production | 92 | 94 and 32 agents |
+| `craft-engineering` | a delivery team, from specification to production | 92 | 94 and 33 agents |
 | `craft-security` | defensive engineer, and auditor under written authorization | 15 | 21 and 6 agents |
 | `craft-research` | researcher who cites only what was actually read | 6 | 8 and 4 agents |
 | `craft-career` | job search that never invents a listing | 7 | 9 |
@@ -69,7 +69,7 @@ Each plugin is self contained, which is why the second column is larger. The
 security bundle is the one that currently reaches into another tree: its
 `vulnerability-assessment` declares `security-audit`, which lives in the
 engineering tree, so the bundle carries that skill and the three it depends on
-in turn. The engineering plugin ships 32 of the 44 agents. The security tools
+in turn. The engineering plugin ships 33 of the 45 agents. The security tools
 with no role in the delivery sequence, `web-auditor`, `penetration-tester`,
 `reverse-engineer` and the `pentest-attacker` and `pentest-verifier` pair, ship
 with `craft-security`, alongside `security-engineer`, which both plugins carry.
@@ -123,7 +123,7 @@ emoji, no em dash. Both are enforced by `tests/validate-rules.sh` in CI.
 | Installation options in detail | [documentation/installation.md](documentation/installation.md) |
 | Configuration reference | [documentation/configuration.md](documentation/configuration.md) |
 | Plugins, and how the bundles are built | [documentation/plugins.md](documentation/plugins.md) |
-| The 44 agents | [documentation/agents.md](documentation/agents.md) |
+| The 45 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture of the repository | [documentation/architecture.md](documentation/architecture.md) |
 | Local usage dashboard, in tokens | [control-center/README.md](control-center/README.md) |
 | What comes next | [docs/ROADMAP.md](docs/ROADMAP.md) |

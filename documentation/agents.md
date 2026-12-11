@@ -67,6 +67,7 @@ sequence. `tests/validate-counts.sh` fails when the two disagree on the count.
 | `web-auditor` | auditing a live site from its URL | a URL, and authorization for anything active | `security-engineer`, then `compliance-verifier` |
 | `reverse-engineer` | how an owned or authorized artifact behaves without its source | an artifact, and the entitlement or written authorization | `security-engineer` for a weakness, the implementing engineer for an original build |
 | `qa-engineer` | test strategy and the quality gate | implementation | `release-engineer` |
+| `test-author` | a change's tests from its criteria, written without reading the implementation | a behaviour change, before its implementation | the implementer with the red run, `qa-engineer` with the read log |
 | `playwright-engineer` | browser verification | a working interface | `qa-engineer` |
 | `ui-ux-engineer` | the rendered experience | requirements | `frontend-engineer` |
 | `design-verification` | design drift and generic defaults, against intent | a built interface, before it ships | `ui-ux-engineer`, `frontend-engineer` |

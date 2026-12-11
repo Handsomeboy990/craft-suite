@@ -289,7 +289,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `tls-certificates` | the TLS certificate over its whole life, key never leaked |
 | `email-deliverability` | mail into the inbox: SPF, DKIM, DMARC aligned, reputation, bounces |
 
-### agents, 44
+### agents, 45
 
 Core, thirteen: `delivery-orchestrator`, `principal-engineer`,
 `requirements-analyst`, `compliance-verifier`, `source-of-truth`, `checkup`,
@@ -309,7 +309,9 @@ Security, six: `security-engineer`, `web-auditor`, `penetration-tester`,
 `pentest-verifier`, in which no proof is reported before the verifier has
 reproduced it.
 
-Testing, two: `qa-engineer`, `playwright-engineer`.
+Testing, three: `qa-engineer`, `test-author`, which writes a change's tests
+from its criteria without reading the implementation, and
+`playwright-engineer`.
 
 DevOps, four: `devops-engineer`, `release-engineer`, `incident-responder`,
 `ci-cd-engineer`.
