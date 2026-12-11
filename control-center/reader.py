@@ -931,13 +931,134 @@ def compare_installation(installed, repository):
     }
 
 
+TOKEN_KINDS = ("input", "cache_write", "cache_read", "output")
+ACCOUNTING_PERIODS = (7, 30, 90, None)
+HEAVIEST_SESSIONS_MAX = 10
+
+
+def _work(kinds):
+    """Work tokens: the fresh input the model read plus the output it wrote.
+
+    The measure every share and ranking uses, the same as the sessions' work
+    tokens. Cache writes and cache reads are kept beside it, never added in:
+    a long session rereads its cache on every turn, and summing those reads
+    would rank sessions by their length rather than by the work done."""
+    return kinds["input"] + kinds["output"]
+
+
+def token_accounting(cube, sessions=(), period_days=None, today=None):
+    """Consumption in tokens over a period, from the usage cube.
+
+    period_days of None is all recorded time; otherwise the last period_days
+    days up to today, both included. A cube row with no day cannot be placed
+    in a period: it counts in "all" only, and the number of such messages is
+    reported so the gap is visible rather than silent.
+
+    Every group (project, model, agent, day) sums to the totals by
+    construction, since each row of the cube lands in exactly one entry of
+    each group. No currency appears anywhere: the owner chose tokens.
+    """
+    if today is None:
+        today = datetime.date.today()
+    start = None
+    if period_days is not None:
+        start = today - datetime.timedelta(days=period_days - 1)
+
+    def blank():
+        return {k: 0 for k in TOKEN_KINDS + ("messages",)}
+
+    totals = blank()
+    groups = {"project": defaultdict(blank), "model": defaultdict(blank),
+              "agent": defaultdict(blank), "day": defaultdict(blank)}
+    subagents = blank()
+    undated = 0
+    for row in cube:
+        day = row.get("day")
+        if start is not None:
+            try:
+                d = datetime.date.fromisoformat(day or "")
+            except ValueError:
+                undated += row.get("messages", 0) or 0
+                continue
+            if d < start or d > today:
+                continue
+        targets = [totals,
+                   groups["project"][row.get("project")],
+                   groups["model"][row.get("model")],
+                   groups["agent"][row.get("agent")],
+                   groups["day"][day]]
+        if row.get("agent"):
+            targets.append(subagents)
+        for target in targets:
+            for k in TOKEN_KINDS + ("messages",):
+                target[k] += row.get(k, 0) or 0
+
+    work_total = _work(totals)
+
+    def share(value):
+        return round(value / work_total, 4) if work_total else None
+
+    def shaped(group, by_day=False):
+        out = [dict(key=key, work=_work(k), share=share(_work(k)), **k)
+               for key, k in group.items()]
+        if by_day:
+            out.sort(key=lambda e: e["key"] or "")
+        else:
+            out.sort(key=lambda e: (-e["work"], e["key"] or ""))
+        return out
+
+    in_period = []
+    for s in sessions:
+        if start is not None:
+            try:
+                d = datetime.date.fromisoformat((s.get("end") or "")[:10])
+            except ValueError:
+                continue
+            if d < start or d > today:
+                continue
+        in_period.append(s)
+    heaviest = sorted(in_period, key=lambda s: s.get("work_tokens", 0), reverse=True)
+
+    return {
+        "measure": "work tokens: fresh input plus output",
+        "period_days": period_days,
+        "from": start.isoformat() if start else None,
+        "to": today.isoformat() if start else None,
+        "totals": totals,
+        "work_total": work_total,
+        "by_project": shaped(groups["project"]),
+        "by_model": shaped(groups["model"]),
+        "by_agent": shaped(groups["agent"]),
+        "by_day": shaped(groups["day"], by_day=True),
+        "subagents": dict(work=_work(subagents), share=share(_work(subagents)), **subagents),
+        "heaviest_sessions": [
+            {"id": s.get("id"), "project": s.get("project"), "end": s.get("end"),
+             "work_tokens": s.get("work_tokens", 0),
+             "agent_messages": s.get("agent_messages", 0)}
+            for s in heaviest[:HEAVIEST_SESSIONS_MAX]
+        ],
+        "undated_messages": undated,
+    }
+
+
+def accounting_by_period(usage, today=None):
+    """token_accounting for each period the interface offers, keyed by its
+    length in days, or "all"."""
+    cube = usage.get("usage_cube", [])
+    sessions = usage.get("sessions", [])
+    return {("all" if p is None else str(p)): token_accounting(cube, sessions, p, today)
+            for p in ACCOUNTING_PERIODS}
+
+
 def collect():
     """The full data object the server serves and the report prints."""
     installed = read_installed()
     repository = read_repository()
+    usage = read_transcripts()
     return {
         "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
-        "usage": read_transcripts(),
+        "usage": usage,
+        "accounting": accounting_by_period(usage),
         "installed": installed,
         "repository": repository,
         "installation_drift": compare_installation(installed, repository),
@@ -949,8 +1070,14 @@ def collect():
     }
 
 
+def _pct(share):
+    return "n/a" if share is None else f"{share * 100:.1f}%"
+
+
 def _fmt(n):
     n = int(n)
+    if n >= 1_000_000_000:
+        return f"{n/1_000_000_000:.1f}B"
     if n >= 1_000_000:
         return f"{n/1_000_000:.1f}M"
     if n >= 1_000:
@@ -1014,6 +1141,25 @@ def print_report():
         for p in u["projects"][:10]:
             tot = _fmt(p["fresh_in"] + p["tokens_out"])
             print(f"  {p['name']:<28} {p['sessions']} sessions  {tot} tokens")
+        print(line)
+        acc = data["accounting"]["30"]
+        print(f"Last 30 days, {acc['from']} to {acc['to']}, work tokens "
+              f"(fresh input plus output)")
+        if acc["work_total"]:
+            k = acc["totals"]
+            sub = acc["subagents"]
+            print(f"  work                {_fmt(acc['work_total'])}")
+            print(f"  cache write         {_fmt(k['cache_write'])}   cache read  {_fmt(k['cache_read'])}")
+            print(f"  subagents           {_fmt(sub['work'])}  {_pct(sub['share'])} of work")
+            for title, rows in (("by model", acc["by_model"]), ("by agent", acc["by_agent"])):
+                print(f"  {title}")
+                for r in [r for r in rows if r["work"]][:6]:
+                    label = r["key"] or ("main session" if title == "by agent" else "unknown")
+                    print(f"    {label:<26} {_fmt(r['work']):>8}  {_pct(r['share'])}")
+        else:
+            print("  nothing recorded in this period")
+        if acc["undated_messages"]:
+            print(f"  {acc['undated_messages']} messages carry no date and are counted only in all time")
         print(line)
         # Optimization summary. advisor is imported lazily so the reader stays
         # independent of it; if it is unavailable the report simply omits this.
