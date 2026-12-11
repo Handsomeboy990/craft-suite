@@ -72,7 +72,7 @@ The widest plan. `release-readiness` runs only when the request is to ship.
 ## DATABASE
 
 category: DATABASE
-plan: project-exploration -> database-design -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> database-design -> schema-evolution -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Migrations are treated as production changes: reversibility, ordering and
 index impact are decided before writing the migration file.
@@ -210,7 +210,7 @@ since a failure there makes the browser results uninterpretable.
 ## MIGRATION
 
 category: MIGRATION
-plan: project-exploration -> legacy-code -> migration-engineering -> database-design -> backend-engineering -> testing-quality -> test-integrity -> database-operations -> regression-testing -> decision-records -> code-review-protocol -> technical-documentation -> living-docs -> project-continuity -> git-workflow
+plan: project-exploration -> legacy-code -> migration-engineering -> database-design -> schema-evolution -> backend-engineering -> testing-quality -> test-integrity -> database-operations -> regression-testing -> decision-records -> code-review-protocol -> technical-documentation -> living-docs -> project-continuity -> git-workflow
 
 `legacy-code` is dropped when the source system is well covered.
 `database-design` and `database-operations` are dropped for a migration that
@@ -244,7 +244,7 @@ warranted at all.
 ## PAYMENTS
 
 category: PAYMENTS
-plan: project-exploration -> architecture-design -> payment-engineering -> api-design -> database-design -> backend-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> reliability-testing -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> architecture-design -> payment-engineering -> api-design -> database-design -> schema-evolution -> backend-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> reliability-testing -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 No step is dropped here except by written decision. `reliability-testing` is
 mandatory: the timeout after capture is the defining failure of this surface.
@@ -303,7 +303,7 @@ and never on the signature of the agent that drafted them.
 ## PRIVACY
 
 category: PRIVACY
-plan: project-exploration -> data-privacy -> database-design -> security-audit -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> data-privacy -> database-design -> schema-evolution -> security-audit -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 The inventory precedes everything, because erasure and export cannot be built
 against an unknown set of copies.

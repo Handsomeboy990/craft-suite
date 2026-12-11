@@ -4,7 +4,7 @@ description: Runs database work safely in live environments: migration authoring
 license: MIT
 metadata:
   category: devops-skills
-  version: 1.1.0
+  version: 1.2.0
   depends_on: [engineering-core, devops-core, backend-engineering]
   outputs: [migration-plan, lock-assessment, seed-strategy, operation-record]
 ---
@@ -198,7 +198,8 @@ failure.
 - Upstream: `devops-core`, `backend-engineering`,
   the database section of the architecture document, produced by
   `architecture-proposal`.
-- Lateral: `deployment-engineering` for ordering, `performance-engineering`
+- Lateral: `schema-evolution` for the phase and the ledger entry each change
+  needs, `deployment-engineering` for ordering, `performance-engineering`
   for index decisions.
 - Downstream: `backup-recovery`, `production-verification`,
   `release-readiness` gate 5.

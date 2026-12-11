@@ -4,7 +4,7 @@ description: Designs the schema before it is migrated: entities and relationship
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, architecture-design]
   outputs: [schema-design, constraint-list, index-plan, access-patterns, migration-implications]
 ---
@@ -211,6 +211,7 @@ exists only in application code scores 0 on constraints and is redone.
 - Lateral: `backend-engineering` for the queries, `performance-engineering`
   for measured plans, `data-privacy` for retention and personal data,
   `security-testing` for tenancy verification.
-- Downstream: `database-operations` for migrations, backfills and rollout,
+- Downstream: `schema-evolution` for when and how the schema changes and its
+  ledger, `database-operations` for migrations, backfills and rollout,
   `testing-quality` for constraint and concurrency tests,
   `technical-documentation` for the schema reference.
