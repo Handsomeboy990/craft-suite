@@ -4,7 +4,7 @@ description: Senior code review that finds defects and fixes them: correctness, 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, project-exploration]
   outputs: [review-findings, applied-fixes, verification-log]
 ---
@@ -207,6 +207,8 @@ is trivial, or the review is redone.
 
 - Upstream: every implementation skill, `project-exploration`.
 - Lateral: `security-audit` for depth on pass 2, `performance-engineering` for
-  depth on pass 3, `testing-quality` for the tests each fix requires.
+  depth on pass 3, `testing-quality` for the tests each fix requires,
+  `test-integrity` whose tamper check the reviewer reruns on the diff rather
+  than trusting the author's report of it.
 - Downstream: `technical-documentation`, `project-continuity`,
   `git-workflow`, `release-readiness`.

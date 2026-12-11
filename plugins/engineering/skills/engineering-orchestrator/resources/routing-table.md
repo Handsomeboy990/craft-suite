@@ -96,6 +96,7 @@ category.
 | a dependency is added or bumped | `dependency-selection`, `security-audit` |
 | a migration is added | `code-review-protocol`, reversibility check |
 | any behaviour changes | `testing-quality` |
+| the agent that wrote the code also writes its tests, or a green suite is not trusted | `test-integrity` |
 | any file is written by the agent | `code-review-protocol` |
 
 ## Escalation

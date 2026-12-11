@@ -4,7 +4,7 @@ description: Central routing layer for engineering work: classifies the request,
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.8.0
+  version: 1.9.0
   depends_on: [engineering-core, project-exploration]
   outputs: [task-classification, execution-plan, team-plan, verification-gates, completion-verdict]
 ---
@@ -140,7 +140,7 @@ not an optimisation.
 | Validation before persistence | any new external input reaches storage or a side effect | `input-validation` |
 | Authorization before exposure | any new route, action or query returning user scoped data | `security-audit` |
 | Security review before merge | auth, payments, uploads, user content, permissions, secrets, dependencies | `security-audit` |
-| Test before done | any behaviour change | `testing-quality` |
+| Test before done | any behaviour change | `testing-quality`, then `test-integrity` |
 | Review before delivery | any code written by the agent | `code-review-protocol` |
 | Continuity before handoff | any session that changed the repository | `project-continuity` |
 | Author check before commit | every commit | `git-workflow` |
