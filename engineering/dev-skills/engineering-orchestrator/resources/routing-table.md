@@ -97,6 +97,7 @@ category.
 | a migration is added | `code-review-protocol`, reversibility check |
 | any behaviour changes | `testing-quality` |
 | the agent that wrote the code also writes its tests, or a green suite is not trusted | `test-integrity` |
+| a public type, a flow or the folder layout changes | `living-docs` |
 | any file is written by the agent | `code-review-protocol` |
 
 ## Escalation

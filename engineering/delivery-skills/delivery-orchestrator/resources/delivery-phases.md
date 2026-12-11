@@ -123,7 +123,7 @@ verified deployment, and a running system is not a launch-ready product.
 
 phase: 12
 name: documentation
-skills: technical-documentation
+skills: technical-documentation, living-docs
 gate: none
 
 Documentation describes what was built, verified against the code.
