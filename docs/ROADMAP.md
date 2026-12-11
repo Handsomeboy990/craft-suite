@@ -377,9 +377,9 @@ alone, in order.
 - [x] **`self-updating-software` skill** (M). 3.37.0 (#109).
 - [x] **`host-plugin-development` skill** (M). 3.38.0 (#110).
 - [x] **`llm-engineer` agent** (S). 3.39.0 (#111).
-- [ ] **Two resources from the same review** (S). Tool-output compaction as a
-  resource of `token-optimization` or `llm-integration`, and the publishing
-  side of supply chain integrity as a resource of `dependency-security`.
+- [x] **Two resources from the same review** (S). Tool-output compaction as a
+  resource of `token-optimization`, and the publishing side of supply chain
+  integrity as a resource of `dependency-security` (#124).
 
 ## Phase 11: project videos
 
@@ -398,6 +398,116 @@ voice by default. Each item landed alone, in order.
 - [ ] **A first real video** (M). One project, with its owner's permission,
   taken through the whole pipeline and the gate, on a machine where ffmpeg,
   Remotion and a local voice engine are installed.
+
+## Phase 12: repository expansion
+
+Agreed with the owner on 2026-10-25, from five studied repositories and three
+agent pairs. Each chantier is one pull request off `dev`, landing alone when it
+adds a skill or an agent.
+
+Decisions locked: SEO and GEO go in a new tree, `growth/`, with its own
+`growth-core`; the pentest pair is an attacker and a verifier under
+`authorized-pentesting`; `reverse-engineering` drives an optional
+reverse-engineering MCP; Tavily is reached through its hosted MCP, no key
+stored. Refused and never built: a map of rewordings that carries a forbidden
+request past a model's guardrails, and any agent described as having no
+restriction.
+
+- [x] **B. `adversarial-review`, `devils-advocate`, `decision-challenger`**
+  (M). #127.
+- [x] **C. `tech-watch`, `stack-watcher`, `vulnerability-watcher`** (M). #128.
+- [x] **A.1. `reconnaissance` and `offensive-tooling`** (M). #129.
+- [x] **A.2. `reverse-engineering` and `reverse-engineer`** (M). #130.
+- [x] **A.3. `pentest-attacker` and `pentest-verifier`** (S). #131.
+- [x] **G. Tavily as an optional research provider** (S). #132, the
+  `research_provider` field.
+- [ ] **D. The `growth/` tree** (L). Started, not committed: `growth-core`,
+  `seo-technical` and `generative-engine-optimization`, with the tree wired in
+  the installer, the bundles and the validators, sit in the worktree
+  `~/Importants/craft-wt/growth` on branch `wip/growth-tree`, based on
+  `0230170`; it must be rebased onto `dev` before anything else. Still to
+  write: structured data, local and e-commerce and international search, and
+  agent readiness.
+- [ ] **E. `support-bot-engineering` and `knowledge-base-design`** (M each),
+  in `engineering/dev-skills`.
+- [ ] **F. Model routing and token economy** (M). Fallback chains in
+  `model-routing`; tool-result compression in `token-optimization`; a local
+  gateway and a bring-your-own-key registry, file mode 0600, in
+  `llm-integration`; a new skill, `sandboxed-execution`.
+
+## Phase 13: Control Center redesign
+
+The working agreement is `docs/control-center-redesign-brief.md`, the design
+and data specification `docs/control-center-redesign-spec.md`. One pull
+request per step, in order.
+
+Decided by the owner on 2026-12-11, overriding section 2.3 of the
+specification: consumption is reported in tokens, never in a currency. No
+price table is read or kept.
+
+- [x] **1. Reader** (M). Subagent consumption, per-kind tokens, real dispatch
+  models (#126), and the comparison of the installation with the repository.
+- [ ] **2. Token accounting** (M). Shares of tokens by project, model, agent
+  and session, the subagents' share, and the measure findings are ranked by,
+  with tests and documentation. A first draft priced in dollars sits in
+  `~/Importants/craft-wt/control-center-pricing`; it is reworked in tokens.
+- [ ] **3. Advisor** (M). Findings with the tokens at stake and the action;
+  the score removed.
+- [ ] **4. The new page** (L). The four screens, sources and privacy, the
+  terminal report, and an inventory of every installed skill and agent, its
+  location and what it does, compared with the repository.
+- [ ] **5. Documentation** (S). Both languages, and the redesign record.
+
+## Phase 14: a verification machine of our own
+
+From the review, on 2026-12-11, of Forge, a private build pipeline its author
+built on a snapshot of this suite, reused here with that author's agreement as
+reported by the owner. Its lesson: put a mechanical check where the suite
+relies on discipline. Everything below is rebuilt in this repository, under
+its nomenclature and its gates, and improved; once it is ready, the owner
+uninstalls Forge locally and installs these instead. Where a name is the
+same, ours replaces Forge's at that point.
+
+- [ ] **`test-integrity` skill and its scripts** (L). Tests written from the
+  acceptance criteria before the code, the red run kept as proof, a matrix of
+  production scenarios each covered or rejected in writing, mutation testing
+  on the files a change touched with every survivor a finding, a tamper check
+  of the diff (skipped or focused tests, removed assertions, regenerated
+  snapshots, lowered thresholds, narrowed mutation scope, new suppressions,
+  destructive SQL in production), and a limitations register. Wired into
+  `testing-quality`, `code-review-protocol` and `qa-engineer`.
+- [ ] **`test-author` agent** (S). Writes the tests of a change from its
+  criteria and public interface without reading the implementation, and
+  returns the red run.
+- [ ] **`living-docs` skill and a drift check** (M). A package map, one class
+  diagram per package and a sequence diagram per key flow, updated in the
+  change that alters the code, and a script that fails when a diagram names
+  what the code no longer has; a structured known issues register.
+- [ ] **`schema-evolution` skill** (M). The schema as a draft revised after
+  each feature before production, expand and contract only after, and a
+  schema ledger either way; it hands to `database-operations` in production.
+- [ ] **`session-learning`, in the Control Center** (M). Incidents read from
+  the transcripts without a model: corrections the owner typed,
+  interruptions, tool errors, whole-file rewrites, oversized outputs; edits
+  proposed with their evidence, applied only once approved, each rule kept
+  with the metric it should move and reviewed four weeks later. After phase
+  13 step 4.
+- [ ] **Project profiles** (S). Landing, front-end application, full stack
+  and API, each with the gates it keeps and drops, in
+  `engineering-orchestrator` and `task-complexity`.
+- [ ] **`project-pricing` skill** (M). Viability first, a scoped first
+  version, effort per module, then the price from the owner's rates, read
+  from the configuration and never written in a skill.
+- [ ] **Owner conventions** (S). The owner's stack conventions as a file the
+  configuration points at, read by `engineering-core`, never hardcoded.
+- [ ] **Smaller items** (S each). A mandatory break attempt in
+  `final-verifier`'s verdict; a pitfalls register per repository; the checks
+  tests do not see (local formats, demo data that gives every screen
+  meaning); session economy in `token-optimization`; an installer that never
+  overwrites a skill it did not install and can target Antigravity; faults
+  planted in the six validators to prove each one catches its defect.
+- [ ] **Switch over** (S, the owner's step). Uninstall Forge locally, install
+  these, and check one real project end to end.
 
 ## Parked and external
 

@@ -18,7 +18,37 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.48.0.
+Nothing since 3.49.0.
+
+## 3.49.0 repository expansion, first series
+
+The manifests moved to 3.49.0 with the first series of the repository
+expansion (roadmap phase 12); the entry below is everything since 3.48.0.
+
+- `adversarial-review` (engineering), with `devils-advocate` and
+  `decision-challenger` (agents/core) (#127): a result and a decision are
+  challenged by an agent that did not produce them.
+- `tech-watch` (research), with `stack-watcher` and `vulnerability-watcher`
+  (agents/research) (#128), mapped to the research scope in the installer.
+- `reconnaissance` and `offensive-tooling` (security-assurance) (#129):
+  passive first, active only in a written scope, every tool invocation logged.
+- `reverse-engineering` (security-assurance) and `reverse-engineer`
+  (agents/security) (#130): an owned or authorized artifact understood from
+  evidence, no protection defeated.
+- `pentest-attacker` and `pentest-verifier` (agents/security) (#131): an
+  authorized test run as a pair, every proof reproduced before it is reported.
+- `research_provider` (#132): Tavily as an optional provider for
+  `research-core` and `source-research`, through its hosted MCP.
+- The Control Center reader counts subagent consumption by token kind and the
+  real dispatch models, and compares the installation with the repository
+  (#126).
+- Examples: `next` 16.4.2, the forwarded address read as the proxy appended
+  it, and the flaky gate lines D18, D20 and D23 fixed (#125); tool-output
+  compaction and publishing integrity resources (#124).
+- The pre-push hook checks only unpublished commits, and no longer passes a
+  new branch without reading it (#133).
+
+Suite: 188 skills and 44 agents.
 
 ## 3.48.0 motion-designer
 
