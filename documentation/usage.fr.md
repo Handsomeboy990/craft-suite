@@ -40,7 +40,7 @@ ou, par le marketplace de plugins, un domaine à la fois :
 
 Installez l'arbre dont vous vous servirez vraiment. L'installeur ne choisit
 jamais pour vous, et une portée non installée ne vous coûte rien. Toutes les
-options sont dans [installation.md](installation.md), en anglais.
+options sont dans [installation.fr.md](installation.fr.md).
 
 ## 3. Configurer, une fois
 
@@ -68,7 +68,7 @@ nouveau collègue qui demande ce qu'il peut pousser sans vérifier.
 Relancer `--configure` est sans risque. La commande garde chaque réponse déjà
 donnée, ne vide pas les sections que sa portée n'a pas interrogées, et laisse
 `model_routing` et `career`, qu'elle ne demande jamais, exactement comme vous
-les avez écrites. Référence des champs : [configuration.md](configuration.md).
+les avez écrites. Référence des champs : [configuration.fr.md](configuration.fr.md).
 
 ## 4. Comment un skill arrive réellement dans la conversation
 
@@ -130,6 +130,7 @@ l'agent utilise lui-même, tirée d'[AGENTS.md](../AGENTS.md) :
 | Chercher une réponse avec de vraies sources citées | `research-core` |
 | Recherche d'emploi, CV, lettre, préparation d'entretien | `career-core` |
 | Générer et évaluer des idées | `opportunity-core` |
+| Une vidéo de démo ou de présentation d'un projet | `video-core` |
 | Trouver ou gagner un hackathon | `hackathon-discovery` |
 | Trouver des clients ou dimensionner un marché | `client-discovery` |
 | Tout ce qui vient d'être terminé | `self-critique` |
@@ -164,8 +165,9 @@ n'est pas la même chose que d'être oubliée.
 ## 7. Les agents, et quand ne pas s'en servir
 
 Les définitions d'agents de `~/.claude/agents` sont des rôles pour un runtime
-qui accepte des sous-agents. Le dépôt en compte 25 ; `--dev` en installe 24 et
-`--security` deux, donc le nombre que vous avez dépend de la portée choisie.
+qui accepte des sous-agents. Le dépôt en compte 37 ; `--dev` en installe 30,
+`--security` trois, `--research` deux et `--documents` un, donc le nombre que
+vous avez dépend de la portée choisie.
 Deux règles les gouvernent toutes :
 
 - **Ils ne servent que sur demande explicite.** Un agent est un contexte
@@ -228,15 +230,16 @@ Ce que chaque portée doit afficher, les deux skills communs déjà comptés :
 | Portée | Skills | Agents |
 |---|---|---|
 | `--writing` | 44 | 0 |
-| `--documents` | 9 | 0 |
-| `--dev` | 85 | 25 |
-| `--security` | 18 | 2 |
-| `--research` | 7 | 1 |
+| `--documents` | 11 | 1 |
+| `--dev` | 96 | 33 |
+| `--security` | 21 | 6 |
+| `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
+| `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 167 | 27 |
-| `--agents` | 0 | 27 |
+| `--all` | 191 | 45 |
+| `--agents` | 0 | 45 |
 
 `~/.claude/skills` est partagé. Il contient tous vos skills, pas seulement ceux
 de cette suite : un skill installé ailleurs s'y trouve à côté, et claude.ai
@@ -317,13 +320,13 @@ vous la supprimiez délibérément.
 
 | Vous voulez | Lisez |
 |---|---|
-| Toutes les options d'installation | [installation.md](installation.md) |
-| Tous les champs de configuration | [configuration.md](configuration.md), `config/README.md` |
+| Toutes les options d'installation | [installation.fr.md](installation.fr.md) |
+| Tous les champs de configuration | [configuration.fr.md](configuration.fr.md), `config/README.md` |
 | Le catalogue complet, arbre par arbre | [overview.fr.md](overview.fr.md) |
 | Une ligne par skill | [skills-guide.md](skills-guide.md) |
 | La liste des agents et leurs contrats | [agents.md](agents.md) |
 | Comment les pièces s'emboîtent | [architecture.md](architecture.md) |
 
-La documentation détaillée de l'installation et de la configuration n'existe
-qu'en anglais. Cette page et [overview.fr.md](overview.fr.md) sont les deux
-documents français.
+Quatre documents existent en français : cette page,
+[overview.fr.md](overview.fr.md), [installation.fr.md](installation.fr.md) et
+[configuration.fr.md](configuration.fr.md). Les autres sont en anglais.

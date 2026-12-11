@@ -2,8 +2,8 @@
 
 ## Overview
 
-The Craft Suite is a library of 167 skills in eighteen groups across
-eight trees, plus twenty-seven agents, shared resources, the configuration contract,
+The Craft Suite is a library of 191 skills in nineteen groups across
+nine trees, plus forty-five agents, shared resources, the configuration contract,
 an optional local dashboard, per-domain plugins, documentation, a demonstration
 project and validation scripts. The repository was called
 `claude-writer-suite` until 3.0.0.
@@ -25,31 +25,36 @@ craft-suite/
 │   ├── quality/            8
 │   ├── resources/         French reference material
 │   └── examples/          demonstration project
-├── documents/              7 skills
+├── documents/              9 skills
 │   ├── documentation/      4
 │   ├── administrative/     1
-│   └── publishing/         2
-├── engineering/           83 skills
-│   ├── dev-skills/        56
+│   ├── publishing/         2
+│   └── communication/      2
+├── engineering/           94 skills
+│   ├── dev-skills/        66
 │   ├── delivery-skills/   11
-│   └── devops-skills/     16
-├── agents/                27 role definitions, repository wide
-│   ├── core/               9
-│   ├── development/        6
-│   ├── design/              3
-│   ├── security/            2
-│   ├── testing/             2
-│   ├── documentation/       1
-│   └── devops/              3
-├── security/              12 skills
+│   └── devops-skills/     17
+├── agents/                45 role definitions, repository wide
+│   ├── core/              13
+│   ├── development/        7
+│   ├── design/             4
+│   ├── security/           3
+│   ├── testing/            2
+│   ├── documentation/      1
+│   ├── devops/             4
+│   ├── research/           4
+│   ├── communication/      1
+│   └── media/              2
+├── security/              15 skills
 │   ├── secure-development/ 9
-│   └── security-assurance/ 3
-├── research/               5 skills
+│   └── security-assurance/ 6
+├── research/               6 skills
 ├── career/                 7 skills
 ├── opportunity/            9 skills
 │   ├── ideation/           3
 │   ├── hackathons/         3
 │   └── business/           3
+├── media/                  7 skills
 ├── config/                configuration template and field reference
 ├── control-center/        optional local dashboard, zero dependency
 ├── plugins/               per-domain plugin bundles, generated from the trees
@@ -58,7 +63,7 @@ craft-suite/
 └── tests/
 ```
 
-The eight trees do not depend on each other. `shared/` is the exception by
+The nine trees do not depend on each other. `shared/` is the exception by
 design: it depends on nothing and is called by all the others, which is verified
 by `tests/validate-orchestration.sh` check 13. Each of the other trees has one
 constitution that depends on nothing, so any tree can be installed and used on
@@ -143,7 +148,7 @@ Three layers, kept apart.
 
 | Layer | Value |
 |---|---|
-| Skill language | English, all 167 skills and all 27 agents |
+| Skill language | English, all 191 skills and all 45 agents |
 | System language | English: paths, identifiers, config keys, commits, technical documentation |
 | Output language | the recipient's, set per project in the configuration |
 

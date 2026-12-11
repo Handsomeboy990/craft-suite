@@ -7,7 +7,7 @@ search**, **find and evaluate opportunities**, and **review your own work**.
 Called `claude-writer-suite` until 3.0.0, when the writing tree stopped being
 the whole of it.
 
-166 skills and 25 agents. Not prompts: numbered protocols, decision criteria,
+191 skills and 45 agents. Not prompts: numbered protocols, decision criteria,
 scoring grids and review procedures, each with a stated threshold for what
 counts as finished.
 
@@ -17,13 +17,14 @@ counts as finished.
 craft-suite/
 ├── shared/           2 cross domain skills, called by every tree
 ├── writing/         42 creative writing skills
-├── documents/        7 professional document skills
-├── engineering/     83 software skills
-├── agents/          27 role definitions, repository wide
-├── security/        12 defensive security skills
-├── research/         5 general research skills
+├── documents/        9 professional document skills
+├── engineering/     94 software skills
+├── agents/          45 role definitions, repository wide
+├── security/        15 defensive security skills
+├── research/         6 general research skills
 ├── career/           7 job search and application skills
 ├── opportunity/      9 ideation, hackathon and business skills
+├── media/            7 project demo and presentation video skills
 ├── config/           user specific values, nothing hardcoded
 ├── control-center/   optional local dashboard, zero dependency
 ├── plugins/          per-domain plugin bundles, generated from the trees
@@ -47,7 +48,7 @@ The repository separates three languages that are routinely confused.
 
 | Layer | What it is | Value |
 |---|---|---|
-| Skill language | the instructions themselves | English, all 166 skills |
+| Skill language | the instructions themselves | English, all 191 skills |
 | System language | paths, identifiers, config keys, commits | English |
 | Output language | what the reader receives | theirs, set per project |
 
@@ -97,6 +98,7 @@ Professional documents that are delivered to someone.
 | [documentation](../documents/documentation/) | 4 | how the reader understands and uses the system |
 | [administrative](../documents/administrative/) | 1 | how a formal document survives being filed and quoted |
 | [publishing](../documents/publishing/) | 2 | how it looks, paginates and renders |
+| [communication](../documents/communication/) | 2 | what a brand says, in which words, approved by whom, and on which channels |
 
 Four rules run through the tree: the audience is named before the first
 sentence; the output language is the recipient's; nothing is asserted that was
@@ -113,12 +115,12 @@ verified in production.
 
 | Category | Skills | Question it answers |
 |---|---|---|
-| [dev-skills](../engineering/dev-skills/) | 56 | how a change is made correctly |
+| [dev-skills](../engineering/dev-skills/) | 66 | how a change is made correctly |
 | [delivery-skills](../engineering/delivery-skills/) | 11 | what to build, in what order, with what approval |
-| [devops-skills](../engineering/devops-skills/) | 16 | how the system runs, deploys and restores |
+| [devops-skills](../engineering/devops-skills/) | 17 | how the system runs, deploys and restores |
 
 Stack and platform agnostic: the system reads the project it is given rather
-than assuming its shape. The twenty-seven agents are not a category of this tree:
+than assuming its shape. The forty-five agents are not a category of this tree:
 they are a repository-wide layer, at [agents](../agents/), who owns what and
 what is handed on.
 
@@ -133,7 +135,7 @@ finding by reachability and fixing what code can fix.
 | Category | Skills | Question it answers |
 |---|---|---|
 | [secure-development](../security/secure-development/) | 9 | how a system is built and hardened to resist attack |
-| [security-assurance](../security/security-assurance/) | 3 | what is wrong in a system that exists, without breaking it |
+| [security-assurance](../security/security-assurance/) | 6 | what is wrong in a system that exists, without breaking it |
 
 Two rules never bend: no offensive action without written, specific, in-scope
 authorization on record, and no audit ever concludes that a system is secure. It
@@ -196,196 +198,46 @@ never fabricated. The deliverable is the evaluated few with their next steps.
 
 Index: [opportunity/README.md](../opportunity/README.md).
 
+### media
+
+Videos that present a project, often one other people built: product demos,
+project presentations, short vertical cuts and tutorials, with a voice-over and
+animation. The owner's written permission comes first, what is shown runs or is
+labelled as staged, every video has captions and a measured mix, one command
+re-renders it from its sources, and it is handed over, never published by an
+agent. Constitution: `media/video-core`.
+
+Index: [media/README.md](../media/README.md).
+
 ## Installation
 
-No dependencies. The repository is Markdown and shell.
+No dependencies: the repository is Markdown and shell. Clone it and run
+`bash install.sh`. Nothing is installed until you choose: with no argument the
+installer asks what you actually do and installs only that, whether a whole
+tree, one category of a tree, or a single skill with its dependencies
+resolved. A developer is never given a novelist's toolkit, and a novelist is
+never given the engineering tree. `bash install.sh --configure` then writes
+your configuration.
 
-```bash
-git clone <repository-url> craft-suite
-cd craft-suite
-bash install.sh
-```
-
-**Nothing is installed until you choose.** With no argument the installer asks
-what you actually do, and installs only that. A developer is never given a
-novelist's toolkit, and a novelist is never given the engineering tree.
-
-```
-   1) Creative writing        42 skills   novels, poetry, screenplay, editing
-   2) Professional documents   7 skills   guides, manuals, reports, letters, PDF
-   3) Software engineering    83 skills   plus 25 agents
-   4) Cybersecurity           12 skills   threat models, audits, hardening
-   5) Research                 5 skills   sources, verification, synthesis
-   6) Career                   7 skills   job search, CV, interviews
-   7) Opportunity              9 skills   ideation, hackathons, business
-   8) Everything             167 skills   plus 27 agents
-   9) Individual skills, chosen by name
-  10) One or more categories, for example genres only
-
-Choice [1]:
-```
-
-Several numbers may be given: `1 2` installs writing and documents.
-
-Then configure it:
-
-```bash
-bash install.sh --configure
-```
-
-### Choosing without the prompt
-
-```bash
-bash install.sh --writing      42 creative writing skills
-bash install.sh --documents     7 professional document skills
-bash install.sh --dev          82 engineering skills and 24 agents
-bash install.sh --security     12 defensive security skills
-bash install.sh --research      5 general research skills
-bash install.sh --career        7 job search and application skills
-bash install.sh --opportunity   9 ideation, hackathon and business skills
-bash install.sh --all          everything
-bash install.sh --shared        the 2 cross domain skills only
-bash install.sh --agents        the 27 agents only
-bash install.sh --no-agents     skills without agents
-bash install.sh --all --zip     also build one archive per skill in dist/
-bash install.sh --remove        uninstall the selected scope
-```
-
-Scopes combine: `bash install.sh --writing --documents`.
-
-Every scope also installs the two cross domain skills, `self-critique` and
-`project-brief`, because every tree calls them. A scoped removal leaves them
-in place, so removing one tree never breaks another.
-
-### By category
-
-A tree is often more than you need. A thriller writer has no use for prosody.
-
-```bash
-bash install.sh --group genres            15 skills, plus the shared pair
-bash install.sh --group genres,quality    two categories
-bash install.sh --group writing/poetry    the full path also works
-bash install.sh --group devops-skills     operations only
-```
-
-| Category | Skills | Tree |
-|---|---|---|
-| `core` | 14 | writing |
-| `genres` | 15 | writing |
-| `poetry` | 5 | writing |
-| `quality` | 8 | writing |
-| `documentation` | 4 | documents |
-| `administrative` | 1 | documents |
-| `publishing` | 2 | documents |
-| `dev-skills` | 56 | engineering |
-| `delivery-skills` | 11 | engineering |
-| `devops-skills` | 16 | engineering |
-| `secure-development` | 9 | security |
-| `security-assurance` | 3 | security |
-| `research` | 5 | research |
-| `career` | 7 | career |
-| `ideation` | 3 | opportunity |
-| `hackathons` | 3 | opportunity |
-| `business` | 3 | opportunity |
-| `shared` | 2 | shared |
-
-Everything combines, and the result is deduplicated:
-
-```bash
-bash install.sh --group poetry --skill thriller
-12 skills installed
-```
-
-The five poetry skills, `thriller` with its four dependencies,
-`writing-constitution` counted once, and the cross domain pair.
-
-The agents follow the engineering tree, not a category of it. Add them with
-`--agents` when installing `--group dev-skills` alone.
-
-### One skill at a time
-
-```bash
-bash install.sh --list                    every skill, with its purpose
-bash install.sh --skill thriller          one skill, and what it needs
-bash install.sh --skill sonnet,haiku      several
-```
-
-Dependencies are resolved transitively, so a single skill is never installed
-broken:
-
-```
-$ bash install.sh --skill thriller
-7 skills installed
-Installed: thriller writing-constitution novel-architect scene-builder
-           chapter-architect self-critique project-brief
-```
-
-An unknown name stops the install rather than silently shortening it.
-
-### Without cloning first
-
-```bash
-curl -fsSL <raw-url>/install.sh | bash -s -- --writing
-```
-
-The script fetches the skills into `~/.cache/craft-suite` when it has
-none beside it. It still asks what to install if you give it no scope, reading
-your answer from the terminal rather than from the pipe. If the repository is
-private, clone it yourself and run `install.sh` from inside it.
-
-Skills go to `~/.claude/skills`, agents to `~/.claude/agents`, configuration to
-`~/.claude/craft.config.yaml`. All three are overridable with
-`CLAUDE_SKILLS_DIR`, `CLAUDE_AGENTS_DIR` and `CLAUDE_CONFIG_FILE`.
-
-Full detail, including installing one skill alone:
-[documentation/installation.md](installation.md).
+Every scope, flag and category, the target directories, and installing
+without cloning: [installation.md](installation.md).
 
 ## Configuration
 
 Nothing assumes who you are, which tools you use, or which language your
-readers speak.
+readers speak. `bash install.sh --configure` asks only the fields relevant to
+what you installed, each with a recommended answer already selected. Two
+fields have no default, ever: `identity.author_name` and
+`identity.author_email`, because a commit carries a real person.
 
-```bash
-bash install.sh --configure
-```
+The `delegation` section decides what the agent may do on its own: commits,
+branches, push, pull requests, release tags, deployments, database operations
+and dependency changes. Anything you keep is prepared and handed over with its
+command, never performed anyway, and never silently skipped.
 
-Every question has a recommended answer, already selected: press enter to
-accept it. Only the fields relevant to the scope you installed are asked.
-
-Two fields are required and have no default, ever: `identity.author_name` and
-`identity.author_email`. A commit carries a real person, and `git-workflow`
-stops and names the missing field rather than inventing one. The installer
-rejects an author name that looks like a tool.
-
-### What the agent may do on its own
-
-The `delegation` section decides how much of the work reaches you as a
-finished action and how much reaches you as a prepared step.
-
-| Field | Values |
-|---|---|
-| `commits` | yes, stage-only, no |
-| `branches` | yes, no |
-| `push` | yes, branch-only, no |
-| `pull_requests` | yes, draft, no |
-| `release_tags` | yes, no |
-| `deployments` | yes, non-production, no |
-| `database_operations` | yes, non-production, no |
-| `dependency_changes` | yes, with-justification, no |
-
-Say no to anything you would rather do yourself. The agent stops at that
-boundary, hands you what it prepared, and names the step.
-
-Everything you keep is written to `craft-manual-tasks.md`, next to the
-configuration file, with the command for each step. Nothing is silently left
-undone.
-
-Two rules are never delegated: a destructive operation is counted and
-confirmed before it runs, and a leaked secret is reported for rotation rather
-than quietly removed.
-
-Field reference: [config/README.md](../config/README.md). Installer side:
-[documentation/configuration.md](configuration.md).
+The prompts, the delegation fields and their values:
+[configuration.md](configuration.md). Field reference:
+[config/README.md](../config/README.md).
 
 ## Which skill do I need
 
@@ -403,6 +255,8 @@ Field reference: [config/README.md](../config/README.md). Installer side:
 | Leadership must decide | `documents/documentation/report-writing` |
 | A formal letter has to be sent | `documents/administrative/administrative-writing` |
 | The client wants a PDF | `documents/publishing/pdf-production` |
+| A brand needs an editorial line or a tone of voice | `documents/communication/editorial-line` |
+| A brand needs a content calendar, social posts or a moderation policy | `documents/communication/social-content` |
 | I have a coding task | `engineering/dev-skills/engineering-orchestrator` |
 | I have a bug | `engineering/dev-skills/debugging` |
 | I have a specification, not a task | `engineering/delivery-skills/delivery-orchestrator` |
@@ -414,6 +268,7 @@ Field reference: [config/README.md](../config/README.md). Installer side:
 | I need ideas, and then the good ones | `opportunity/ideation/opportunity-core` |
 | I want to find and win a hackathon | `opportunity/hackathons/hackathon-discovery` |
 | I need to find clients or size a market | `opportunity/business/client-discovery` |
+| I need a demo or presentation video of a project | `media/video-core` |
 
 Full directory: [documentation/skills-guide.md](skills-guide.md).
 
@@ -443,11 +298,12 @@ the operations and shared constitutions:
 `security/secure-development/security-core`,
 `research/research-core`,
 `career/career-core`,
-`opportunity/ideation/opportunity-core`.
+`opportunity/ideation/opportunity-core`,
+`media/video-core`.
 
 ## Agents
 
-Twenty-six role definitions, for a runtime that supports subagents.
+Thirty-seven role definitions, for a runtime that supports subagents.
 
 ```
 Skill          how this kind of work is done correctly
@@ -484,6 +340,7 @@ restates:
 | research | `research/research-core` |
 | career | `career/career-core` |
 | opportunity | `opportunity/ideation/opportunity-core` |
+| media | `media/video-core` |
 
 `tests/validate-orchestration.sh` verifies that every declared dependency and
 every cross reference resolves, so the declarations are accurate rather than
@@ -512,32 +369,14 @@ Two prohibitions apply to every file in the repository, including this one:
 
 ## Plugins
 
-The suite also ships as Claude Code plugins, one per domain, so a user can add a
-marketplace and install only the domains they want.
+The suite also ships as Claude Code plugins, one per domain, so a user can add
+a marketplace and install only the domains they want. The trees are the single
+source of truth: the bundles under `plugins/` are generated from them by
+`bash plugins/build.sh`, and `tests/validate-plugins.sh` verifies they stay in
+sync. The `install.sh` path keeps working unchanged.
 
-```
-/plugin marketplace add Handsomeboy990/craft-suite
-/plugin install craft-security
-```
-
-| Plugin | Installs |
-|---|---|
-| `craft-writing` | the writing tree, 42 skills |
-| `craft-documents` | the documents tree, 7 skills |
-| `craft-engineering` | the engineering tree, 82 skills and 24 agents |
-| `craft-security` | the security tree, 12 skills and 2 agents |
-| `craft-research` | the research tree, 5 skills |
-| `craft-career` | the career tree, 7 skills |
-| `craft-opportunity` | the opportunity tree, 9 skills |
-
-Those are tree counts. A bundle also carries the two cross domain skills and any
-cross tree dependency its skills declare, so what lands on disk is larger. The
-per bundle figure is in [plugins.md](plugins.md).
-
-The trees are the single source of truth. The plugin bundles under `plugins/`
-are generated from them by `bash plugins/build.sh`, and
-`tests/validate-plugins.sh` verifies they stay in sync. The `install.sh` path
-keeps working unchanged for everyone who prefers it.
+The plugins, what each bundle carries and the marketplace command:
+[plugins.md](plugins.md).
 
 ## Control Center
 
@@ -558,11 +397,12 @@ never invented. Detail: [control-center/README.md](../control-center/README.md).
 ## Validation
 
 ```bash
-bash tests/validate-structure.sh      structure and metadata of 166 skills
+bash tests/validate-structure.sh      structure and metadata of 191 skills
 bash tests/validate-rules.sh          emoji, em dash, secrets, hardcoded identity
 bash tests/validate-orchestration.sh  plans, phases, agents, cross references
 bash tests/validate-plugins.sh        plugin bundles in sync with the trees
 bash tests/validate-model-routing.sh  routing fixtures against the tier table
+bash tests/validate-counts.sh         every written count against the trees
 ```
 
 All six must pass before any commit. Detail in
@@ -573,7 +413,7 @@ All six must pass before any commit. Detail in
 | File | Contents |
 |---|---|
 | [documentation/architecture.md](architecture.md) | organisation, skill isolation, metadata |
-| [documentation/skills-guide.md](skills-guide.md) | directory of the 166 skills |
+| [documentation/skills-guide.md](skills-guide.md) | directory of the 191 skills |
 | [documentation/installation.md](installation.md) | full and per-skill installation |
 | [documentation/configuration.md](configuration.md) | the configuration contract |
 | [documentation/agents.md](agents.md) | skill, agent, orchestration |

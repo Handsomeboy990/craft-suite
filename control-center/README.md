@@ -56,10 +56,10 @@ python3 control-center/reader.py --json   # the full data as JSON
 
 | Section | Source | Notes |
 |---|---|---|
-| Dashboard | transcripts | sessions, the four token components, optimization score, cache reuse |
+| Dashboard | transcripts | sessions, the four token components, cache reuse |
 | Sessions | transcripts | per session, filterable and searchable; select a row for full detail |
 | Analytics | transcripts | fresh input, output and messages per day, with a date range |
-| Optimization | transcripts | the Token Optimization Advisor: score, patterns, findings |
+| Optimization | transcripts | the Token Optimization Advisor: findings ranked by tokens at stake, patterns |
 | Usage | transcripts | tool calls and explicit skill invocations |
 | Projects | transcripts | work tokens grouped by the project each session ran in |
 | Skills | skills directory | what is installed, by category |
@@ -72,6 +72,26 @@ sum to billions, so they are shown apart and never folded into a single headline
 Session sizes use work tokens, which is fresh input plus output. The
 skill-invocation counts are explicit `Skill`-tool calls only; a skill used
 implicitly is not counted, and the page says so rather than guessing.
+
+## Token accounting
+
+Consumption is counted in tokens and never in a currency: no price table is
+read or kept. The reader adds an `accounting` block to the data it serves, one
+entry per period the interface offers: the last 7, 30 and 90 days, and all
+recorded time. Each entry gives the four token kinds and the work tokens in
+total, by project, by model, by agent (the main session is the agent `null`)
+and by day, each with its share of the work; the subagents' share; and the
+heaviest sessions that ended in the period.
+
+Work tokens, fresh input plus output, are the measure every share and ranking
+uses. Cache writes and reads are reported beside them, never added in, so a
+long session is not ranked first merely for rereading its own cache. Every
+group sums to the period's totals by construction. A record with no date
+cannot be placed in a period: it counts in all time only, and the number of
+such messages is reported.
+
+The terminal report, `python3 control-center/reader.py --report`, prints the
+last 30 days of it.
 
 ## The Token Optimization Advisor
 
@@ -86,12 +106,25 @@ session, and a project re-explored across sessions. Each finding states what was
 observed, a recommendation, a concrete example and the potential benefit, with a
 severity. Most findings are medium or lower by design.
 
-The optimization score is deterministic and explainable: each analysed session
-starts at 100, each finding subtracts its severity penalty (critical 25, high 15,
-medium 8, low 4, informational 1), floored at 0, and the overall score is the
-mean of the session scores. With no analysable data the score is shown as not
-available, not 100. The thresholds and the formula are shown in the tab's
-Methodology panel. The command line surfaces the same summary in `--report`.
+There is no score any more: a number out of 100 hid where the tokens went.
+Each finding carries what is at stake, in tokens, with its measure and its
+basis:
+
+| Measure | Basis | For |
+|---|---|---|
+| output tokens of the large generations | measured | large outputs |
+| tokens written to the cache | measured | low context reuse |
+| output tokens of the session's subagents | measured | dispatch patterns |
+| characters re-read, re-returned or re-written beyond the first time, divided by four | estimated | repeated exploration, repeated commands, edit churn |
+| work tokens of the session, or of every session a pattern spans | upper bound | broad scope, a project re-explored, older data with no sizes |
+
+The reader records only the size of a tool result, never its text. Findings and
+patterns are ranked by basis, then by tokens: an upper bound says where a
+pattern happened, not what it cost, so it never outranks a measured or
+estimated cost. Each finding also names the action that addresses it and the
+skill that holds the method, such as `token-optimization`, `task-complexity`,
+`model-routing` or `codebase-mapping`. The command line prints the patterns
+in `--report`.
 
 ## Reports and export
 

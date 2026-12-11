@@ -1,6 +1,6 @@
 # dev-skills
 
-Senior full-stack engineering skill system. Fifty six skills that let an agent
+Senior full-stack engineering skill system. Sixty six skills that let an agent
 work on a production codebase the way an experienced engineer does: read
 before writing, verify before claiming, and finish the whole vertical slice
 rather than the part that demonstrates well.
@@ -28,6 +28,7 @@ no em dash.
 |---|---|
 | `engineering-core` | the eight laws, evidence rule, certainty vocabulary, definition of done |
 | `project-exploration` | turns an unfamiliar repository into verified facts |
+| `codebase-mapping` | keeps those facts as a stamped map, regenerated as the code moves |
 | `engineering-orchestrator` | classifies the task, composes the plan, enforces the gates |
 | `task-complexity` | one complexity classification, read by every routing decision |
 | `model-routing` | model tier, and where a lever exists effort, from the classification |
@@ -40,9 +41,10 @@ no em dash.
 | `architecture-design` | the smallest architecture that serves the product |
 | `ui-ux-engineering` | the rendered experience, specified before it is built |
 | `design-authenticity` | the generic-defaults cluster, and the intentionality test |
+| `brand-identity` | an identity from a brief: positioning, logo rules, a palette measured in both themes, type, a sourced moodboard, the charter, signed off before its tokens leave |
 | `animation` | motion that is intended: the technique ladder, cheap properties, reduced motion |
 | `template-selection` | clean, licence-clear templates that fit the project, shortlisted for the user, then customised |
-| `site-template-generation` | a client site the client runs: content contract, trade tokens in both themes, a back office with its own security, an inbox, legal pages from real facts |
+| `site-template-generation` | a client site the client runs: content contract, trade tokens in both themes, a back office with its own security, an inbox, legal pages from real facts; or a staff operations dashboard with roles, KPIs and server side authorization |
 | `dependency-selection` | whether a library is added, replaced, upgraded or refused |
 
 ### Implementation
@@ -52,6 +54,7 @@ no em dash.
 | `frontend-engineering` | client side features, five states, accessibility |
 | `backend-engineering` | handlers, services, data, transactions, jobs |
 | `fullstack-engineering` | the vertical slice and the contract both sides share |
+| `accessibility-remediation` | an audit's findings fixed by barrier family, native first, closed only by someone else's verify loop |
 
 ### Verification
 
@@ -61,9 +64,13 @@ no em dash.
 | `security-audit` | twenty four point sweep, fixes plus manual actions |
 | `debugging` | root cause with a file, a line and a mechanism |
 | `testing-quality` | the right layer, ten mandatory cases, tests that can fail |
+| `living-docs` | architecture diagrams and known issues in the repository, checked against the code |
+| `schema-evolution` | the schema as a draft before production, expand and contract after, a ledger and its check |
+| `test-integrity` | tests from the criteria, red run kept, mutation survivors, a tamper check of the diff |
 | `playwright-automation` | browser journeys, responsive and keyboard proof |
 | `performance-engineering` | measure, fix the dominant cost, prove the delta |
 | `code-review-protocol` | five passes, then fix what it finds and verify it |
+| `adversarial-review` | contest a result or a verdict until evidence settles it |
 
 ### Delivery
 
@@ -90,11 +97,14 @@ Loaded when the request names one of them, and left alone otherwise.
 | `internationalization` | more than one language and region |
 | `seo-engineering` | the technical half of search visibility |
 | `design-system` | tokens, component contracts, themes, adoption |
+| `font-loading` | self-hosted fonts that render at once and never shift the layout |
 | `data-privacy` | what is held, for how long, and deletion that works |
 | `analytics-instrumentation` | product measurement designed before it is emitted |
 | `feature-flags` | flags with a lifecycle, and the removal that closes it |
 | `admin-console` | the privileged back-office, bounded by role and on the record |
 | `llm-integration` | a feature on a language model: contract, evals, grounding, guardrails |
+| `llm-gateway-engineering` | the adapter or gateway under many model features: wires, streaming, failures, routing |
+| `host-plugin-development` | a plugin for a host the team does not control, that survives the host's upgrades |
 
 ### Change and continuity
 

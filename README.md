@@ -1,6 +1,6 @@
 # Craft Suite
 
-**Craft, encoded.** 167 skills and 27 agents that hold an agent to a
+**Craft, encoded.** 191 skills and 45 agents that hold an agent to a
 professional standard: write, produce documents, build software, secure it,
 research, run a job search, evaluate opportunities, and review its own work.
 
@@ -34,7 +34,7 @@ the optional Control Center and the report also want `python3`.
 git clone https://github.com/Handsomeboy990/craft-suite.git
 cd craft-suite
 bash install.sh              # a menu, pick the trees you want
-bash install.sh --all        # or take all 166 and the 27 agents
+bash install.sh --all        # or take all 191 and the 45 agents
 bash install.sh --configure
 ```
 
@@ -43,11 +43,11 @@ steps the agent may perform on its own rather than hand back to you. Nothing
 user specific is ever hardcoded in a skill.
 
 Scoped installs: `--writing`, `--documents`, `--dev`, `--security`,
-`--research`, `--career`, `--opportunity`, `--shared`, `--agents`, `--all`,
+`--research`, `--career`, `--opportunity`, `--media`, `--shared`, `--agents`, `--all`,
 `--no-agents`, `--remove`. New here: start with
 [documentation/usage.md](documentation/usage.md).
 
-## The seven plugins
+## The eight plugins
 
 Two counts, because they answer two questions. "Domain" is how many skills the
 tree itself holds. "Installed" is how many directories land on disk, which is
@@ -57,21 +57,26 @@ tree dependency those skills declare.
 | Plugin | What the agent becomes | Domain | Installed |
 |---|---|---|---|
 | `craft-writing` | novelist, screenwriter, editor, critic, proofreader | 42 | 44 |
-| `craft-documents` | technical writer, report author, PDF producer | 7 | 9 |
-| `craft-engineering` | a delivery team, from specification to production | 83 | 85 and 25 agents |
-| `craft-security` | defensive engineer, and auditor under written authorization | 12 | 18 and 2 agents |
-| `craft-research` | researcher who cites only what was actually read | 5 | 7 and 1 agent |
+| `craft-documents` | technical writer, report author, PDF producer, editorial lead, community manager | 9 | 11 and 1 agent |
+| `craft-engineering` | a delivery team, from specification to production | 94 | 96 and 33 agents |
+| `craft-security` | defensive engineer, and auditor under written authorization | 15 | 21 and 6 agents |
+| `craft-research` | researcher who cites only what was actually read | 6 | 8 and 4 agents |
 | `craft-career` | job search that never invents a listing | 7 | 9 |
 | `craft-opportunity` | ideas, hackathons, clients, markets | 9 | 11 |
+| `craft-media` | demo and presentation videos of a project, with voice-over and animation | 7 | 9 and 2 agents |
 
 Each plugin is self contained, which is why the second column is larger. The
 security bundle is the one that currently reaches into another tree: its
 `vulnerability-assessment` declares `security-audit`, which lives in the
 engineering tree, so the bundle carries that skill and the three it depends on
-in turn. The engineering plugin ships 25 of the 27 agents; `web-auditor` is a
-security tool with no role in the delivery sequence and ships with
-`craft-security` instead, and `researcher` is a research tool with no role in
-the delivery sequence either, and ships with `craft-research` instead.
+in turn. The engineering plugin ships 33 of the 45 agents. The security tools
+with no role in the delivery sequence, `web-auditor`, `penetration-tester`,
+`reverse-engineer` and the `pentest-attacker` and `pentest-verifier` pair, ship
+with `craft-security`, alongside `security-engineer`, which both plugins carry.
+The research tools, `researcher`, `data-collection-engineer`, `stack-watcher`
+and `vulnerability-watcher`, ship with `craft-research`.
+`community-manager` owns the two communication skills of the documents tree
+and ships with `craft-documents`.
 
 ## What "finished" means here
 
@@ -118,9 +123,11 @@ emoji, no em dash. Both are enforced by `tests/validate-rules.sh` in CI.
 | Installation options in detail | [documentation/installation.md](documentation/installation.md) |
 | Configuration reference | [documentation/configuration.md](documentation/configuration.md) |
 | Plugins, and how the bundles are built | [documentation/plugins.md](documentation/plugins.md) |
-| The 27 agents | [documentation/agents.md](documentation/agents.md) |
+| The 45 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture of the repository | [documentation/architecture.md](documentation/architecture.md) |
-| Local usage dashboard | [control-center/README.md](control-center/README.md) |
+| Local usage dashboard, in tokens | [control-center/README.md](control-center/README.md) |
+| What comes next | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Where the work stands | [CONTINUITY.md](CONTINUITY.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | History | [CHANGELOG.md](CHANGELOG.md) |
 

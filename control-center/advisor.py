@@ -5,7 +5,7 @@ Analyses the real session evidence collected by reader.py and identifies
 concrete, evidence-based opportunities to make future work more token efficient.
 It never invents a finding: every finding is backed by counts that actually
 appear in the transcripts, and a session with no qualifying signal produces no
-findings and a perfect efficiency score.
+findings.
 
 The advisor is deterministic and explainable. Given the same input it produces
 the same output, and every number in a finding is either measured or, when it
@@ -18,22 +18,74 @@ Design notes:
 - Findings describe observed patterns. They never assert that a pattern caused
   waste; they state what happened and what could reduce repetition next time.
 
-Scoring, stated exactly so it can be checked:
-- Every analysed session starts at 100.
-- Each finding subtracts its severity penalty: critical 25, high 15, medium 8,
-  low 4, informational 1.
-- A session score is floored at 0.
-- The overall optimization score is the integer mean of the session scores.
-- With no analysable sessions the score is reported as null, not 100, because
-  absence of data is not evidence of efficiency.
+What is at stake, stated exactly so it can be checked. There is no score: a
+number out of 100 hid where the tokens went. Every finding carries the tokens
+of the measured thing it concerns, with the name of the measure:
+- large-output-tokens: the output tokens of the large generations, measured.
+- reread-estimate, repeated-output-estimate, edit-input-estimate: the size of
+  what was returned or written again beyond the first time, for exactly the
+  files and commands the finding names, in characters divided by four. An
+  estimate, named as one, because transcripts record the size of a tool
+  result in characters, not in tokens.
+- session-work: the work tokens (fresh input plus output) of the session the
+  pattern occurred in, for a pattern with no finer measure, or for older data
+  that recorded no sizes. An upper bound on what the pattern touched, never a
+  claim of what fixing it would save.
+- cache-written: the tokens written to the cache, for a session that rebuilt
+  its context instead of reusing it.
+- agent-output: the output tokens the session's subagents produced, for a
+  dispatch pattern.
+- sessions-work: the work tokens of every session a cross-session pattern
+  spans.
+- none-recorded: zero, for a pattern whose cost no record carries.
+Each measure has a basis: measured, estimated, or upper-bound. Findings and
+patterns are ranked by basis first, then by tokens, heaviest first: an upper
+bound says where a pattern happened, not what it cost, so it never outranks a
+cost that was measured or estimated. Each finding names the action that
+addresses it and the skill that holds the method.
 """
 
-SEVERITY_PENALTY = {
-    "critical": 25,
-    "high": 15,
-    "medium": 8,
-    "low": 4,
-    "informational": 1,
+# The change that addresses each pattern, and the skill whose method it is.
+# The action is a key the interface translates; the skill is a real skill name.
+ACTIONS = {
+    "repeated-exploration": ("read-by-range-or-map", "token-optimization"),
+    "edit-churn": ("edit-in-place-after-a-plan", "token-optimization"),
+    "command-repetition": ("script-the-repeated-command", "token-optimization"),
+    "low-cache-reuse": ("keep-one-subject-per-session", "token-optimization"),
+    "large-output": ("compact-tool-output", "token-optimization"),
+    "broad-scope": ("split-the-work-into-sessions", "task-complexity"),
+    "agent-fan-out": ("batch-the-dispatches", "model-routing"),
+    "agent-on-light-session": ("do-light-work-directly", "task-complexity"),
+    "dispatch-without-recorded-work": ("keep-subagent-transcripts", None),
+    "missing-project-context": ("build-a-durable-map", "codebase-mapping"),
+}
+# Measured or estimated sizes the reader records per pattern, with the factor
+# that turns them into tokens; a pattern absent here falls back to its measure
+# below.
+SIZED = {
+    "large-output": ("large_output_tokens", 1, "large-output-tokens"),
+    "repeated-exploration": ("reread_chars", 4, "reread-estimate"),
+    "command-repetition": ("repeated_bash_chars", 4, "repeated-output-estimate"),
+    "edit-churn": ("churn_chars", 4, "edit-input-estimate"),
+}
+MEASURE_BASIS = {
+    "large-output-tokens": "measured",
+    "cache-written": "measured",
+    "agent-output": "measured",
+    "none-recorded": "measured",
+    "reread-estimate": "estimated",
+    "repeated-output-estimate": "estimated",
+    "edit-input-estimate": "estimated",
+    "session-work": "upper-bound",
+    "sessions-work": "upper-bound",
+}
+BASIS_ORDER = ["measured", "estimated", "upper-bound"]
+STAKE_MEASURE = {
+    "low-cache-reuse": "cache-written",
+    "agent-fan-out": "agent-output",
+    "agent-on-light-session": "agent-output",
+    "dispatch-without-recorded-work": "none-recorded",
+    "missing-project-context": "sessions-work",
 }
 SEVERITY_ORDER = ["critical", "high", "medium", "low", "informational"]
 
@@ -235,6 +287,40 @@ def _session_findings(session):
     return findings
 
 
+def _enrich(finding, session=None, sessions=()):
+    """Add what is at stake, where, and the action to one finding. Pure."""
+    cat = finding["category"]
+    measure = STAKE_MEASURE.get(cat, "session-work")
+    sized = SIZED.get(cat)
+    ev = (session or {}).get("evidence") or {}
+    if sized and ev.get(sized[0]):
+        tokens = ev[sized[0]] // sized[1]
+        measure = sized[2]
+    elif measure == "cache-written":
+        tokens = (session or {}).get("cache_creation", 0) or 0
+    elif measure == "agent-output":
+        tokens = (session or {}).get("agent_tokens_out", 0) or 0
+    elif measure == "sessions-work":
+        tokens = sum(s.get("work_tokens", 0) or 0 for s in sessions)
+    elif measure == "none-recorded":
+        tokens = 0
+    else:
+        tokens = (session or {}).get("work_tokens", 0) or 0
+    action, skill = ACTIONS.get(cat, (None, None))
+    scope = [session] if session else list(sessions)
+    finding["at_stake"] = {"tokens": int(tokens), "measure": measure,
+                           "basis": MEASURE_BASIS.get(measure, "upper-bound")}
+    finding["action"] = {"key": action, "skill": skill}
+    finding["where"] = {
+        "sessions": [s.get("id") for s in scope if s.get("id")],
+        "projects": sorted({s.get("project") for s in scope if s.get("project")}),
+    }
+    if cat in ("agent-fan-out", "agent-on-light-session") and session:
+        agents = (session.get("agent_dispatches") or {}).get("by_agent") or []
+        finding["where"]["agents"] = [a for a, _ in agents[:5]]
+    return finding
+
+
 def _cross_session_findings(sessions):
     """Findings that only appear across sessions, such as a project explored
     from scratch repeatedly. Aggregate, and still evidence-based."""
@@ -246,7 +332,7 @@ def _cross_session_findings(sessions):
             by_project.setdefault(s.get("project", "unknown"), []).append(s)
     for project, sess in by_project.items():
         if len(sess) >= CROSS_SESSION_MIN:
-            findings.append({
+            findings.append(_enrich({
                 "category": "missing-project-context",
                 "severity": "medium",
                 "session_id": None,
@@ -257,7 +343,7 @@ def _cross_session_findings(sessions):
                         (s["evidence"]["reads_total"] for s in sess), reverse=True
                     )[:5],
                 },
-            })
+            }, sessions=sess))
     return findings
 
 
@@ -275,16 +361,12 @@ def analyze(data):
     session_reports = []
     all_findings = []
     for s in sessions:
-        f = _session_findings(s)
-        score = 100
-        for item in f:
-            score -= SEVERITY_PENALTY.get(item["severity"], 0)
-        score = max(0, score)
+        f = [_enrich(item, session=s) for item in _session_findings(s)]
         session_reports.append({
             "session_id": s.get("id"),
             "project": s.get("project"),
             "tokens_total": s.get("work_tokens", s.get("tokens_total", 0)),
-            "score": score,
+            "tokens_at_stake": max((item["at_stake"]["tokens"] for item in f), default=0),
             "findings": f,
         })
         all_findings.extend(f)
@@ -292,32 +374,31 @@ def analyze(data):
     aggregate = _cross_session_findings(sessions)
     all_findings.extend(aggregate)
 
-    # Overall score: mean of session scores, or null when nothing was analysed.
-    if session_reports:
-        overall = round(sum(r["score"] for r in session_reports) / len(session_reports))
-    else:
-        overall = None
+    def stake(item):
+        return item["at_stake"]["tokens"]
 
-    # Recurring patterns: how often each category appears, most common first.
-    pattern_counts = {}
+    def basis_rank(item):
+        return BASIS_ORDER.index(item["at_stake"]["basis"])
+
+    # Patterns: each category's findings and the sum of their stakes. A
+    # detector raises at most one finding per session, so no session is
+    # counted twice within a pattern.
+    by_cat = {}
     for item in all_findings:
-        pattern_counts[item["category"]] = pattern_counts.get(item["category"], 0) + 1
+        entry = by_cat.setdefault(item["category"], {"count": 0, "tokens": 0, "basis": 0})
+        entry["count"] += 1
+        entry["tokens"] += stake(item)
+        entry["basis"] = max(entry["basis"], basis_rank(item))
     patterns = sorted(
-        ({"category": k, "count": v} for k, v in pattern_counts.items()),
-        key=lambda x: x["count"], reverse=True)
+        ({"category": k, "count": v["count"], "tokens_at_stake": v["tokens"],
+          "basis": BASIS_ORDER[v["basis"]],
+          "action": {"key": ACTIONS.get(k, (None, None))[0], "skill": ACTIONS.get(k, (None, None))[1]}}
+         for k, v in by_cat.items()),
+        key=lambda x: (BASIS_ORDER.index(x["basis"]), -x["tokens_at_stake"], -x["count"], x["category"]))
 
-    # Top opportunities: the highest-severity, strongest-evidence findings, but
-    # diversified across categories so the list shows the range of levers rather
-    # than ten copies of the single most common pattern. The strongest finding
-    # of each category is placed first, in severity order; remaining slots are
-    # filled with the next strongest findings overall.
-    def opportunity_key(item):
-        sev = SEVERITY_ORDER.index(item["severity"])
-        strength = (item.get("evidence", {}).get("top_count", 0)
-                    or item.get("evidence", {}).get("sessions", 0)
-                    or item.get("evidence", {}).get("large_outputs", 0))
-        return (sev, -strength)
-    ranked = sorted(all_findings, key=opportunity_key)
+    # Top opportunities: heaviest stake first, diversified across categories so
+    # the list shows the range of levers rather than ten copies of one pattern.
+    ranked = sorted(all_findings, key=lambda i: (basis_rank(i), -stake(i), SEVERITY_ORDER.index(i["severity"]), i["category"]))
     top, seen_cat, tail = [], set(), []
     for item in ranked:
         if item["category"] not in seen_cat:
@@ -334,13 +415,11 @@ def analyze(data):
 
     return {
         "available": bool(sessions),
-        "score": overall,
-        "score_method": (
-            "Each analysed session starts at 100; each finding subtracts its "
-            "severity penalty (critical 25, high 15, medium 8, low 4, "
-            "informational 1), floored at 0. The overall score is the integer "
-            "mean of the session scores. With no sessions the score is null."
-        ),
+        # Kept null while the current page still reads it; no score is
+        # computed any more.
+        "score": None,
+        "score_method": "removed: findings are ranked by the tokens at stake",
+        "ranking": "tokens at stake, heaviest first; each finding names its measure",
         "sessions_analysed": len(session_reports),
         "findings_total": len(all_findings),
         "severity_counts": severity_counts,

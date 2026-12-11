@@ -7,18 +7,19 @@
 #
 #   bash install.sh                ask what to install
 #   bash install.sh --writing      creative writing, 42 skills
-#   bash install.sh --documents    professional documents, 7 skills
-#   bash install.sh --dev          software engineering, its skills and 25 agents
-#   bash install.sh --security     defensive security, 12 skills and 2 agents
-#   bash install.sh --research     general research, 5 skills and 1 agent
+#   bash install.sh --documents    professional documents, 9 skills and 1 agent
+#   bash install.sh --dev          software engineering, its skills and 32 agents
+#   bash install.sh --security     defensive security, 15 skills and 6 agents
+#   bash install.sh --research     general research, 6 skills and 4 agents
 #   bash install.sh --career       job search and applications, 7 skills
 #   bash install.sh --opportunity  ideation, hackathons, business, 9 skills
+#   bash install.sh --media        project demo and presentation videos, 7 skills and 2 agents
 #   bash install.sh --shared       the 2 cross domain skills only
-#   bash install.sh --all          everything, all skills and 27 agents
+#   bash install.sh --all          everything, all skills and 44 agents
 #   bash install.sh --group a,b    only these categories
 #   bash install.sh --skill a,b    only these skills, with their dependencies
 #   bash install.sh --list         print every installable skill and exit
-#   bash install.sh --agents       the 27 agents only
+#   bash install.sh --agents       the 44 agents only
 #   bash install.sh --no-agents    skills without agents
 #   bash install.sh --configure    ask for the user specific values only
 #   bash install.sh --control-center   start the local Control Center and exit
@@ -89,12 +90,13 @@ migrate_legacy_config "$@"
 
 # A skill group is a repository relative path holding skill directories.
 WRITING_GROUPS="writing/core writing/genres writing/poetry writing/quality"
-DOCUMENT_GROUPS="documents/documentation documents/administrative documents/publishing"
+DOCUMENT_GROUPS="documents/documentation documents/administrative documents/publishing documents/communication"
 ENGINEERING_GROUPS="engineering/dev-skills engineering/delivery-skills engineering/devops-skills"
 SECURITY_GROUPS="security/secure-development security/security-assurance"
 RESEARCH_GROUPS="research"
 CAREER_GROUPS="career"
 OPPORTUNITY_GROUPS="opportunity/ideation opportunity/hackathons opportunity/business"
+MEDIA_GROUPS="media"
 SHARED_GROUPS="shared"
 
 MODE="install"
@@ -105,6 +107,7 @@ WANT_SECURITY="no"
 WANT_RESEARCH="no"
 WANT_CAREER="no"
 WANT_OPPORTUNITY="no"
+WANT_MEDIA="no"
 WANT_SHARED_ONLY="no"
 SELECTED_SKILLS=""
 SELECTED_GROUPS=""
@@ -115,7 +118,7 @@ WANT_ALL_AGENTS="no"
 CC_ARGS=""
 
 usage() {
-  sed -n '2,53p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,54p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 die() { printf '%s\n' "$1" >&2; exit 1; }
@@ -144,11 +147,12 @@ while [ $# -gt 0 ]; do
     --research)    WANT_RESEARCH="yes";    SCOPE_GIVEN="yes" ;;
     --career)      WANT_CAREER="yes";      SCOPE_GIVEN="yes" ;;
     --opportunity) WANT_OPPORTUNITY="yes"; SCOPE_GIVEN="yes" ;;
+    --media)       WANT_MEDIA="yes";       SCOPE_GIVEN="yes" ;;
     --shared)      WANT_SHARED_ONLY="yes"; SCOPE_GIVEN="yes" ;;
     --all)
       WANT_WRITING="yes"; WANT_DOCUMENTS="yes"; WANT_ENGINEERING="yes"
       WANT_SECURITY="yes"; WANT_RESEARCH="yes"; WANT_CAREER="yes"
-      WANT_OPPORTUNITY="yes"
+      WANT_OPPORTUNITY="yes"; WANT_MEDIA="yes"
       SCOPE_GIVEN="yes"
       ;;
     --group=*|--groups=*|--category=*)
@@ -244,10 +248,10 @@ See the full list with: bash install.sh --list"
 }
 
 all_groups() {
-  printf '%s %s %s %s %s %s %s %s' \
+  printf '%s %s %s %s %s %s %s %s %s' \
     "$WRITING_GROUPS" "$DOCUMENT_GROUPS" "$ENGINEERING_GROUPS" \
     "$SECURITY_GROUPS" "$RESEARCH_GROUPS" "$CAREER_GROUPS" \
-    "$OPPORTUNITY_GROUPS" "$SHARED_GROUPS"
+    "$OPPORTUNITY_GROUPS" "$MEDIA_GROUPS" "$SHARED_GROUPS"
 }
 
 # Absolute path of a skill, whatever tree holds it.
@@ -304,6 +308,7 @@ active_groups() {
   [ "$WANT_RESEARCH" = "yes" ]    && groups="$groups $RESEARCH_GROUPS"
   [ "$WANT_CAREER" = "yes" ]      && groups="$groups $CAREER_GROUPS"
   [ "$WANT_OPPORTUNITY" = "yes" ] && groups="$groups $OPPORTUNITY_GROUPS"
+  [ "$WANT_MEDIA" = "yes" ]       && groups="$groups $MEDIA_GROUPS"
   # The cross domain pair belongs to every scope: every tree calls it.
   [ -n "$groups" ] && groups="$groups $SHARED_GROUPS"
   # deduplicate, since --group shared --writing would list it twice
@@ -365,7 +370,7 @@ removing_everything() {
   [ "$WANT_WRITING" = "yes" ] && [ "$WANT_DOCUMENTS" = "yes" ] \
     && [ "$WANT_ENGINEERING" = "yes" ] && [ "$WANT_SECURITY" = "yes" ] \
     && [ "$WANT_RESEARCH" = "yes" ] && [ "$WANT_CAREER" = "yes" ] \
-    && [ "$WANT_OPPORTUNITY" = "yes" ] && return 0
+    && [ "$WANT_OPPORTUNITY" = "yes" ] && [ "$WANT_MEDIA" = "yes" ] && return 0
   [ "$WANT_SHARED_ONLY" = "yes" ] && return 0
   return 1
 }
@@ -394,18 +399,32 @@ removable_skill_dirs() {
 
 # Which domain scopes carry a given agent, so a domain's plugin is
 # self-contained. An agent's home is its group's domain: every agent belongs to
-# the engineering domain except the security-group agents and `researcher`.
-# `security-engineer` is shared, because the engineering delivery flow
-# dispatches it; `web-auditor` is a security-only tool with no role in the
-# engineering sequence. `researcher` is a research-only tool: nothing in the
-# engineering sequence dispatches it. A domain with no agent of its own
-# (writing, documents, career, opportunity) simply matches nothing here.
+# the engineering domain except the security-group, research-group and
+# communication-group agents. `security-engineer` is shared, because the
+# engineering delivery flow dispatches it; `web-auditor` and
+# `penetration-tester` are security-only tools with no role in the engineering
+# sequence. `researcher`, `data-collection-engineer`, `stack-watcher` and `vulnerability-watcher` are research-only tools:
+# nothing in the engineering sequence dispatches them. `community-manager`
+# ships with documents, where both its skills live, `editorial-line` and
+# `social-content`; the engineering bundle carries neither. `video-producer`
+# and `motion-designer` ship with media, whose pipeline they own. A domain with no agent of its own
+# (writing, career, opportunity) simply matches nothing here.
 agent_domains() {
   case "$1" in
-    web-auditor)        printf 'security' ;;
-    security-engineer)  printf 'engineering security' ;;
-    researcher)         printf 'research' ;;
-    *)                  printf 'engineering' ;;
+    web-auditor)             printf 'security' ;;
+    penetration-tester)      printf 'security' ;;
+    reverse-engineer)        printf 'security' ;;
+    pentest-attacker)        printf 'security' ;;
+    pentest-verifier)        printf 'security' ;;
+    security-engineer)       printf 'engineering security' ;;
+    researcher)              printf 'research' ;;
+    data-collection-engineer) printf 'research' ;;
+    stack-watcher)           printf 'research' ;;
+    vulnerability-watcher)   printf 'research' ;;
+    community-manager)       printf 'documents' ;;
+    video-producer)          printf 'media' ;;
+    motion-designer)         printf 'media' ;;
+    *)                       printf 'engineering' ;;
   esac
 }
 
@@ -415,6 +434,8 @@ domain_wanted() {
     engineering) [ "$WANT_ENGINEERING" = "yes" ] ;;
     security)    [ "$WANT_SECURITY" = "yes" ] ;;
     research)    [ "$WANT_RESEARCH" = "yes" ] ;;
+    documents)   [ "$WANT_DOCUMENTS" = "yes" ] ;;
+    media)       [ "$WANT_MEDIA" = "yes" ] ;;
     *) return 1 ;;
   esac
 }
@@ -450,6 +471,30 @@ count_in() {
   for group in $1; do
     for skill in "$ROOT/$group"/*/; do
       [ -d "$skill" ] && total=$((total + 1))
+    done
+  done
+  printf '%s' "$total"
+}
+
+# How many agents a domain carries, or the whole roster with "all", read from
+# the agents directory and agent_domains() so the menu cannot drift from them.
+count_agents_in() {
+  local agent name domain total=0
+  for agent in "$ROOT/agents"/*/*.md; do
+    [ -f "$agent" ] || continue
+    name="$(basename "$agent" .md)"
+    case "$name" in
+      README|handoff-protocol) continue ;;
+    esac
+    if [ "$1" = "all" ]; then
+      total=$((total + 1))
+      continue
+    fi
+    for domain in $(agent_domains "$name"); do
+      if [ "$domain" = "$1" ]; then
+        total=$((total + 1))
+        break
+      fi
     done
   done
   printf '%s' "$total"
@@ -509,7 +554,7 @@ Pass a scope instead:
 }
 
 interactive_select() {
-  local writing documents engineering security research career opportunity
+  local writing documents engineering security research career opportunity media
   local total answer picked
 
   open_tty || no_terminal
@@ -521,22 +566,24 @@ interactive_select() {
   research="$(count_in "$RESEARCH_GROUPS")"
   career="$(count_in "$CAREER_GROUPS")"
   opportunity="$(count_in "$OPPORTUNITY_GROUPS")"
+  media="$(count_in "$MEDIA_GROUPS")"
   total=$((writing + documents + engineering + security + research \
-    + career + opportunity + $(count_in "$SHARED_GROUPS")))
+    + career + opportunity + media + $(count_in "$SHARED_GROUPS")))
 
   {
     printf '\nCraft Suite\n\n'
     printf 'Nothing is installed until you choose. Pick what you actually do.\n\n'
     printf '   1) Creative writing        %2s skills   novels, poetry, screenplay, editing\n' "$writing"
     printf '   2) Professional documents  %2s skills   guides, manuals, reports, letters, PDF\n' "$documents"
-    printf '   3) Software engineering    %2s skills   plus 25 agents\n' "$engineering"
+    printf '   3) Software engineering    %2s skills   plus %s agents\n' "$engineering" "$(count_agents_in engineering)"
     printf '   4) Cybersecurity           %2s skills   threat models, audits, hardening\n' "$security"
     printf '   5) Research                %2s skills   sources, verification, synthesis\n' "$research"
     printf '   6) Career                  %2s skills   job search, CV, interviews\n' "$career"
     printf '   7) Opportunity             %2s skills   ideation, hackathons, business\n' "$opportunity"
-    printf '   8) Everything             %3s skills   plus 27 agents\n' "$total"
-    printf '   9) Individual skills, chosen by name\n'
-    printf '  10) One or more categories, for example genres only\n\n'
+    printf '   8) Media                   %2s skills   project demo and presentation videos\n' "$media"
+    printf '   9) Everything             %3s skills   plus %s agents\n' "$total" "$(count_agents_in all)"
+    printf '  10) Individual skills, chosen by name\n'
+    printf '  11) One or more categories, for example genres only\n\n'
     printf 'Every choice also installs the 2 cross domain skills, self-critique and\n'
     printf 'project-brief, because every tree calls them.\n\n'
     printf 'Several numbers may be given, separated by spaces. For example: 1 2\n'
@@ -554,11 +601,12 @@ interactive_select() {
       5) WANT_RESEARCH="yes" ;;
       6) WANT_CAREER="yes" ;;
       7) WANT_OPPORTUNITY="yes" ;;
-      8) WANT_WRITING="yes"; WANT_DOCUMENTS="yes"; WANT_ENGINEERING="yes"
+      8) WANT_MEDIA="yes" ;;
+      9) WANT_WRITING="yes"; WANT_DOCUMENTS="yes"; WANT_ENGINEERING="yes"
          WANT_SECURITY="yes"; WANT_RESEARCH="yes"; WANT_CAREER="yes"
-         WANT_OPPORTUNITY="yes" ;;
-      9) select_individual_skills ;;
-      10) select_categories ;;
+         WANT_OPPORTUNITY="yes"; WANT_MEDIA="yes" ;;
+      10) select_individual_skills ;;
+      11) select_categories ;;
       *) die "Not one of the offered choices: $picked" ;;
     esac
   done
@@ -566,7 +614,8 @@ interactive_select() {
   if [ "$WANT_WRITING" = "no" ] && [ "$WANT_DOCUMENTS" = "no" ] \
      && [ "$WANT_ENGINEERING" = "no" ] && [ "$WANT_SECURITY" = "no" ] \
      && [ "$WANT_RESEARCH" = "no" ] && [ "$WANT_CAREER" = "no" ] \
-     && [ "$WANT_OPPORTUNITY" = "no" ] && [ "$WANT_SHARED_ONLY" = "no" ] \
+     && [ "$WANT_OPPORTUNITY" = "no" ] && [ "$WANT_MEDIA" = "no" ] \
+     && [ "$WANT_SHARED_ONLY" = "no" ] \
      && [ -z "${SELECTED_SKILLS// /}" ] && [ -z "${SELECTED_GROUPS// /}" ]; then
     die "Nothing selected. Nothing installed."
   fi
@@ -598,15 +647,19 @@ Skill names, separated by spaces: ')" || no_terminal
 
 # Agents install with the domain that owns them: engineering carries its
 # delivery team, security carries its own auditors, research carries its
-# researcher. A cherry-picked skill list is not a domain install, so it brings
-# no agents unless --agents is explicit.
+# researcher, documents carries its community manager, media its video
+# producer. A cherry-picked skill
+# list is not a domain install, so it brings no agents unless --agents is
+# explicit.
 resolve_agents() {
   [ -n "$WITH_AGENTS" ] && return 0
   # Only the domains that actually ship agents.
   if [ -z "${SELECTED_SKILLS// /}" ] \
      && { [ "$WANT_ENGINEERING" = "yes" ] \
        || [ "$WANT_SECURITY" = "yes" ] \
-       || [ "$WANT_RESEARCH" = "yes" ]; }; then
+       || [ "$WANT_RESEARCH" = "yes" ] \
+       || [ "$WANT_DOCUMENTS" = "yes" ] \
+       || [ "$WANT_MEDIA" = "yes" ]; }; then
     WITH_AGENTS="yes"
   else
     WITH_AGENTS="no"

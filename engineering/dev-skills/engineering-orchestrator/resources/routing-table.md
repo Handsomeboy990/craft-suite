@@ -27,7 +27,7 @@ obvious. When several rows match, the row with the stricter gates wins.
 | clean up, restructure, extract, rename | REFACTORING | TESTING |
 | use library X, replace X, upgrade X | DEPENDENCY | SECURITY, PERFORMANCE |
 | test the whole thing, QA the product, validate before launch | QUALITY_CAMPAIGN | TESTING, SECURITY |
-| keyboard, screen reader, contrast, WCAG, a11y | ACCESSIBILITY | UI_UX |
+| keyboard, screen reader, contrast, WCAG, a11y, fix the audit findings | ACCESSIBILITY | UI_UX |
 | did anything else break, after the fix, before merging | REGRESSION | TESTING |
 | upgrade the framework, move to X, replace provider Y | MIGRATION | DEPENDENCY, DATABASE |
 | inherited project, no tests, nobody knows this code | LEGACY | EXPLORATION, REFACTORING |
@@ -40,6 +40,7 @@ obvious. When several rows match, the row with the stricter gates wins.
 | translate, locale, timezone, currency, right to left | I18N | FRONTEND |
 | metadata, sitemap, canonical, ranking, indexing | SEO | FRONTEND, PERFORMANCE |
 | tokens, component library, theme, dark mode, consistency | DESIGN_SYSTEM | UI_UX |
+| brand, visual identity, charter, logo rules, palette, moodboard | DESIGN_SYSTEM | UI_UX |
 | personal data, GDPR, retention, delete my account, export my data | PRIVACY | SECURITY, DATABASE |
 | cache it, invalidation, CDN, stale data | CACHING | PERFORMANCE |
 | track this, events, funnel, conversion, product metrics | ANALYTICS | PRIVACY |
@@ -89,10 +90,14 @@ category.
 | an event is emitted for measurement | `analytics-instrumentation`, `data-privacy` |
 | a conditional ships disabled | `feature-flags`, with an owner and a date |
 | an interactive element is added or changed | `accessibility-testing` |
+| a palette, a typeface or a logo is chosen and no signed identity exists | `brand-identity`, signed off before `design-system` |
+| accessibility findings are to be fixed | `accessibility-remediation`, then the verify loop of `accessibility-testing` |
 | a public URL changes | `seo-engineering`, redirect map |
 | a dependency is added or bumped | `dependency-selection`, `security-audit` |
-| a migration is added | `code-review-protocol`, reversibility check |
+| a migration is added | `schema-evolution`, its ledger entry and check; `code-review-protocol`, reversibility check |
 | any behaviour changes | `testing-quality` |
+| the agent that wrote the code also writes its tests, or a green suite is not trusted | `test-integrity` |
+| a public type, a flow or the folder layout changes | `living-docs` |
 | any file is written by the agent | `code-review-protocol` |
 
 ## Escalation

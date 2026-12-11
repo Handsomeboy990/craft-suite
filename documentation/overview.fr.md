@@ -8,7 +8,7 @@ Des systèmes d'expertise pour un agent, dans un seul dépôt : **écrire**,
 Le dépôt s'appelait `claude-writer-suite` jusqu'à la version 3.0.0, quand
 l'arbre d'écriture a cessé d'en être la totalité.
 
-166 skills et 25 agents. Pas des prompts : des protocoles numérotés, des
+191 skills et 45 agents. Pas des prompts : des protocoles numérotés, des
 critères de décision, des grilles d'évaluation et des procédures de révision,
 chacun avec un seuil chiffré de ce qui compte comme terminé.
 
@@ -18,13 +18,14 @@ chacun avec un seuil chiffré de ce qui compte comme terminé.
 craft-suite/
 ├── shared/           2 skills transversaux, appelés par tous les arbres
 ├── writing/         42 skills d'écriture créative
-├── documents/        7 skills de document professionnel
-├── engineering/     83 skills d'ingénierie
-├── agents/          27 définitions de rôle, transversales au dépôt
-├── security/        12 skills de sécurité défensive
-├── research/         5 skills de recherche générale
+├── documents/        9 skills de document professionnel
+├── engineering/     94 skills d'ingénierie
+├── agents/          45 définitions de rôle, transversales au dépôt
+├── security/        15 skills de sécurité défensive
+├── research/         6 skills de recherche générale
 ├── career/           7 skills de recherche d'emploi et de candidature
 ├── opportunity/      9 skills d'idéation, de hackathon et de prospection
+├── media/            7 skills de vidéos de démo et de présentation de projet
 ├── config/           valeurs propres à l'utilisateur, rien n'est codé en dur
 ├── control-center/   tableau de bord local optionnel, sans dépendance
 ├── plugins/          bundles de plugins par domaine, générés depuis les arbres
@@ -48,7 +49,7 @@ Le dépôt sépare trois langues que l'on confond couramment.
 
 | Couche | De quoi il s'agit | Valeur |
 |---|---|---|
-| Langue des skills | les instructions elles-mêmes | anglais, pour les 166 skills |
+| Langue des skills | les instructions elles-mêmes | anglais, pour les 191 skills |
 | Langue du système | chemins, identifiants, clés de configuration, commits | anglais |
 | Langue de sortie | ce que reçoit le lecteur | la sienne, réglée par projet |
 
@@ -101,6 +102,7 @@ Documents professionnels destinés à être remis à quelqu'un.
 | [documentation](../documents/documentation/) | 4 | comment le lecteur comprend et utilise le système |
 | [administrative](../documents/administrative/) | 1 | comment un document formel survit au classement et à la citation |
 | [publishing](../documents/publishing/) | 2 | à quoi il ressemble, comment il pagine et se rend |
+| [communication](../documents/communication/) | 2 | ce que dit une marque, avec quels mots, validé par qui, et sur quels réseaux |
 
 Quatre règles traversent l'arbre : le destinataire est nommé avant la première
 phrase ; la langue de sortie est la sienne ; rien n'est affirmé qui n'ait été
@@ -117,12 +119,12 @@ en production.
 
 | Catégorie | Skills | Question à laquelle elle répond |
 |---|---|---|
-| [dev-skills](../engineering/dev-skills/) | 56 | comment une modification est faite correctement |
+| [dev-skills](../engineering/dev-skills/) | 66 | comment une modification est faite correctement |
 | [delivery-skills](../engineering/delivery-skills/) | 11 | quoi construire, dans quel ordre, avec quelle approbation |
-| [devops-skills](../engineering/devops-skills/) | 16 | comment le système tourne, se déploie et se restaure |
+| [devops-skills](../engineering/devops-skills/) | 17 | comment le système tourne, se déploie et se restaure |
 
 Agnostique de la pile et de la plateforme : le système lit le projet qu'on lui
-confie plutôt que d'en présupposer la forme. Les vingt-six agents ne sont pas
+confie plutôt que d'en présupposer la forme. Les trente-quatre agents ne sont pas
 une catégorie de cet arbre : ils forment une couche transversale au dépôt, dans
 [agents](../agents/), qui possède quoi et ce qui est transmis.
 
@@ -138,7 +140,7 @@ code peut corriger.
 | Catégorie | Skills | Question à laquelle elle répond |
 |---|---|---|
 | [secure-development](../security/secure-development/) | 9 | comment un système est construit et durci pour résister |
-| [security-assurance](../security/security-assurance/) | 3 | ce qui ne va pas dans un système existant, sans le casser |
+| [security-assurance](../security/security-assurance/) | 6 | ce qui ne va pas dans un système existant, sans le casser |
 
 Deux règles ne plient jamais : aucune action offensive sans autorisation
 écrite, spécifique et dans le périmètre, consignée ; et aucun audit ne conclut
@@ -199,201 +201,49 @@ prochaines étapes.
 
 Index : [opportunity/README.md](../opportunity/README.md).
 
+### media
+
+Des vidéos qui présentent un projet, souvent construit par d'autres : démos de
+produit, présentations de projet, formats courts verticaux et tutoriels, avec
+voix off et animations. L'accord écrit du propriétaire passe en premier, ce qui
+est montré fonctionne ou est signalé comme mis en scène, chaque vidéo a ses
+sous-titres et un mixage mesuré, une seule commande la refait depuis ses
+sources, et elle est remise, jamais publiée par un agent. Constitution :
+`media/video-core`.
+
+Index : [media/README.md](../media/README.md).
+
 ## Installation
 
-Aucune dépendance. Le dépôt est du Markdown et du shell.
+Aucune dépendance : le dépôt est du Markdown et du shell. Clonez-le et lancez
+`bash install.sh`. Rien n'est installé tant que vous n'avez pas choisi : sans
+argument, l'installeur demande ce que vous faites réellement et n'installe que
+cela, un arbre entier, une catégorie d'un arbre, ou un seul skill avec ses
+dépendances résolues. Un développeur ne reçoit jamais la trousse d'un
+romancier, et un romancier ne reçoit jamais l'arbre d'ingénierie.
+`bash install.sh --configure` écrit ensuite votre configuration.
 
-```bash
-git clone <url-du-depot> craft-suite
-cd craft-suite
-bash install.sh
-```
-
-**Rien n'est installé tant que vous n'avez pas choisi.** Sans argument,
-l'installeur demande ce que vous faites réellement et n'installe que cela. Un
-développeur ne reçoit jamais la trousse d'un romancier, et un romancier ne
-reçoit jamais l'arbre d'ingénierie.
-
-```
-   1) Creative writing        42 skills   romans, poésie, scénario, édition
-   2) Professional documents   7 skills   guides, manuels, rapports, lettres, PDF
-   3) Software engineering    83 skills   plus 25 agents
-   4) Cybersecurity           12 skills   modèles de menace, audits, durcissement
-   5) Research                 5 skills   sources, vérification, synthèse
-   6) Career                   7 skills   recherche d'emploi, CV, entretiens
-   7) Opportunity              9 skills   idéation, hackathons, prospection
-   8) Everything             167 skills   plus 27 agents
-   9) Individual skills, chosen by name
-  10) One or more categories, for example genres only
-
-Choice [1]:
-```
-
-Plusieurs numéros sont acceptés : `1 2` installe l'écriture et les documents.
-
-Puis la configuration :
-
-```bash
-bash install.sh --configure
-```
-
-### Choisir sans passer par la question
-
-```bash
-bash install.sh --writing      les 42 skills d'écriture
-bash install.sh --documents     les 7 skills de document
-bash install.sh --dev          les 82 skills d'ingénierie et les 24 agents
-bash install.sh --security     les 12 skills de sécurité défensive
-bash install.sh --research      les 5 skills de recherche générale
-bash install.sh --career        les 7 skills de recherche d'emploi
-bash install.sh --opportunity   les 9 skills d'idéation, hackathon et prospection
-bash install.sh --all          tout
-bash install.sh --shared        les 2 skills transversaux seulement
-bash install.sh --agents        les 27 agents seulement
-bash install.sh --no-agents     les skills sans les agents
-bash install.sh --all --zip     construit aussi une archive par skill dans dist/
-bash install.sh --remove        désinstalle la portée choisie
-```
-
-Les portées se combinent : `bash install.sh --writing --documents`.
-
-Chaque portée installe aussi les deux skills transversaux, `self-critique` et
-`project-brief`, parce que tous les arbres les appellent. Une désinstallation
-partielle les conserve, si bien que retirer un arbre n'en casse jamais un
-autre.
-
-### Par catégorie
-
-Un arbre entier est souvent plus que nécessaire. Un auteur de thrillers n'a
-que faire de la prosodie.
-
-```bash
-bash install.sh --group genres            15 skills, plus la paire transversale
-bash install.sh --group genres,quality    deux catégories
-bash install.sh --group writing/poetry    le chemin complet fonctionne aussi
-bash install.sh --group devops-skills     l'exploitation seule
-```
-
-| Catégorie | Skills | Arbre |
-|---|---|---|
-| `core` | 14 | writing |
-| `genres` | 15 | writing |
-| `poetry` | 5 | writing |
-| `quality` | 8 | writing |
-| `documentation` | 4 | documents |
-| `administrative` | 1 | documents |
-| `publishing` | 2 | documents |
-| `dev-skills` | 56 | engineering |
-| `delivery-skills` | 11 | engineering |
-| `devops-skills` | 16 | engineering |
-| `secure-development` | 9 | security |
-| `security-assurance` | 3 | security |
-| `research` | 5 | research |
-| `career` | 7 | career |
-| `ideation` | 3 | opportunity |
-| `hackathons` | 3 | opportunity |
-| `business` | 3 | opportunity |
-| `shared` | 2 | shared |
-
-Tout se combine, et le résultat est dédoublonné :
-
-```bash
-bash install.sh --group poetry --skill thriller
-12 skills installed
-```
-
-Les cinq skills de poésie, `thriller` et ses quatre dépendances,
-`writing-constitution` compté une seule fois, et la paire transversale.
-
-Les agents suivent l'arbre d'ingénierie, pas une de ses catégories. Ajoutez
-`--agents` si vous installez `--group dev-skills` seul.
-
-### Un seul skill à la fois
-
-```bash
-bash install.sh --list                    tous les skills et leur objet
-bash install.sh --skill thriller          un skill, et ce dont il a besoin
-bash install.sh --skill sonnet,haiku      plusieurs
-```
-
-Les dépendances sont résolues de proche en proche : un skill isolé n'est
-jamais installé cassé.
-
-```
-$ bash install.sh --skill thriller
-7 skills installed
-Installed: thriller writing-constitution novel-architect scene-builder
-           chapter-architect self-critique project-brief
-```
-
-Un nom inconnu interrompt l'installation au lieu de la raccourcir en silence.
-
-### Sans cloner d'abord
-
-```bash
-curl -fsSL <url-brute>/install.sh | bash -s -- --writing
-```
-
-Le script récupère les skills dans `~/.cache/craft-suite` quand il n'en
-trouve aucun à côté de lui. Sans portée, il pose quand même la question, en
-lisant la réponse sur le terminal et non sur le tube. Si le dépôt est privé,
-clonez-le et lancez `install.sh` depuis l'intérieur.
-
-Les skills vont dans `~/.claude/skills`, les agents dans `~/.claude/agents`, la
-configuration dans `~/.claude/craft.config.yaml`. Les trois cibles sont
-configurables par `CLAUDE_SKILLS_DIR`, `CLAUDE_AGENTS_DIR` et
-`CLAUDE_CONFIG_FILE`.
-
-Détail complet, y compris l'installation d'un seul skill :
-[documentation/installation.md](installation.md).
+Toutes les portées, options et catégories, les répertoires cibles, et
+l'installation sans cloner : [installation.fr.md](installation.fr.md).
 
 ## Configuration
 
 Rien ne présuppose qui vous êtes, quels outils vous employez, ni quelle langue
-lisent vos lecteurs.
+lisent vos lecteurs. `bash install.sh --configure` ne demande que les champs
+utiles à ce que vous avez installé, chacun avec une réponse recommandée déjà
+sélectionnée. Deux champs n'auront jamais de valeur par défaut :
+`identity.author_name` et `identity.author_email`, parce qu'un commit porte une
+personne réelle.
 
-```bash
-bash install.sh --configure
-```
+La section `delegation` décide de ce que l'agent peut faire seul : commits,
+branches, push, pull requests, tags de version, déploiements, opérations sur
+la base de données et changements de dépendances. Tout ce que vous gardez est
+préparé et vous est remis avec sa commande, jamais exécuté malgré tout, et
+jamais silencieusement laissé de côté.
 
-Chaque question a une réponse recommandée, déjà sélectionnée : la touche
-entrée l'accepte. Seuls les champs utiles à la portée installée sont demandés.
-
-Deux champs sont obligatoires et n'auront jamais de valeur par défaut :
-`identity.author_name` et `identity.author_email`. Un commit porte une
-personne réelle, et `git-workflow` s'arrête en nommant le champ manquant
-plutôt que d'en inventer un. L'installeur refuse un nom d'auteur qui ressemble
-à un outil.
-
-### Ce que l'agent peut faire seul
-
-La section `delegation` décide de ce qui vous parvient sous forme d'action
-terminée et de ce qui vous parvient sous forme d'étape préparée.
-
-| Champ | Valeurs |
-|---|---|
-| `commits` | yes, stage-only, no |
-| `branches` | yes, no |
-| `push` | yes, branch-only, no |
-| `pull_requests` | yes, draft, no |
-| `release_tags` | yes, no |
-| `deployments` | yes, non-production, no |
-| `database_operations` | yes, non-production, no |
-| `dependency_changes` | yes, with-justification, no |
-
-Répondez non à tout ce que vous préférez faire vous-même. L'agent s'arrête à
-cette frontière, vous remet ce qu'il a préparé, et nomme l'étape.
-
-Tout ce que vous gardez est écrit dans `craft-manual-tasks.md`, à côté
-du fichier de configuration, avec la commande correspondante. Rien n'est
-silencieusement laissé de côté.
-
-Deux règles ne se délèguent jamais : une opération destructrice est comptée et
-confirmée avant d'être exécutée, et un secret fuité est signalé pour rotation
-plutôt que discrètement supprimé.
-
-Référence des champs : [config/README.md](../config/README.md). Côté installeur :
-[documentation/configuration.md](configuration.md).
+Les questions, les champs de délégation et leurs valeurs :
+[configuration.fr.md](configuration.fr.md). Référence des champs :
+[config/README.md](../config/README.md).
 
 ## Quel skill me faut-il
 
@@ -411,6 +261,8 @@ Référence des champs : [config/README.md](../config/README.md). Côté install
 | La direction doit décider | `documents/documentation/report-writing` |
 | Une lettre formelle doit partir | `documents/administrative/administrative-writing` |
 | Le client veut un PDF | `documents/publishing/pdf-production` |
+| Une marque a besoin d'une ligne éditoriale ou d'un ton | `documents/communication/editorial-line` |
+| Une marque a besoin d'un calendrier de publication, de posts ou d'une politique de modération | `documents/communication/social-content` |
 | J'ai une tâche de code | `engineering/dev-skills/engineering-orchestrator` |
 | J'ai un bug | `engineering/dev-skills/debugging` |
 | J'ai une spécification, pas une tâche | `engineering/delivery-skills/delivery-orchestrator` |
@@ -422,6 +274,7 @@ Référence des champs : [config/README.md](../config/README.md). Côté install
 | Il me faut des idées, puis les bonnes | `opportunity/ideation/opportunity-core` |
 | Je veux trouver et gagner un hackathon | `opportunity/hackathons/hackathon-discovery` |
 | Je dois trouver des clients ou dimensionner un marché | `opportunity/business/client-discovery` |
+| Il me faut une vidéo de démo ou de présentation d'un projet | `media/video-core` |
 
 Répertoire complet :
 [documentation/skills-guide.md](skills-guide.md).
@@ -452,11 +305,12 @@ constitution par arbre plus la paire transversale :
 `security/secure-development/security-core`,
 `research/research-core`,
 `career/career-core`,
-`opportunity/ideation/opportunity-core`.
+`opportunity/ideation/opportunity-core`,
+`media/video-core`.
 
 ## Agents
 
-Vingt-cinq définitions de rôles, pour un runtime qui accepte des sous-agents.
+Trente-quatre définitions de rôles, pour un runtime qui accepte des sous-agents.
 
 ```
 Skill          comment ce type de travail se fait correctement
@@ -494,6 +348,7 @@ recopie :
 | research | `research/research-core` |
 | career | `career/career-core` |
 | opportunity | `opportunity/ideation/opportunity-core` |
+| media | `media/video-core` |
 
 `tests/validate-orchestration.sh` vérifie que chaque dépendance déclarée et
 chaque renvoi croisé se résout, si bien que les déclarations sont exactes et
@@ -523,32 +378,13 @@ Deux interdits s'appliquent à tous les fichiers du dépôt, y compris celui-ci 
 ## Plugins
 
 La suite est aussi distribuée en plugins Claude Code, un par domaine, pour
-n'installer que les domaines voulus.
+n'installer que les domaines voulus. Les arbres sont la source de vérité
+unique : les bundles sous `plugins/` sont générés depuis eux par
+`bash plugins/build.sh`, et `tests/validate-plugins.sh` vérifie qu'ils restent
+synchronisés. Le chemin `install.sh` continue de fonctionner tel quel.
 
-```
-/plugin marketplace add Handsomeboy990/craft-suite
-/plugin install craft-security
-```
-
-| Plugin | Installe |
-|---|---|
-| `craft-writing` | l'arbre d'écriture, 42 skills |
-| `craft-documents` | l'arbre des documents, 7 skills |
-| `craft-engineering` | l'arbre d'ingénierie, 82 skills et 24 agents |
-| `craft-security` | l'arbre de sécurité, 12 skills et 2 agents |
-| `craft-research` | l'arbre de recherche, 5 skills |
-| `craft-career` | l'arbre d'emploi, 7 skills |
-| `craft-opportunity` | l'arbre des opportunités, 9 skills |
-
-Ce sont les comptes des arbres. Un bundle emporte aussi les deux skills communs
-et toute dépendance inter-arbres déclarée par ses skills, donc ce qui arrive sur
-le disque est plus grand. Le chiffre par bundle est dans
+Les plugins, ce que chaque bundle emporte et la commande du marketplace :
 [plugins.md](plugins.md).
-
-Les arbres sont la source de vérité unique. Les bundles sous `plugins/` sont
-générés depuis eux par `bash plugins/build.sh`, et `tests/validate-plugins.sh`
-vérifie qu'ils restent synchronisés. Le chemin `install.sh` continue de
-fonctionner tel quel.
 
 ## Control Center
 
@@ -570,11 +406,12 @@ est affichée comme indisponible, jamais inventée. Détail :
 ## Validation
 
 ```bash
-bash tests/validate-structure.sh      structure et métadonnées des 166 skills
+bash tests/validate-structure.sh      structure et métadonnées des 191 skills
 bash tests/validate-rules.sh          emoji, tiret cadratin, secrets, identité codée en dur
 bash tests/validate-orchestration.sh  plans, phases, agents, renvois croisés
 bash tests/validate-plugins.sh        bundles de plugins synchronisés avec les arbres
 bash tests/validate-model-routing.sh  fixtures de routage contre la table de tiers
+bash tests/validate-counts.sh         chaque compte écrit contre les arbres
 ```
 
 Les six doivent passer avant tout commit. Détail dans
@@ -585,9 +422,9 @@ Les six doivent passer avant tout commit. Détail dans
 | Fichier | Contenu |
 |---|---|
 | [documentation/architecture.md](architecture.md) | organisation, isolation des skills, métadonnées |
-| [documentation/skills-guide.md](skills-guide.md) | répertoire des 166 skills |
-| [documentation/installation.md](installation.md) | installation complète et par skill |
-| [documentation/configuration.md](configuration.md) | le contrat de configuration |
+| [documentation/skills-guide.md](skills-guide.md) | répertoire des 191 skills |
+| [documentation/installation.fr.md](installation.fr.md) | installation complète et par skill |
+| [documentation/configuration.fr.md](configuration.fr.md) | le contrat de configuration |
 | [documentation/agents.md](agents.md) | skill, agent, orchestration |
 | [documentation/documents-system.md](documents-system.md) | l'arbre documents en détail |
 | [documentation/engineering-system.md](engineering-system.md) | la couche dev-skills en détail |

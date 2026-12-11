@@ -130,6 +130,7 @@ from [AGENTS.md](../AGENTS.md):
 | Researching a question with real, cited sources | `research-core` |
 | A job search, CV, cover letter or interview prep | `career-core` |
 | Generating and evaluating ideas | `opportunity-core` |
+| A demo or presentation video of a project | `video-core` |
 | Finding or winning a hackathon | `hackathon-discovery` |
 | Finding clients or sizing a market | `client-discovery` |
 | Anything just finished | `self-critique` |
@@ -162,8 +163,9 @@ so it can be waived deliberately, which is different from it being forgotten.
 ## 7. Agents, and when not to use them
 
 The agent definitions in `~/.claude/agents` are roles for a runtime that
-supports subagents. There are 25 in the repository; `--dev` installs 24 of them
-and `--security` two, so how many you have depends on the scope you chose. Two
+supports subagents. There are 37 in the repository; `--dev` installs 30 of them,
+`--security` three, `--research` two and `--documents` one, so how many you
+have depends on the scope you chose. Two
 rules govern all of them:
 
 - **They are used only when you ask.** An agent is a separate context with its
@@ -226,15 +228,16 @@ in:
 | Scope | Skills | Agents |
 |---|---|---|
 | `--writing` | 44 | 0 |
-| `--documents` | 9 | 0 |
-| `--dev` | 85 | 25 |
-| `--security` | 18 | 2 |
-| `--research` | 7 | 1 |
+| `--documents` | 11 | 1 |
+| `--dev` | 96 | 33 |
+| `--security` | 21 | 6 |
+| `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
+| `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 167 | 27 |
-| `--agents` | 0 | 27 |
+| `--all` | 191 | 45 |
+| `--agents` | 0 | 45 |
 
 `~/.claude/skills` is shared. It holds every skill you have, not only this
 suite's: a skill installed from somewhere else sits beside them, and claude.ai

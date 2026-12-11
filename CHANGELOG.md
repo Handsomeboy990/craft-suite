@@ -1,932 +1,641 @@
-# Continuity, 2026-09-17
-
-State of the repository for whoever takes it over, human or agent. Written to
-`engineering/dev-skills/project-continuity/resources/continuity-template.md`.
-
-## Completed
-
-Session 1, engineering system: 20 `dev-skills`,
-`tests/validate-orchestration.sh`, `documentation/engineering-system.md`.
-
-Session 2, delivery and operations: 10 `delivery-skills`, 11 `devops-skills`,
-14 agents plus the handoff protocol, `delivery-phases.md`,
-`documentation/delivery-system.md`. Validation from nine checks to twelve.
-
-Session 3, reorganisation: two trees, `writing/` and `engineering/`. 392 files
-moved as pure renames. Six indexes created.
-
-Session 4, this one:
-
-- `shared/`: `self-critique` and `project-brief`, depending on nothing.
-- `documents/`: 7 skills in three categories, governed by `document-core`.
-- `config/`: the configuration contract, template and field reference.
-- `install.sh`: rewritten. `--documents`, `--shared`, `--configure`,
-  `--help`, recommendation-first numbered prompts, validation, and generation
-  of `craft-manual-tasks.md`.
-- `delegation` section: eight fields deciding what the agent does and what it
-  hands over. `git-workflow` section 2 carries the contract.
-- All 42 writing skills rewritten in English, `SKILL.md` and `README.md`.
-- `README.md` rewritten in English, `README.fr.md` created as the complete
-  French equivalent.
-- Four new documentation files: `installation.md`, `configuration.md`,
-  `agents.md`, `documents-system.md`.
-- Tree and category indexes, `architecture.md`, `skills-guide.md`,
-  `documentation/README.md`, `tests/README.md`, `CONTRIBUTING.md`,
-  `CLAUDE.md`: rewritten in English.
-- Three validation scripts rewritten and extended: 13 orchestration checks, 6
-  rule checks, duplicate name detection.
-- Repository governance: `dev` as the integration branch, `main` as the
-  release branch, `.github/CODEOWNERS`, a pull request template, a `validate`
-  workflow, and a `pre-push` hook. Setup and its limits in
-  `documentation/branch-protection.md`.
-- Branch protection applied to `main` and `dev` through the GitHub API: pull
-  request required, one approving review, code owner review required, stale
-  approvals dismissed, `structure, rules, orchestration` as a required check,
-  branch up to date, conversations resolved, linear history, no force pushes,
-  no deletions. Read back and verified by attempting a direct push to each.
-- `LICENSE` names the copyright holder, and both READMEs carry an Author
-  section.
-- Selective installation at three levels: tree, category and named skill.
-  The installer asks rather than installing everything, supports `--group`,
-  `--skill` with transitive dependency resolution, `--list`, `--all`, freely
-  combined and deduplicated scopes, and bootstraps itself from a clone when
-  run through a pipe.
-
-Session 5, quality and lifecycle coverage:
-
-- Quality subsystem in `dev-skills`, 9 skills: `quality-engineering`,
-  `exploratory-testing`, `bug-hunting`, `api-testing`, `regression-testing`,
-  `accessibility-testing`, `security-testing`, `reliability-testing`,
-  `test-reporting`.
-- Domain surfaces, 13 skills: `api-design`, `database-design`,
-  `caching-strategy`, `background-jobs`, `realtime-systems`, `file-handling`,
-  `payment-engineering`, `internationalization`, `seo-engineering`,
-  `design-system`, `data-privacy`, `analytics-instrumentation`,
-  `feature-flags`.
-- Change and continuity, 5 skills: `refactoring`, `legacy-code`,
-  `migration-engineering`, `technical-debt`, `decision-records`.
-- Operations, 2 skills: `infrastructure-as-code`, `incident-response`.
-- Two agents: `principal-engineer`, `incident-responder`.
-- `testing-quality` and `playwright-automation` extended, the second with an
-  interactive browser CLI protocol whose commands are verified against the
-  installed tool rather than reproduced from memory.
-- Eighteen new task categories with their plans, routing rows and gate
-  triggers.
-- `CLAUDE.md` untracked, `AGENTS.md` created as the vendor neutral entry
-  point, and check 7 added to `validate-rules.sh` to keep it that way.
-- Counts updated everywhere: 121 skills, 16 agents, 38 categories.
-
-Session 6, domain expansion, plugins and the Control Center:
-
-- Four new trees, 31 skills, each with a constitution that depends on nothing:
-  - `security/` 10: `security-core`, `threat-modeling`,
-    `security-architecture`, `authentication-security`, `authorization-design`,
-    `session-security`, `dependency-security`, `security-headers`,
-    `vulnerability-assessment`, `authorized-pentesting`.
-  - `research/` 5: `research-core`, `source-research`, `source-verification`,
-    `competitive-analysis`, `synthesis-reporting`.
-  - `career/` 7: `career-core`, `career-profile`, `job-search`,
-    `cv-engineering`, `cover-letter`, `interview-preparation`,
-    `company-research`.
-  - `opportunity/` 9: `opportunity-core`, `ideation-engine`, `idea-evaluation`,
-    `hackathon-discovery`, `hackathon-strategy`, `pitch-and-demo`,
-    `client-discovery`, `lead-research`, `market-research`.
-- `control-center/`: a zero-dependency local dashboard, `server.py` (stdlib
-  HTTP, loopback only, free-port detection), `reader.py` (reads the transcripts,
-  installed skills and configuration, invents nothing), `app.html` (one
-  self-contained page, inline CSS and hand-authored SVG). `install.sh
-  --control-center` and `--report`.
-- Per-domain plugins: `.claude-plugin/marketplace.json`, seven `plugin.json`
-  manifests, and `plugins/build.sh` that generates each bundle from the trees by
-  running the installer into the plugin's `skills/`. `tests/validate-plugins.sh`
-  keeps them in sync.
-- Installer extended with `--security --research --career --opportunity`,
-  `--control-center`, `--report`, and a ten-option menu, all combining and
-  deduplicating as before.
-- `career` configuration section added to the template and `config/README.md`.
-- Counts updated everywhere: 152 skills, 16 agents, eight trees, four
-  validators. Product repositioned as the Craft Suite; the repository
-  kept the name `claude-writer-suite` at that point.
-
-Session 7, the rename and the front page, version 3.0.0:
-
-- The suite is Craft Suite and the repository is `craft-suite`. GitHub
-  redirects the old URL. The seven plugins go from `writer-suite-<domain>` to
-  `craft-<domain>`, the configuration from `~/.claude/writer-suite.config.yaml`
-  to `~/.claude/craft.config.yaml`, and the manual task list to
-  `craft-manual-tasks.md`. Every manifest is at 3.0.0.
-- `install.sh` migrates an existing configuration and manual task list on its
-  next run, once, only when the new name is absent and only when the config
-  path has not been overridden. Skipped for `--help`.
-- The root READMEs become short entry points, 137 and 139 lines against 630.
-  The previous long form is preserved unchanged at `documentation/overview.md`
-  and `documentation/overview.fr.md`, relative links rewritten for the depth.
-- GitHub repository description and twelve topics set, for discovery.
-- No skill content changed.
-
-Session 8, agent routing core (phase 1 of the multi-agent architecture
-expansion):
-
-- The sixteen agents moved from `engineering/agents/` to a repository-wide
-  `agents/<group>/` tree: `core`, `development`, `design`, `security`,
-  `testing`, `documentation`, `devops`, with `research` reserved empty for a
-  future agent. No agent content changed; every cross reference in
-  `install.sh`, the validation scripts and the documentation updated to the
-  new path.
-- Three new `dev-skills`: `task-complexity` (five tiers from eleven signals,
-  highest-signal-wins), `model-routing` (model tier and, where a lever
-  exists, effort, from the classification), `token-optimization` (the
-  during-the-work discipline paired with `control-center/advisor.py`'s
-  after-the-fact measurement, one shared vocabulary of seven patterns).
-  `engineering-orchestrator` now classifies and routes per plan step rather
-  than once per request, and treats a reclassification and a routing
-  escalation as one event.
-- A fifth validation script, `tests/validate-model-routing.sh`: checks the
-  routing table against eleven deterministic fixtures, no live model call.
-- Version 3.1.0, minor: additive, no breaking change to an installed suite.
-  `marketplace.json` and all seven `plugin.json` manifests bumped together,
-  the established lockstep convention, even though only the engineering
-  plugin's skill set changed this time.
-- `model_routing` configuration section added, three tier names resolved to
-  real model identifiers by the project rather than hardcoded here, because
-  availability differs by account and changes over time.
-- Verified against this runtime's own tool schemas, not a secondary source,
-  before writing anything: an agent's `model:` frontmatter is real and a
-  per-dispatch override exists; a per-agent `effort:` frontmatter field is
-  not verified to exist and is not claimed. See the Decisions entry below.
-- Deferred to the next phase, by design, not by oversight: the missing core
-  agents (source of truth, checkup, final verifier, and a dedicated
-  model-router agent distinct from the skill of the same name), the missing
-  domain agents (pentester, design research, design verification,
-  reproduction, research, compliance), the installer's per-agent-group
-  selection, and the Control Center's agent-orchestration and
-  model-and-token telemetry sections.
-
-Session 8b, agent-dispatch telemetry (the first real run of the agent layer):
-
-- `control-center/reader.py` gained an agent-dispatch collector, reviewed by
-  security-engineer and qa-engineer before commit. Two review findings that
-  mattered: a non-string `subagent_type` passed through `str()` re-imported
-  the prompt field the collector exists never to read, and the sidechain scan
-  used a two-level glob that structurally could not see the deeper directory
-  where a dispatched agent writes, so it reported an unlooked-for zero as a
-  measurement. Both fixed, both regression-tested.
-- The orchestrator, me, broke the parallelisation rule: two review-and-fix
-  agents dispatched onto the same files at once. No work was lost, owed to one
-  agent's discipline, not to the orchestration. `delivery-orchestrator`
-  section 6 and `docs/architecture/ORCHESTRATION.md` now make the rule
-  operational: parallel agents sharing a write surface are read-only or
-  sequenced. Full account in `multi-agent-assessment.md` section 9.
-
-Session 9, launch readiness (cluster A of the delivery expansion), version
-3.2.0:
-
-- `launch-readiness` skill and `compliance-verifier` agent: the completeness
-  gate for a user-facing web product, consolidating legal, discoverability,
-  content, performance, accessibility, UX integrity, analytics, the security
-  posture and infrastructure into one checklist that delegates to the owning
-  skills and adds the web-launch items no skill covered (legal page scaffold,
-  cookie banner, social preview, favicon, custom 404, broken links, anti-spam,
-  single CTA). Stack agnostic body, Supabase and Next appendix.
-- The gate never writes legal text: it scaffolds and verifies the page, the
-  wording stays the owner's. This was a user decision, recorded.
-- Wired into delivery phase 11. Counts moved 155 to 156 skills, 10 to 11
-  delivery-skills, 16 to 17 agents.
-- This branch is stacked on `feat/agent-routing-core` (PR #15, 3.1.0) because
-  the `compliance-verifier` agent needs the `agents/` tree that PR relocates.
-  It merges after #15.
-
-Session 10, design authenticity (cluster C), version 3.3.0:
-
-- `design-authenticity` skill and `design-verification` agent: the detector
-  for the generic-default cluster that makes an interface look machine
-  generated (gradients, glass, bento, default fonts, hover-everywhere motion),
-  read as signals not verdicts, with the intentionality test. Fabricated
-  testimonials and invented metrics are raised as truthfulness defects handed
-  to `implementation-integrity`, not softened into taste. Wired into the
-  UI_UX and DESIGN_SYSTEM plans; the agent joins the `design` group.
-- The skill deliberately refuses to condemn a single element or prescribe a
-  replacement: it names where intent is missing, the identity that fills the
-  gap is the project's. This was the design decision that keeps it from being
-  dogmatic, and it is in the Decisions section below.
-- Counts 156 to 157 skills, 50 to 51 dev-skills, 17 to 18 agents.
-- Stacked on `feat/launch-readiness` (PR #16), giving a linear stack
-  #15 <- #16 <- #C, so the count files never conflict. Merges after #16.
-
-Stack landing, PRs #15 through #18: the stacked merges tangled. #15 merged to
-`dev`, but #16 closed instead of merging and #17 merged into the branch rather
-than `dev`, so `dev` briefly held only #15. Recovered with one PR (#18) from
-the consolidated `feat/launch-readiness` branch into `dev`, which carried all
-of A and C at once. Lesson recorded: merge a stack as one PR from the head
-branch, not PR by PR. Also fixed here: the validate CI job name, which #15 had
-renamed, breaking `dev`'s required status check; reverted to the pinned name
-`structure, rules, orchestration, plugins`, see [[release-branch-and-push-constraints]].
-The old stale branches (chore/*, release/*, backup/*, feat/domain-*) were
-deleted; only `main` and `dev` remain.
-
-Session 11, the website auditor (cluster D), version 3.4.0:
-
-- `website-audit` skill (`security/security-assurance/`) and `web-auditor`
-  agent (`agents/security/`): a URL-driven audit across front, back, security,
-  performance, accessibility and design. The defining rule is the line between
-  passive observation (any public URL) and active testing (owned or authorized
-  target only), the same authorization gate as `authorized-pentesting`.
-  Registration and email verification are handed to the human, never
-  automated, because defeating verification is abuse.
-- Counts 157 to 158 skills, 10 to 11 security, 2 to 3 security-assurance, 18
-  to 19 agents. Branched fresh from `dev` (clean base, no more stacking).
-
-Session 12, workflow automation (cluster B, the last of the original list),
-version 3.5.0:
-
-- `workflow-automation` skill (`engineering/devops-skills/`): builds
-  automation workflows through an external engine reached over a connector,
-  n8n over its MCP server the concrete target. Two refusals define it: it does
-  not assume a project wants automation (opt-in per project, recorded), and it
-  does not pretend to have a connection it was not given. The n8n MCP server
-  is configured and authorized interactively by the user, outside the skill,
-  which detects the connector, explains its absence, guides the user, and
-  never simulates access. No agent added: a capability, not a role.
-- Wired into delivery phase 09. Counts 158 to 159 skills, 13 to 14
-  devops-skills, 75 to 76 engineering. The delivery-system devops table,
-  which had undercounted at eleven and omitted infrastructure-as-code and
-  incident-response, was corrected to fourteen.
-- All four original clusters (A, C, D, B) now delivered. The stale branches
-  were cleaned; only `main` and `dev` remain.
-
-Session 13, the pull request roles, version 3.6.0:
-
-- `pr-author` and `pr-reviewer` agents (`agents/core/`): the two ends of a
-  pull request as distinct roles, so the one who packages a change is never
-  the one who passes it. `pr-author` composes atomic commits and opens the
-  request with evidence-backed description; `pr-reviewer` reviews the diff and
-  the repository merge criteria and issues a verdict, never merging and never
-  reviewing a request it authored. No new skill: both cite existing skills.
-- Counts 19 to 21 agents (core group 4 to 6). Branched fresh from `dev`.
-
-Session 14, the roadmap and the animation skill, version 3.7.0:
-
-- `docs/ROADMAP.md` written, then turned into a tickable checklist, with a
-  design-and-animation phase added.
-- `animation` skill (`engineering/dev-skills/`): the technique ladder from a
-  CSS transition to a WebGL shader, compositor-cheap properties, chosen
-  easing, and `prefers-reduced-motion` as a hard requirement. Taught in part
-  from a real reference analysis of `pear.no`, read from its public page and
-  bundle: React and Vite, a bespoke OGL shader layer, scroll-linked transform
-  motion, masked reveals, custom easing, reduced motion in both CSS and JS,
-  on a Flecha and GT Standard typographic foundation, the opposite of the
-  generic defaults `design-authenticity` flags. Principles extracted, never
-  the code. Wired into the FRONTEND, UI_UX and DESIGN_SYSTEM plans.
-- Counts 159 to 160 skills, 51 to 52 dev-skills, 76 to 77 engineering. Fixed
-  the architecture tree's devops subtree, still reading thirteen since
-  workflow-automation, to fourteen.
-- Still to do from the roadmap's animation phase: the `design-research` agent,
-  and exercising the frontend agents on a real motion task (needs a target
-  web project).
-
-Session 15, roadmap Phase 1, version 3.8.0:
-
-- The three skills the original brief named and never got built in their own
-  right, each previously only in pieces inside other skills:
-  `rate-limiting` (`security/secure-development/`), a limit per endpoint by the
-  cost of abuse, keyed unforgeably, over the real control, with a shared store
-  for multi-instance; `tls-certificates` (`engineering/devops-skills/`), the
-  certificate over its whole life with renewal proven and expiry watched from
-  outside, key never leaked, wired into phase 09; `admin-console`
-  (`engineering/dev-skills/`), least-privilege roles, server-side object-level
-  authorization, an append-only audit log, no secret in the interface, wired
-  into the FULLSTACK plan.
-- Counts 160 to 163 skills, 11 to 12 security, 8 to 9 secure-development, 14 to
-  15 devops, 52 to 53 dev-skills, 77 to 79 engineering. The three Phase 1
-  roadmap boxes are ticked. Branched fresh from `dev`.
-
-Session 16, roadmap Phase 2, version 3.9.0:
-
-- `llm-integration` (`engineering/dev-skills/`): a feature on a language model
-  engineered around its non-determinism, cost and confident-wrongness. The
-  prompt and structured output as a contract, an evaluation set that gates
-  every change, retrieval for grounding, cost and latency budgeted, guardrails
-  against injection, a leaked prompt, hallucination and truncation, privileged
-  actions gated outside the model, and the provider's real API read rather than
-  a model or price from memory. Wired into the BACKEND plan.
-- `email-deliverability` (`engineering/devops-skills/`): SPF, DKIM and DMARC
-  aligned to the From domain, DMARC monitor to reject on report evidence,
-  transactional separated from marketing, sender warmed, bounces and complaints
-  suppressed, unsubscribe honoured. The reason a confirmation email never
-  arrives is usually here, not in the code. Wired into phase 09.
-- Counts 163 to 165 skills, 53 to 54 dev-skills, 15 to 16 devops, 79 to 81
-  engineering. Both Phase 2 roadmap boxes ticked. Branched fresh from `dev`.
-
-Session 17, roadmap Phase 3, the design-research role, version 3.10.0:
-
-- `design-research` agent (`agents/design/`): turns real references into
-  principles without turning them into stolen code, keeping reference,
-  inspiration, pattern and implementation apart. It reads a page and its bundle
-  to learn a technique, states the principle, never copies the code or assets,
-  judges the reference with `design-authenticity`, and hands direction to the
-  implementing agents. No new skill: it cites `design-authenticity` and
-  `animation`.
-- Counts 21 to 22 agents, design group 2 to 3. The design-research roadmap box
-  is ticked. Branched fresh from `dev`.
-- Phase 3 still has one open box: exercise the frontend agents on a real motion
-  task, which needs a target web project to build in. The `animation` skill and
-  the reference analysis are done.
-
-Session 18, the template-selection skill, version 3.11.0:
-
-- `template-selection` skill (`engineering/dev-skills/`): finds clean,
-  licence-clear templates that fit a project, shortlists a few with their
-  trade-offs for the user to choose, confirms the chosen template's licence
-  before use, and hands it to customisation. It understands the project first,
-  judges candidates on fit and cleanliness with `design-authenticity` rather
-  than the screenshot, never picks for the user, never uses a template against
-  its licence, and never ships one unchanged. Requested by the user before
-  Phase 4.
-- Wired into the FRONTEND and UI_UX execution plans as a conditional step
-  (runs only when the build starts from a template), so the orphan check passes.
-  Run by the `design-research` agent and `ui-ux-engineer`.
-- Counts 165 to 166 skills, dev-skills 54 to 55, engineering 81 to 82. Agents
-  unchanged at 22. Its roadmap box is ticked, under Phase 3. Branched fresh
-  from `dev`.
-
-Session 19, roadmap Phase 4, the verification layer, version 3.12.0:
-
-- `source-of-truth` agent (`agents/core/`): the authority on what is true about
-  a project. Ground truth is the code, the schema and the configuration; it
-  reconciles the documentation against them, names drift with evidence, records
-  the canonical answer, and hands the prose to `documentation-engineer` rather
-  than rewriting it. Cites `project-exploration`, `project-continuity`,
-  `technical-documentation`.
-- `checkup` agent (`agents/core/`): the pre-intervention inspection. Reports the
-  architecture as built, the debt and fragility, the risks, and the safe versus
-  load-bearing boundaries, before a change is made. Changes nothing. Cites
-  `project-exploration`, `architecture-design`, `dependency-selection`,
-  `security-audit`.
-- `final-verifier` agent (`agents/core/`): the independent, evidence-only final
-  gate that trusts no previous agent. Re-runs the proof rather than reading a
-  claim of it, issues one verdict, treats an unreproducible gate as unverified.
-  Cites `code-review-protocol`, `testing-quality`, `validation-gate`,
-  `production-verification`.
-- Counts 22 to 25 agents, the `core` group 6 to 9. Skills unchanged at 166.
-  All three roadmap boxes ticked, under Phase 4. The engineering plugin bundle
-  carries the three new agents. Branched fresh from `dev`.
-- Phase 4 still has one open box: exercise the full agent layer on a real task,
-  the same target-project gap as the open Phase 3 motion task.
-
-Session 20, roadmap Phase 5 first item, per-domain agent packs, version 3.13.0:
-
-- Agents install with the domain that owns them, so a domain's plugin is
-  self-contained. `install.sh` gained `agent_domains` (web-auditor to security;
-  security-engineer to engineering and security, shared because delivery
-  dispatches it; every other agent to engineering) and a domain-filtered
-  `agents` function. `--agents` still installs all 25.
-- `plugins/build.sh` builds each domain's own agents and drops an empty
-  `agents/` dir. Result: engineering 24 agents (web-auditor moved out), security
-  2 (security-engineer, web-auditor). `--security` now installs both the
-  website-audit skill and the web-auditor agent, the concrete gap the roadmap
-  named.
-- `validate-plugins.sh` check 4 rewritten: it regenerates and compares each
-  domain's agents against its bundle, not just a floor on the engineering count.
-  Verified it fails on a planted mismatch, then restored.
-- Stale installer help/menu agent counts fixed (were 16). Engineering-scoped
-  figures now 24, full roster 25, across README, installation, overview,
-  plugins, engineering README, tests README and the agent architecture.
-- Phase 5 has two boxes left: the Control Center agent panel, and advisor
-  agent-level waste (blocked on real telemetry). Branched fresh from `dev`.
-
-Session 21, roadmap Phase 5 second item, the Control Center agent panel,
-version 3.14.0:
-
-- Added an Agents tab to `control-center/app.html`: dispatch total, dispatched-
-  work records, and breakdowns by agent and by model, from `DATA.usage.agent_dispatches`
-  (which `reader.py` already produced). EN and FR strings for every label, a
-  measured-zero empty state when the layer was not exercised. Backend untouched.
-- Updated the report data-limitation note (EN and FR) to point at the Agents
-  tab instead of saying the telemetry is undisplayed; the evolution doc and
-  control-center.md tab table match.
-- Verified end to end: 100 backend tests pass, the embedded JS parses
-  (node --check), the server serves the page 200 with the tab present, and
-  /api/data returns the agent_dispatches object with real data on this machine.
-- Phase 5 has one box left: advisor agent-level waste, blocked on the agent
-  layer being exercised for real. Branched fresh from `dev`.
-
-Session 22, roadmap Phase 0, the count-consistency check, version 3.15.0:
-
-- Added `tests/validate-counts.sh`: it computes the real skill and agent counts
-  from the filesystem and checks the structured doc locations (tree diagrams,
-  category tables, installer menus, totals) against them, failing on drift.
-  Wired into the CI job as a sixth check (the job keeps its name, a stable
-  label). Uses GNU grep -P; present on the CI runner.
-- The check caught live drift on landing, all fixed: delivery-skills 10 in
-  engineering/README (real 11), security tree 10 in three menus (real 12),
-  security-assurance 2 in three tables (real 3), core agents 6 in the
-  architecture diagram (real 9), agent total 16 in engineering/README and in the
-  French overview diagram (real 25), dev-skills section titled "fifty four"
-  (real 55).
-- Also swept the test-suite references from five to six scripts across the docs,
-  and set the engineering plugin description to 24 role agents (its post-split
-  count). The script does not check free prose or plugin bundle sizes, by design.
-- Phase 0 box ticked. This closes every non-parked, non-"exercise" roadmap item;
-  what remains needs a real target project or is deliberately parked. Branched
-  fresh from `dev`.
-
-Session 23, the portfolio redesign and roadmap Phase 6, version 3.16.0:
-
-- Off-repo: exercised the frontend agents and skills on a real target, the
-  `lauret-chacha` portfolio (separate repo at ~/Importants/portfolioo). A
-  read-only audit dispatched ui-ux-engineer, security-engineer and
-  performance-engineer, then a full redesign: amber terminal identity, clean
-  reduced-motion-safe animations across every page, a terminal multi-step
-  contact form, SEO and legal scaffolding, DB resilience and backend security
-  hardening. Shipped to that project's `main`. Its own audit checklist lives in
-  its gitignored `rapport-audit.local.md`. This ticks the Phase 3 motion item
-  and partly the Phase 4 agent-layer item.
-- In-repo: `engineering/examples/delivery-link-shortener/`, a worked example of
-  the fourteen delivery phases on a small link shortener, sized small, all four
-  approval gates shown. `engineering/examples/README.md` indexes it,
-  `delivery-system.md` section 12 points at it. Phase 6 delivery-demo box ticked.
-- No skill or agent count change (the example is not a skill). Manifests 3.16.0.
-  Branched fresh from `dev`.
-
-Session 24, roadmap Phase 6 documents demonstration, version 3.17.0:
-
-- `documents/examples/jeu-conges/`: one fictional subject (an internal time-off
-  system, CongesPro) written for three readers, a user guide, a technical manual
-  and a deployment report, each passed through the eight-point gate; a fourth
-  file keeps the gate reports, the reader-split critique and a PDF render
-  verification. `documents/examples/README.md` indexes it, `documents-system.md`
-  section 10 points at it. Phase 6 documents-demo box ticked; Phase 6 now fully
-  done.
-- Produced with the Workflow tool (ultracode on): a three-item pipeline, one
-  writer per reader following its skill plus document-core, a gate reviewer per
-  document, then a cross-set critique agent that returned split_lecteur_ok true.
-  Seven agents, no errors. The result was parsed from the run output file into
-  the five files; a forbidden-char and email scan ran clean before commit.
-- No skill or agent count change. Manifests 3.17.0. Branched fresh from `dev`.
-
-Session 24b, the release to `main`:
-
-- `main` had sat at 3.0.0 and diverged from `dev` in topology; skills had also
-  moved between categories on `dev`, so a plain merge risked conflicts and
-  resurrecting moved files. The promotion went through `release/v3.17.0`:
-  branched from `dev`, then `git merge -s ours origin/main`, which keeps `dev`'s
-  tree authoritative while making `main` an ancestor. Verified the branch tree
-  was byte-identical to `dev` before opening PR #35, and again after merging.
-- `main` is now `3441087`, its tree identical to `dev`, manifests at 3.17.0, and
-  `dev` is fully contained in `main`. `main` was merged back into `dev` (a
-  fast-forward) so the histories stay joined and the next promotion does not
-  need the same workaround.
-- The roadmap's parked `Release to main` item is ticked. Remaining: the advisor
-  item (thin telemetry), n8n end to end, and a second code owner.
-- Version tags are delegated to Claude from now on; `v3.17.0` is tagged on
-  `main`.
-
-Session 25, roadmap Phase 5 last item, the advisor agent detections,
-version 3.18.0:
-
-- `control-center/advisor.py` gained `agent-fan-out`, `agent-on-light-session`
-  and `dispatch-without-recorded-work`, with published thresholds and EN and FR
-  templates in the Control Center.
-- The honest limit is written into the module: the telemetry records which agent
-  ran under which model and whether dispatched work left a record, never the
-  task's complexity nor the cost of a direct action, so the advisor cannot prove
-  an agent was unnecessary or a model tier too strong. The detections report
-  patterns and assert no waste, consistent with every other finding.
-- `test_advisor.py` 26 to 37 checks, `test_reader.py` still 74. On the real
-  transcripts the new detections stay silent, which is correct: the data shows
-  none of these patterns.
-- Phase 5 is complete. Remaining roadmap items are the two parked ones, n8n end
-  to end and a second code owner.
-
-Session 26, the documentation audit and what it uncovered, version 3.19.0:
-
-- A six-agent audit of the 204 READMEs and 30 documents reported that the
-  repository had no usage document at all: eleven files describe what the suite
-  contains, none described what to do with it. `documentation/usage.md` and
-  `usage.fr.md` are that document. The part nothing else explained is how a
-  skill is selected: the host matches the frontmatter `description`, which is
-  why every description here ends with a "Use to" sentence.
-- Correcting the false claims uncovered four real bugs in `install.sh`, each
-  reproduced before and verified after the fix:
-  1. `--configure` deleted `model_routing` and `career` on every run, because
-     the file was written through a plain redirect. It also wrote back an empty
-     value for any managed field its scope did not ask about, so
-     `--dev --configure` after `--all --configure` erased the documents and
-     creative writing answers. `config/README.md` line 214 and
-     `configuration.md` both promised the opposite.
-  2. Dependencies were resolved for `--skill` only. `vulnerability-assessment`
-     declares `security-audit`, which lives in the engineering tree, so
-     `--security` shipped a skill without what it refers to. The closure now
-     runs for trees and categories too; `--security` is 18 skills, and removal
-     still never takes a skill another tree may use.
-  3. The cross domain pair was counted twice when `--skill` and `--group` were
-     combined: the deduplication compares strings and one code path emitted a
-     trailing slash the other did not.
-  4. `--research` created an empty agents directory and reported 0 agents.
-- The audit's other finding was a class, not a list: the same count written by
-  hand in three or four places, diverging quietly. The response was to widen
-  `validate-counts.sh` to the places it had declared out of scope, including
-  counts written in words, and to add a `validate-structure.sh` check that a
-  skill appears in its own category index. Every new check was mutation-tested:
-  the guarded value was broken, the failure observed, the value restored.
-- The subagent research workflow for the guide hit the account's session limit
-  and returned nothing. The guide was written directly from the repository
-  instead, with each claim verified by reading the file or running the command.
-- `--security` installing 18 rather than 14 is a real footprint change, and the
-  plugin bundles were rebuilt. If that ever needs reversing, the decision to
-  revisit is the `depends_on` line in `vulnerability-assessment`, not the
-  installer: the resolver is now doing what the documentation always said.
-- Released to `main` as 3.19.0 and tagged `v3.19.0` on `7d61d6e`. Unlike the
-  3.17.0 promotion, `main` was a strict ancestor of `dev`, so the merge applied
-  directly: no release branch and no `ours` strategy. Keeping the histories
-  joined after each release is what bought that, and this rejoin keeps it true
-  for the next one.
-- Open contradiction, flagged twice and not yet resolved: the configuration in
-  force says `delegation.release_tags: no`, while the standing instruction from
-  the user is that tags are delegated. The tag was posted on the instruction.
-  `bash install.sh --configure` answering yes to the version-tag question would
-  make the file agree with the instruction, and would double as a live test of
-  this release's `--configure` fix.
-
-Session 27, the site-template-generation skill, version 3.20.0:
-
-- `site-template-generation` skill (`engineering/dev-skills/`): builds a client
-  website as a fixed template driven by an external content file, so the client
-  can still change it a year later without a developer. Content contract per
-  kind (portfolio for a person, showcase for a company), design tokens chosen by
-  trade with a motion intensity scalar, a no-code field map that is verified to
-  be wired rather than promised, legal pages assembled from the company's real
-  facts with a visible marker for every fact not provided, and a ten point gate.
-- `site-template-engineer` agent (`agents/development/`), thin as the others:
-  it scaffolds from a trade and a kind and holds the gate.
-- New `SITE_TEMPLATE` task category with its classification row, its routing
-  phrases and its execution plan, so the skill is not an orphan.
-- Two reference implementations under the skill's `examples/`, both Next.js with
-  a static export and clearly fictional data: `portfolio-sports-coach` (one page,
-  intensity 0.9, two legal pages) and `showcase-electrician` (four pages,
-  intensity 0.25, four legal pages). Both were installed and built for real:
-  6 and 11 static pages exported, and the two deliberate failures were observed
-  rather than described, a removed `hero.title` and a removed terms page each
-  stopping the build with the field named.
-- Counts 166 to 167 skills, dev-skills 55 to 56, engineering 82 to 83, agents
-  25 to 26, engineering bundle 84 to 85 with 25 agents.
-
-Session 28, the back office behind the site template, version 3.21.0:
-
-- Review of the 3.20.0 skill against what a client site actually needs found six
-  gaps: no visible animation, no administration surface, a framework 404, one
-  theme, a centred narrow column, and a contact form with no destination. All
-  six require a server, so `site-template-generation` now produces an
-  application rather than an exported page, and says so in section 13.
-- Added to the skill: the back office (section 7), its authentication and rate
-  limits (section 8, `resources/admin-security.md`), the inbox (section 9), the
-  dark theme as an authored pair (section 4), the motion system (section 5,
-  `resources/motion-system.md`), full width layout (section 6), the 404 and
-  offline pages (section 11), and the installable shell (section 12,
-  `resources/pwa-and-push.md`). The gate went from ten points to sixteen.
-- Both reference implementations were rebuilt as Next.js applications with a
-  data directory, a back office and an inbox, and both were run: the observed
-  results, twenty three checks, are in `examples/README.md`. The admin surface
-  was attacked deliberately, without a session, without the CSRF token, with a
-  path outside the schema, with a disguised upload, past the login limit, and
-  after signing out. Every refusal was observed rather than assumed.
-- Two decisions came out of running it rather than writing it. The contact rate
-  limit now answers visibly, because a success shaped refusal loses a real
-  customer's message to protect a detail a crawler would learn anyway. The
-  session cookie's Secure flag now follows `x-forwarded-proto` rather than the
-  build mode, because tying it to production made a production build impossible
-  to sign into locally.
-- The `SITE_TEMPLATE` plan carries the server side skills the back office
-  implies. Counts unchanged: the skill and the agent already existed.
-- The write-up first said the browser items of the gate could not be checked
-  here, and that was false: Playwright and its Chromium are available. Driving
-  them found three defects no request library could see. The worst was a form
-  that told the visitor it had failed while the server had stored the message,
-  because `event.currentTarget.reset()` ran after an await and the throw landed
-  in the catch that shows the failure. The second was 32px of horizontal
-  overflow at 360px, hidden from every document level measurement by a
-  `body { overflow-x: hidden }`. The third was a push subscription that failed
-  silently. The lesson to carry: a claim of "cannot be verified here" is itself
-  a claim, and it needs checking before it is written down.
-- `examples/verification/` holds the two scripts, so the claims are rerunnable
-  rather than asserted. What they cannot prove is named in their README: push
-  delivery needs a real push service, and no assistive technology is available.
-- The admin form and the server allow list are one declaration, `lib/schema.ts`
-  in each reference. That is the piece worth carrying forward: it is why a field
-  added to the contract appears in the back office without new admin code, and
-  why an unknown path is refused without a second list to maintain.
-
-Session 29, the animation that never ran, version 3.22.0:
-
-- Looking at the running site found five gaps: the password could only be
-  changed with a shell on the server, the favicon could not be changed at all,
-  no animation was visible, the navigation was a wrapping row rather than a
-  menu, and none of it was shaped by the trade.
-- The animation one was a defect, not a preference. `.stagger > *` selected the
-  list, not its items, so the delay landed on a container that had no transition
-  and nothing ever moved in sequence. Everything else in the system worked, which
-  is why it passed a reading and failed a look.
-- `theme.motion.signature` now names which effects exist, after the trade, and
-  the intensity only scales them. Verified both ways: the energetic instance
-  runs entrance, stagger, counters and parallax; the technical one runs none of
-  them and keeps the reveal and the lift. A signature that changes nothing would
-  be a label, so the proof of absence is part of the suite.
-- The password changes from the back office, the favicon is content, and the
-  navigation is a menu below the breakpoint with the keyboard behaviour that
-  goes with it.
-- The lesson to carry: a system can be complete, typed, documented and dead. The
-  stagger had a token, a CSS rule, a component and a resource file describing it,
-  and it had never once run. Look at the thing.
-
-Session 34, the research agent, output-quality escalation and an authorized
-reproduction exception, version 3.27.0:
-
-- `researcher` agent (`agents/research/`): owns the five `research/` skills
-  and the source verification of a claim two sources disagree on, the gap a
-  prior delivery ran into with no craft agent holding `WebSearch` or
-  `WebFetch`. Boundaries: public sources only, `robots.txt` respected, every
-  fetch rate limited, no account creation, no authenticated scraping, no
-  decompiling or reverse engineering, no bypass of a bot challenge, a
-  paywall or a login, and no third-party fetch proxy or reader service used
-  to defeat one; every claim carries a source URL, an access date and a
-  status of observed, inferred or unknown, and an uncited claim is not
-  written down.
-- Wired everywhere the roster is counted: `AGENT_NAMES` in
-  `tests/validate-orchestration.sh`, a row in `agents/README.md`, the agent
-  totals in `AGENTS.md`, `README.md` and `README.fr.md`, `install.sh`
-  (`agent_domains`, `domain_wanted`, `resolve_agents`, the menu text, the
-  stale comment removed), `docs/agents/README.md` (removed from "what is not
-  yet built"), the `research` plugin's manifest and agent bundle rebuilt with
-  `plugins/build.sh`, `documentation/agents.md`, `documentation/architecture.md`
-  and every other structured count location `tests/validate-counts.sh`
-  checks. Counts 26 to 27 agents.
-- `model-routing` gained the second escalation trigger an orchestrator needs
-  besides reclassification: `output-quality-failure`, six concrete
-  conditions (shallow against the brief's acceptance items, a factual error
-  on verification, an uncited claim, a missed required section, a failed
-  test or review gate, a contradiction with a source), one model tier
-  stronger, a reason naming which trigger fired, the failed output kept for
-  comparison rather than discarded, the same anti-thrash rule, and never a
-  reason to de-escalate. `resources/tier-table.json` carries the six
-  triggers by id, `resources/fixtures.json` a new transition fixture, and
-  `tests/validate-model-routing.sh` a new branch of check 3, each half of it
-  mutation-tested (a false `failed_output_kept` and an unknown
-  `quality_trigger` id both caught, then restored). Per-dispatch model
-  resolution is now a stated refusal, not only a protocol step, in
-  `engineering-orchestrator` and in both `delivery-orchestrator` and
-  `principal-engineer`'s agent definitions. An absent or empty
-  `model_routing` section is no longer documented as "the runtime decides
-  sensibly": on Claude Code an omitted model inherits the orchestrating
-  session's own model, so the skill now applies its own documented default
-  (`fast: haiku, balanced: sonnet, strongest: opus`), announces that the
-  default was used, and records it, corrected in `resources/routing-policy.md`,
-  `config/README.md` and `config/craft.config.example.yaml` alike.
-  `resources/routing-log.md` is the new durable per-project log format, a
-  dispatch table and an escalation table, referenced from `SKILL.md`.
-  `model-routing` 1.0.0 to 1.1.0, `engineering-orchestrator` 1.0.0 to 1.1.0.
-- `design-research` gained a narrowly scoped exception to its default refusal
-  of exact colours, logos, brands and trademarked material, modelled on how
-  `authorized-pentesting` gates offensive technique rather than loosening the
-  refusal itself: a faithful reproduction is allowed only when the project
-  owner has authorized it in writing for this specific brand, the
-  authorization is recorded in the project's decisions file, the repository
-  is private and never deployed publicly, a permanent non-affiliation
-  disclaimer appears on every surface the material touches, and every
-  asset's public source is recorded against it. No record, no reproduction:
-  the default rule applies without exception the moment any one condition is
-  missing. The exception never covers bypassing an access protection or
-  copying proprietary code, and it never relaxes `design-authenticity`'s
-  judgment of the rest of the interface.
-- Version 3.27.0, minor: additive, no breaking change to an installed suite.
-  `marketplace.json` and all seven `plugin.json` manifests bumped together,
-  the established lockstep convention.
-- All six scripts pass: 167 skills, 27 agents, 0 errors on structure, rules
-  (1 pre-existing warning), orchestration, plugins and counts; 12
-  `model-routing` fixtures, 0 errors.
-
-## Current state
-
-Working today:
-
-- the six scripts pass: 167 skills, 0 errors, 1 pre-existing warning on a
-  deliberate typographic counter-example;
-- `install.sh` works in every mode, including the four new scopes, verified
-  against a sandbox target through `CLAUDE_SKILLS_DIR`;
-- the Control Center serves its page and `/api/data` with real local figures;
-  a headless Playwright pass across desktop, mobile, light and dark reported
-  zero console errors and no horizontal overflow (not re-verified this
-  session; no change touched the Control Center);
-- the plugin bundles match what each scope installs, verified by
-  `validate-plugins.sh`;
-- no skill contains a hardcoded personal identity, verified by check 4;
-- every declared dependency and every `Interfaces` cross reference resolves
-  across all eight trees;
-- the twelve `model-routing` fixtures match its own tier table, verified by
-  `validate-model-routing.sh`, no live model call.
-
-Looks finished and is not:
-
-- `documentation/writing-rules.md`, `workflow.md`, `engineering-system.md` and
-  `delivery-system.md` are still in French. Their content is correct and
-  current; only the language has not been converted. They are deep reference
-  documents, not entry points, so nothing is broken by this, but it is
-  inconsistent with the rest.
-
-## Decisions
-
-- **English skill language, configurable output language.** The alternative
-  was keeping the writing tree French throughout. Rejected: it made the system
-  unusable to anyone outside French. The resolution is the three-layer model in
-  `documentation/configuration.md`: instructions in English, output in the
-  recipient's language, French reference data kept French because it is output
-  rather than instruction.
-- **The writing skills were rewritten, not translated.** Each one states what
-  survives a change of output language and what does not. `proofreader` and
-  `poet` are explicitly French-specific and say so.
-- **French filenames kept under `writing/resources/` and the writing skills'
-  `examples/` and `resources/`.** Renaming roughly eighty files would have
-  produced churn and a risk of broken references for no gain: the content is
-  French reference material. Recorded so it reads as a decision rather than an
-  oversight.
-- **A fourth tree, `shared/`, rather than placing the cross domain skills in
-  an existing one.** They are called by all three others; putting them in one
-  would have made the other two depend on it. Check 13 enforces that they
-  depend on nothing.
-- **`documents/` split by reader, not by document type.** Seven skills cover
-  the whole surface because the split is by audience. A skill per document type
-  would have produced thirty skills sharing one method, which would then drift.
-- **Delegation is explicit and defaults to caution.** `push` defaults to
-  `branch-only`, `deployments` and `database_operations` to `no`. The reason is
-  that a wrong default here is expensive and silent, whereas an over-cautious
-  one costs one prompt.
-- **`CLAUDE.md` was untracked and replaced by `AGENTS.md`.** Earlier sessions
-  kept it tracked as a documented exception. That exception is withdrawn: a
-  file named after an agent runtime is machine local configuration, and the
-  repository now carries a vendor neutral `AGENTS.md` instead. The content is
-  identical in purpose. `tests/validate-rules.sh` check 7 fails the build if
-  `CLAUDE.md`, `.claude/` or any equivalent is ever tracked again, and
-  `tests/validate-structure.sh` now requires `AGENTS.md` to exist. A local
-  `CLAUDE.md` may still exist on a contributor's machine, ignored, containing
-  a pointer to `AGENTS.md`.
-- **The quality system is nine skills, not seventeen.** The brief listed
-  exploratory testing, bug hunting and UX testing as three; usability findings
-  live inside `exploratory-testing` because they are produced by the same
-  session and the same evidence rule. Performance testing stayed inside
-  `performance-engineering` rather than becoming a second skill with the same
-  method. Browser CLI work extended `playwright-automation` instead of
-  creating a second browser skill that would have drifted from it.
-- **INCIDENT is the one plan that does not begin with exploration.** Mitigation
-  precedes understanding during an outage. The exception is encoded in check 4
-  of `tests/validate-orchestration.sh` rather than tolerated informally.
-- **Sixteen surface categories rather than one generic one.** Each names a
-  domain with distinct failure modes and a distinct plan. The alternative,
-  routing everything through BACKEND or FULLSTACK, produced plans that were
-  either too wide for a small change or silent about the risk that mattered.
-- Earlier decisions stand: agents tracked in the repository rather than in
-  `.claude/`, engineering content in English, `code-review-protocol` suffixed
-  to avoid a name collision.
-- **Model routing claims a model override and an agent's own `model:`
-  frontmatter, and nothing else.** A subagent search initially reported a
-  per-agent `effort:` frontmatter field as an existing capability, sourced to
-  a GitHub feature-request issue rather than to shipped documentation.
-  Rejected: a feature request is evidence that something does not exist yet,
-  not that it does. Verified instead against this runtime's own tool
-  definitions, which confirm the `model:` override and say nothing about
-  effort. `model-routing` routes model with confidence and states effort as a
-  recommendation, never as an enforced parameter, except where a specific
-  skill or command already defines its own effort argument.
-- **Agents moved to a repository-wide `agents/` tree instead of staying inside
-  `engineering/`.** The alternative was adding every new domain agent under
-  `engineering/agents/` regardless of domain. Rejected: a security or design
-  agent pack should install independently of the engineering plugin, per the
-  suite's own domain-independence rule. The move is a rename, not a rewrite;
-  no agent's content changed.
-- **`task-complexity`, `model-routing` and `token-optimization` are declared
-  implicit in every execution plan, the same way `engineering-core` is,
-  rather than listed as a step in each of the twenty-plus plans.** The
-  alternative, adding a line to every plan, was rejected as exactly the
-  duplicated business rule the suite's own conventions forbid: these three
-  are consulted by the orchestrator before and during dispatch, not steps a
-  plan chooses to include or drop.
-- **`design-authenticity` reads tells as signals, never as a banned list.**
-  The alternative was a prohibition: no gradients, no rounded corners, no
-  Space Grotesk. Rejected as wrong on its face, since every one of those can
-  be the right choice; a rule that condemns a single rounded corner mistakes a
-  signal for a verdict and is useless to a designer who had a reason. The
-  skill judges the cluster and tests intentionality instead, and it refuses to
-  prescribe a specific replacement because the identity that fills the gap is
-  the project's, not the reviewer's. The one place it is absolute is the
-  content tells: a fabricated testimonial is a truthfulness defect, not a
-  matter of taste, and it is raised regardless of how good the rest looks.
-
-## Remaining
-
-- n8n, end to end. The `workflow-automation` skill is delivered, but the n8n
-  MCP server has to be configured and authorized interactively by the user,
-  and no workflow has been built or run against a real n8n instance yet.
-  Exercising it end to end, and confirming the connector-detection and the
-  opt-in behave against a live server, is a follow-up the user parked for
-  later on 2026-09-17.
-- `enforce_admins` is off on both branches, so the owner is not blocked from
-  pushing directly; contributors are. Turn it on the day
-  `.github/CODEOWNERS` names a second reviewer, and not before: GitHub does
-  not allow approving your own pull request, so enabling it with one
-  maintainer removes every path to a merge. Command in
-  `documentation/branch-protection.md`.
-- No demonstration project for the delivery system, equivalent to
-  `writing/examples/saga-les-cendres-de-kivu/`. First step: run the fourteen
-  phases on a small real application repository.
-- No demonstration project for the `documents/` tree either. First step: a
-  three-document set for one subject, exercising the reader split and the PDF
-  render verification.
-- `validate-orchestration.sh` does not check that each skill's examples are
-  consistent with its `SKILL.md`. First step: verify the skill names cited
-  inside `examples/`.
-- Execution plans do not cover pure infrastructure tasks. First step: decide
-  whether that justifies a twenty-first task category.
-- Nothing verifies at runtime that the review gates between agents were
-  respected. That remains a documented discipline.
-
-## Risks
-
-- A skill added without being listed in a plan or a phase is reported as an
-  orphan by check 7.
-- An agent added without being added to the expected list is reported by check
-  10, and the reverse.
-- Check 9 covers only the `Interfaces` section. A broken reference elsewhere in
-  a `SKILL.md` is not detected automatically.
-- Installation is flat. Two skills sharing a name would overwrite one another;
-  `validate-structure.sh` now refuses that, verified across the 92 names.
-- Internal cross references between skills stay relative to their tree: a
-  writing skill cites `core/writing-constitution`, an engineering skill cites
-  `dev-skills/engineering-core`. That is deliberate and consistent with flat
-  installation. Only the root documents carry the tree prefix.
-- The `delegation` contract is a documented discipline, not an enforced one. A
-  runtime that grants full write access does not prevent an agent from pushing
-  when the configuration says otherwise. `git-workflow` makes it an automatic
-  failure in its auto-critique, which is the strongest available lever.
-
-## Verification
-
-- `bash tests/validate-structure.sh`: 92 skills, 0 errors.
-- `bash tests/validate-rules.sh`: 0 errors, 1 pre-existing warning.
-- `bash tests/validate-orchestration.sh`: 0 errors, thirteen checks.
-- `bash -n` on the four shell scripts.
-- `install.sh` exercised against a sandbox target in every mode: full 92
-  skills and 14 agents, `--writing` 44, `--documents` 9, `--dev` 43 plus
-  agents, `--shared` 2, scoped removal keeping the cross domain pair, full
-  removal, and `--zip` producing 92 archives.
-- `install.sh --configure` exercised under a pseudo-terminal: prompts,
-  defaults, validation refusals, configuration file and manual task list all
-  produced and inspected.
-- `install.sh --configure` without a terminal: fails cleanly, points at the
-  template, exit 1.
-- Grep for hardcoded identity across the four skill trees: none.
-- Links in the root documents and the tree indexes: resolve.
-
-## Context
-
-- Git identity is read from the configuration, not imposed by the repository.
-  `git-workflow` stops and names the missing field rather than inventing one.
-  No automatic signature, no `Co-authored-by`, no mention of a tool.
-- Four trees, four scopes in the installer. The two cross domain skills install
-  with every scope and survive a scoped removal, so removing one tree never
-  breaks another.
-- The arrow block, `U+2190` to `U+21FF`, is rejected by check 2 of
-  `validate-rules.sh` alongside emoji. Diagrams are written with `->`.
-- Phase numbering in `delivery-phases.md` is read with `10#` to avoid octal
-  interpretation of `08` and `09`. Keep the `phase: NN` format.
-- Helper functions in the validation scripts use their own loop variables. A
-  shared name silently rewrites the caller's loop; that bug was introduced and
-  fixed during this session in `is_procedural`.
-- Never name a shell variable `GROUPS`. It is a bash built-in array of the
-  current user's group ids, and assigning to it fails silently rather than
-  erroring. That cost the installer every skill it was meant to copy, and the
-  scripts passed `bash -n` throughout. The lesson generalises: these scripts
-  are verified by running them against a sandbox target, not by reading them.
-- The installer is verified by running every mode against a sandbox target
-  through `CLAUDE_SKILLS_DIR`, never against `~/.claude`. Three defects were
-  found that way in the selection work alone: a bare `--skill NAME` rejected
-  by the argument parser, an `exec 3</dev/tty` whose failure message escaped
-  its own `2>/dev/null`, and a `die` inside a process substitution that killed
-  only the subshell and let the install continue with a shorter list.
-- Validate a name after the prompt as well as before it. Moving
-  `validate_selected_groups` to run only before `interactive_select` meant a
-  category typed at the menu was never checked, and a typo installed just the
-  cross domain pair instead of failing.
-- The Bash tool runs zsh, which does not word-split an unquoted expansion.
-  A sweep loop calling `bash install.sh $flags` passes `--group genres` as one
-  argument and reports a failure the installer did not have. Split explicitly,
-  or run the sweep under `bash -c`.
-- `/dev/tty` can exist as a path and still refuse to open. Test it by
-  attempting the open, never with `[ -r /dev/tty ]`: the path test passes in a
-  sandbox, the read then fails, and the caller silently takes the default.
-  That bug installed the writing tree for a user who had chosen nothing.
-- Do not test branch protection by pushing to the protected branch. With
-  `enforce_admins` off the push succeeds, and undoing it needs a force push,
-  which the protection then refuses. It happened during setup: a probe commit
-  reached `main` and `dev` and had to be removed by a revert, which is why
-  `4c6f7bd` and `be42bb7` sit in the history. Test from an account without
-  admin rights, or trust the read-back of the rule.
-- After moving any directory, run all six scripts: some of them resolve paths
-  and fail cleanly by naming what is missing.
+# Changelog
+
+What changed in the suite, one entry per released version, newest first.
+
+This file is the version history. `CONTINUITY.md` is the running state of the
+repository for whoever takes it over, and holds the detail behind each entry
+here; where this changelog is terse, that file is the source. The two had
+drifted into near-duplicates with diverging session numbering, so this file was
+rebuilt from `CONTINUITY.md`'s own record and now keeps only the per-version
+summary.
+
+The suite has no git version tags, so these versions are the manifest versions
+(`marketplace.json` and the seven `plugin.json`), bumped in lockstep on an
+additive change. Per-version dates were not recorded and are not invented here.
+Work before 3.0.0 predates versioning, when the project was
+`claude-writer-suite`; it is summarised at the end rather than split into
+versions it never had.
+
+## Unreleased
+
+Nothing since 3.54.0.
+
+## 3.54.0 the advisor in tokens, and the phase 14 tools challenged
+
+- The Control Center advisor ranks findings by the tokens at stake instead of a
+  0 to 100 score: each finding names its measure and its basis, measured,
+  estimated or upper bound, the action that addresses it and its skill; the
+  reader records the size of repeated patterns, never their text (#143).
+- An independent `devils-advocate` run on #138 to #142 reproduced 8 major and 5
+  minor defects in the phase 14 scripts; all fixed, each reproduction now a
+  test (#144). `test-integrity` 1.4.0, `living-docs` 1.1.0, `schema-evolution`
+  1.1.0; `test-author`'s read log is described as self-reported and
+  `qa-engineer` cross-checks it.
+- 3.53.0, `schema-evolution`, skill 191 (#142): the schema as a draft before
+  production, expand and contract after, and `ledger_check.py`.
+
+## 3.52.0 living-docs
+
+- `living-docs` (engineering), skill 190 (#140): a package map, class and
+  sequence diagrams and a known issues register kept in the repository, and
+  `docs_check.py`, which fails when a diagram names a type, a member or a
+  participant the code no longer has. Delivery phase 12 and the documentation,
+  refactoring, migration and legacy plans run it.
+
+## 3.51.0 test-author
+
+- `test-author` (agents/testing), agent 45 (#139): writes a change's tests from
+  its criteria without reading the implementation, and returns the log of
+  every file it opened so its blindness can be checked.
+
+## 3.50.0 test-integrity
+
+- `test-integrity` (engineering), skill 189 (#138): tests from the criteria
+  with the red run kept, a production scenario matrix, mutation survivors as
+  findings, a limitations register, and `tamper_check.py`, which reads a diff
+  for skipped or weakened tests, lowered thresholds and softened test
+  commands. Every plan that runs `testing-quality` runs it next.
+- Since 3.49.0, without a version of its own: the Control Center accounts for
+  consumption in tokens by period (#135); the readmes, the catalogues and the
+  installer menu state the real counts (#136); the Copilot merge commit is
+  mapped to the owner in `.mailmap` (#137).
+
+Phase 14 items so far are rebuilt from the review of Forge, with its author's
+agreement as reported by the owner.
+
+## 3.49.0 repository expansion, first series
+
+The manifests moved to 3.49.0 with the first series of the repository
+expansion (roadmap phase 12); the entry below is everything since 3.48.0.
+
+- `adversarial-review` (engineering), with `devils-advocate` and
+  `decision-challenger` (agents/core) (#127): a result and a decision are
+  challenged by an agent that did not produce them.
+- `tech-watch` (research), with `stack-watcher` and `vulnerability-watcher`
+  (agents/research) (#128), mapped to the research scope in the installer.
+- `reconnaissance` and `offensive-tooling` (security-assurance) (#129):
+  passive first, active only in a written scope, every tool invocation logged.
+- `reverse-engineering` (security-assurance) and `reverse-engineer`
+  (agents/security) (#130): an owned or authorized artifact understood from
+  evidence, no protection defeated.
+- `pentest-attacker` and `pentest-verifier` (agents/security) (#131): an
+  authorized test run as a pair, every proof reproduced before it is reported.
+- `research_provider` (#132): Tavily as an optional provider for
+  `research-core` and `source-research`, through its hosted MCP.
+- The Control Center reader counts subagent consumption by token kind and the
+  real dispatch models, and compares the installation with the repository
+  (#126).
+- Examples: `next` 16.4.2, the forwarded address read as the proxy appended
+  it, and the flaky gate lines D18, D20 and D23 fixed (#125); tool-output
+  compaction and publishing integrity resources (#124).
+- The pre-push hook checks only unpublished commits, and no longer passes a
+  new branch without reading it (#133).
+
+Suite: 188 skills and 44 agents.
+
+## 3.48.0 motion-designer
+
+The manifests moved to 3.48.0 with the `motion-designer` agent; the entry below
+is everything since 3.47.0.
+
+- `motion-designer` (agents/media), agent 37 (#121): the media team's
+  specialist for the animated layer, under `video-producer`, never inventing a
+  brand or animating an action the product did not perform. `motion-design` is
+  dispatched to it. `delivery-orchestrator` 1.8.0, `engineering-orchestrator`
+  1.8.0, `model-routing` 1.7.0.
+
+## 3.47.0 video-producer
+
+The manifests moved to 3.47.0 with the `video-producer` agent; the entry below
+is everything since 3.46.0.
+
+- `video-producer` (agents/media), agent 36 (#120): lead of a tenth team,
+  media, owning a project video from brief to handover with the owner's
+  permission, never publishing, never running line 12 of the gate itself.
+  A media agent group in the validators; `--media` installs it.
+  `delivery-orchestrator` 1.7.0, `engineering-orchestrator` 1.7.0,
+  `model-routing` 1.6.0.
+
+## 3.46.0 video-delivery
+
+The manifests moved to 3.46.0 with `video-delivery`; the entry below is
+everything since 3.45.0.
+
+- `video-delivery` (media), skill 183 (#119): exports from each destination's
+  current specification, shorts rebuilt at 9:16, metadata that claims only
+  what the video shows, every file probed and played, the gate with an
+  independent viewer, and a handover package. `video-core` 1.1.0 names the six
+  working skills in pipeline order.
+
+## 3.45.0 video-assembly
+
+The manifests moved to 3.45.0 with `video-assembly`; the entry below is
+everything since 3.44.0.
+
+- `video-assembly` (media), skill 182 (#118): the edit as a text decision
+  list, licensed music ducked under speech, a mix measured and normalised to
+  the destination's target, captions built from the voice transcript, chapters,
+  one render command.
+
+## 3.44.0 voice-over
+
+The manifests moved to 3.44.0 with `voice-over`; the entry below is everything
+since 3.43.0.
+
+- `voice-over` (media), skill 181 (#117): narration in the configured voice,
+  local by default, the engine verified before audio is promised, no imitated
+  voice, consent for a human reader, one clip per beat measured against the
+  timing sheet.
+
+## 3.43.0 motion-design
+
+The manifests moved to 3.43.0 with `motion-design`; the entry below is
+everything since 3.42.0.
+
+- `motion-design` (media), skill 180 (#116): a motion system from the
+  project's identity, Remotion compositions driven by the timing sheet,
+  diagrams that build with the narration and draw the project as built, zooms
+  from the zoom map, nothing that flashes.
+
+## 3.42.0 screen-capture
+
+The manifests moved to 3.42.0 with `screen-capture`; the entry below is
+everything since 3.41.0.
+
+- `screen-capture` (media), skill 179 (#115): the real product filmed in the
+  agreed environment, seeded data and a fresh profile, scripted Playwright
+  journeys at a fixed resolution, zooms as data, every take logged and
+  reviewed frame by frame.
+
+## 3.41.0 video-scripting
+
+The manifests moved to 3.41.0 with `video-scripting`; the entry below is
+everything since 3.40.0.
+
+- `video-scripting` (media), skill 178 (#114): the takeaway first, a structure
+  per format, narration timed at a stated speaking rate, every claim confirmed
+  by the owner, and the storyboard, timing sheet and lexicon the other skills
+  read.
+
+## 3.40.0 media tree
+
+The manifests moved to 3.40.0 with the media tree and `video-core`; the entry
+below is everything since 3.39.0.
+
+- The media tree and `video-core`, skill 177 (#113): a ninth tree for videos
+  that present a project, often one other people built, with the `craft-media`
+  plugin, the `--media` scope and a `media` configuration section
+  (`video_language`, `voice_provider`, local by default, `voice_model`).
+  `video-core` holds the owner's written permission, truthfulness, four
+  formats, source-built video under Remotion, Playwright and ffmpeg, captions
+  and measured audio, a twelve line gate, and handover without publishing.
+
+## 3.39.0 llm-engineer
+
+The manifests moved to 3.39.0 with the `llm-engineer` agent; the entry below is
+everything since 3.38.0.
+
+- `llm-engineer` (agents/development), agent 35 (#111): owns the code that
+  calls a language model, features built on one and the gateway under them,
+  citing `llm-integration`, `llm-gateway-engineering` and
+  `host-plugin-development`. It never builds on provider access the operator
+  does not hold. The engineering team counts eight agents; its tier rule is
+  table, with `security-driving-signal` when a slice exposes a model endpoint,
+  holds provider keys or gates an action on model output; `llm-integration`
+  and `llm-gateway-engineering` are dispatched to it rather than to
+  `backend-engineer`. `delivery-orchestrator` 1.6.0, `model-routing` 1.5.0,
+  `engineering-orchestrator` 1.6.0.
+
+## 3.38.0 host-plugin-development
+
+The manifests moved to 3.38.0 with `host-plugin-development`; the entry below is
+everything since 3.37.0.
+
+- `host-plugin-development` (engineering/dev-skills), skill 176 (#110): a
+  plugin for a host the team does not control. One seam module alone imports
+  the host, a declared range is tested at both ends, late services are awaited,
+  every registration is disposed, values handed over are resolved and finite,
+  and failures are contained so the host carries on. In the BACKEND plan, for
+  a plugin only. `engineering-orchestrator` 1.5.0.
+
+## 3.37.0 self-updating-software
+
+The manifests moved to 3.37.0 with `self-updating-software`; the entry below is
+everything since 3.36.0.
+
+- `self-updating-software` (engineering/devops-skills), skill 175 (#109): the
+  updater of installed software, under one rule, that one whole version is
+  installed and runs at every instant. A managed installation stands down; the
+  manifest is signed against an embedded key and refuses replays; the
+  transaction stages, hashes, backs up, journals, replaces atomically, reads
+  back and health checks, or rolls back code and data, including after an
+  interruption. Phase 14, for a product that updates itself.
+  `delivery-orchestrator` 1.5.0.
+
+## 3.36.0 llm-gateway-engineering
+
+The manifests moved to 3.36.0 with `llm-gateway-engineering`; the entry below is
+everything since 3.35.0.
+
+- `llm-gateway-engineering` (engineering/dev-skills), skill 174 (#108): the
+  layer between clients and model providers. One stream over several wires,
+  a response read by its body, tool calls kept paired, one failure vocabulary
+  that alone decides retry and routing, no retry after output, chains that
+  switch only before content, effort controls measured to bind, a loopback
+  endpoint with a redacted key, tests with the network closed. Built only on
+  access the operator holds. In the BACKEND plan, conditional.
+  `engineering-orchestrator` 1.4.0. The three skills and the agent of 3.36.0
+  to 3.39.0 came from one review of an open-source model provider plugin,
+  whose engineering was kept and whose access method, a copied client
+  identity and pooled accounts, was refused.
+
+- The agent layer exercised (#106): the eight agents that had never run
+  (`checkup`, `source-of-truth`, `design-verification`, `web-auditor`,
+  `compliance-verifier`, `pr-author`, `pr-reviewer`, `final-verifier`)
+  dispatched for real against `dashboard-hotel-operations` on localhost,
+  recorded in `docs/reports/2026-10-22-agent-layer-exercise.md` with a row per
+  dispatch and the app's findings listed, not fixed. Eight definitions gain
+  the constraint their run showed missing; none loosens a boundary.
+- Roadmap ticks (#102): the consolidated site code and the motion layer, both
+  already delivered, are marked done; the motion layer keeps its human pass
+  (screen reader, Firefox and WebKit, the `design-director` sign-off) for the
+  owner's end-of-work checks.
+- `overview.md` and `overview.fr.md` deflated (#104): the installation,
+  configuration and plugin sections link the canonical pages instead of
+  repeating them, and the validation section lists all six scripts.
+- French installation and configuration guides (#103):
+  `installation.fr.md` and `configuration.fr.md`, linked from every French
+  page, the French overview included. Stale counts corrected in passing:
+  `--dev` 87 skills and 29 agents, `--security` 3 agents, `--documents` its
+  agent, 173 skills in the configuration guides and the engineering README;
+  `validate-counts.sh` now checks the scoped installation list in both
+  languages.
+- The design-to-code handoff (#100):
+  `design-system/resources/design-to-code-handoff.md`, the path ADR 0006
+  decided from a validated brief to a delivered site, in eight gated steps
+  each with its owner, artefact and blocking condition. The canvas has three
+  modes: filled by the agent, the owner's claude.ai/design link read back, or
+  no canvas at all, with the tokens, charter and static mock-ups in the
+  repository. The resource states that no tool hands a brief to the canvas and
+  returns its generation unattended. `/design-sync` is started only by the
+  owner; the build reads the prototype as reference, never pasting its markup;
+  `design-verification` keeps a drift record; `production-verification`
+  comes before anything is called delivered. `design-system` 1.2.0,
+  `site-template-generation` 2.2.0 and `frontend-engineering` 1.2.0 name it,
+  and the last two also name `editorial-line`.
+
+## 3.35.0 community manager
+
+The manifests moved to 3.35.0 with the `community-manager` agent, the fourth
+count-changing step of ADR 0006; the entry below is everything since 3.34.0.
+
+- `community-manager` (agents/communication), agent 34 (#98): owner of
+  `editorial-line` and `social-content`, in a ninth team of
+  `team-routing.md` that replaces the chief's interim hold on both skills. It
+  drafts the line and the content plan and hands everything over: it never
+  publishes, schedules or replies from a real account, never invents a figure,
+  a testimonial, an audience number or a client fact, and never approves its
+  own draft. Visual questions and any conflict with a signed identity go to
+  `design-director`, decided with the owner; site copy goes to
+  `site-template-engineer` through `delivery-orchestrator`; values that must
+  be read at a live source go to `researcher`. Tools: read and write only. It
+  ships in the documents bundle, so `--documents` now installs 11 skills and
+  1 agent. `delivery-orchestrator` 1.4.0, `model-routing` 1.4.0,
+  `editorial-line` 1.2.0, `social-content` 1.1.0. `validate-counts.sh` now
+  checks the documents and research bundle agent counts, and agent counts that
+  had drifted in the overviews, usage, installation and plugins prose were
+  corrected. 173 skills, 34 agents.
+
+## 3.34.0 social content
+
+The manifests moved to 3.34.0 with `social-content`, the third skill ADR 0006
+decided; the entry below is everything since 3.33.0.
+
+- `social-content` (documents/communication), skill 173 (#96): the community
+  manager's method. A calendar per channel at a cadence derived from the
+  client's stated capacity; network formats and sizes read at the network's
+  own page on a stated date, or left as fields to check at publication;
+  captions held to the editorial line and visual posts under the signed
+  identity; a moderation and reply policy with an escalation matrix and a list
+  of what is never done; a measurement plan stating what each number can and
+  cannot attribute, with no invented reach, engagement or audience figure; and
+  a handover record per post. It drafts and never publishes, schedules or
+  replies from a real account: the configuration's `delegation` section has no
+  publishing field, so every post is handed to the owner. Its example
+  continues the fictional Tidewell co-op and holds its posts as provisional
+  while the voice conflict stays open. `editorial-line` 1.1.0 names it;
+  `design-director` decides the visual questions a post raises. 173 skills,
+  documents 9.
+
+## 3.33.0 editorial line
+
+The manifests moved to 3.33.0 with `editorial-line`, the second skill ADR 0006
+decided, in a new `documents/communication/` category; the entry below is
+everything since 3.32.0.
+
+- `editorial-line` (documents/communication), skill 172 (#94): the audience,
+  the promise in one sentence, three to five pillars each with what it never
+  covers, tone and vocabulary per output language with words kept and
+  refused, what is never said, the formats, and the review rule (nobody
+  approves their own draft; the agent never publishes). Governed by
+  `document-core`: no invented client fact, statistic, testimonial or
+  audience figure. It extends a signed `brand-identity` and never contradicts
+  one; a conflict goes to `design-director` and the owner. Its example
+  continues the fictional Tidewell co-op and escalates a voice conflict rather
+  than settling it. The new category is registered in `install.sh`,
+  `tests/validate-structure.sh` and `tests/validate-orchestration.sh`, and
+  `tests/validate-counts.sh` checks its rows. Routed by `delivery-orchestrator`
+  until the `community-manager` agent exists; `brand-identity` 1.1.0 names it.
+  172 skills, documents 8, nineteen skill groups.
+
+## 3.32.0 phase 9 opened, brand identity
+
+Roadmap phase 9 opened. The manifests moved to 3.32.0 with `brand-identity`,
+the first skill ADR 0006 decided; the entries below are everything since
+3.31.0.
+
+- ADR 0006, accepted by the owner (#91): `brand-identity` beside
+  `design-system`, `editorial-line` and `social-content` in a new
+  `documents/communication/` category, one `community-manager` agent that
+  drafts and never publishes, `design-director` keeping design authority, and
+  the canvas-to-code handoff as a resource of `design-system`. One
+  count-changing pull request at a time.
+- `brand-identity` (engineering/dev-skills), skill 171 (#92): a visual
+  identity from a validated brief, with a palette measured in both themes
+  against WCAG 2.2, a sourced and licence-noted moodboard, the charter, and
+  sign-off by `design-director` before any token reaches `design-system`. No
+  vendor tool is required. Its example, a fictional repair co-op, computes
+  every ratio with a script: one pair fails in round 1 and all 20 pass in
+  round 2; the sign-off is refused on purpose, glyph coverage being asserted
+  rather than checked. Wired into the DESIGN_SYSTEM and SITE_TEMPLATE plans;
+  `design-system` and `design-authenticity` 1.1.0. 171 skills, engineering 87,
+  dev-skills 60.
+- Roadmap phase 9, from brief to brand, content and site (#87): the pipeline
+  from an agreed brief to a brand identity, an editorial line, social content
+  and a built site, planned on the tool facts verified on 2026-10-04 and gated
+  on ADR 0006. `CONTINUITY.md` gained a procedure for resuming the work from a
+  local clone.
+- `libraries/ui` in a real browser (#88): 45 Playwright tests beside the 73
+  jsdom unit tests, `npm run test:browser`, covering focus, dialogs, tooltips,
+  reduced motion and the scroll primitives in Chromium, with the observed
+  pass recorded in `BROWSER_PASS.md`. A screen reader, Firefox, WebKit and
+  the `design-director` sign-off remain for a person.
+- Site-template examples (#89): the code the two site examples share lives
+  once, in `examples/_shared` (64 files), installed as the local package
+  `site-template-shared`; each example keeps its own values in
+  `lib/instance.ts`. The three examples moved from `middleware.ts` to Next 16
+  `proxy.ts`, and the validate job's guard checks the single source.
+- CI (#90, `.github/workflows/examples.yml`): the three examples are installed,
+  typechecked and built on every pull request that touches them; the
+  `libraries/ui` browser tests and the dashboard gate D1 to D26 run in
+  Playwright's Chromium as their own jobs, non-blocking until proved stable,
+  with traces and the gate report uploaded. Observed before the change: three
+  builds clean, 45 of 45 browser tests and 26 of 26 gate lines passed.
+
+## 3.31.0 remediation, measured
+
+Phase 8 of `docs/ROADMAP.md` continued. The manifests moved to 3.31.0 with
+`accessibility-remediation`, the second skill of the phase and the build ADR
+0005 decided; the entries below are everything since 3.30.0: the reference
+lessons carried into the chief's, backend and security skills, the verify loop
+in `accessibility-testing`, and the remediation skill that hands every fix
+back to it.
+
+- `accessibility-remediation` (engineering/dev-skills), skill 170, ADR 0005
+  accepted by the owner and built: triage of an audit's findings, decision
+  rules per barrier family from WCAG 2.2 and the criteria map, native elements
+  before ARIA with the custom select as the reason, an explicit escalation
+  list where escalation is a valid outcome, and a record in which no finding
+  is called fixed; only the verify loop of `accessibility-testing` closes one.
+  A measured example: one booking form, nine findings, checks proven before
+  any fix; from the scanner report, scanner-clean 100 percent and fixed 22
+  percent; by the rules, fixed 78 percent with two escalations, then 100
+  percent once answered. Given to `frontend-engineer`, never to a verifier;
+  wired into the ACCESSIBILITY and FRONTEND plans and `agent-dispatch.md`.
+  `accessibility-testing` 1.2.0 and `frontend-engineering` 1.1.0 name it.
+  Manifests 3.31.0.
+- `libraries/ui` released under MIT (ADR 0004); ADR 0003 accepted.
+- The opencode lessons in the chief's skills: `delivery-orchestrator` 1.2.0
+  (permits as data, sub-dispatch inheriting denies and never allows, one level
+  of nesting, a rejection cancelling the other pending requests),
+  `validation-gate` 1.1.0 (plan mode until the user's explicit yes),
+  `engineering-orchestrator` 1.3.0 (loop rule 6), `project-continuity` 1.1.0
+  (next move and a merge rule), `token-optimization` 1.1.0 (large output by
+  path), `model-routing` 1.3.0 (`text-only-transform`), `codebase-mapping`
+  1.1.0 (convention files per node).
+- The confhub and yc_directory lessons, each skill at 1.1.0:
+  `backend-engineering`, `api-design`, `llm-integration`,
+  `fullstack-engineering`, `database-operations`, `deployment-engineering`,
+  `environment-management` (the server boundary declared with every handler,
+  visibility and ownership decided on the server, atomic counters, no schema
+  push to a shared database, build gates kept on, model output parsed against
+  the input schema).
+- Security and accessibility, measured: `docs/architecture/SECURITY_REFERENCES.md`
+  (OpenSec and curb read first-hand), `security-audit` 1.1.0 (probe, validate
+  and assess; a findings ledger), `authorized-pentesting` 1.1.0 (the attack path
+  traced before exploitation), `accessibility-testing` 1.1.0 (the verify loop
+  and outcome classes); ADR 0005 proposed.
+- The architecture notes brought in line: six override conditions and fourteen
+  fixtures in `MODEL_ROUTING.md`, the dispatch bounds in `ORCHESTRATION.md`.
+- The last reference follow-ups (82): `task-complexity` 1.2.0 (text-only steps
+  sized on their own), `project-exploration` 1.1.0 (root and per-directory
+  instruction files read), `delivery-orchestrator` 1.3.0 (no test command or
+  pipeline keeps the release at no go), `architecture-design` 1.1.0 (the
+  dependency direction written down and checked), `rate-limiting` 1.1.0 (atomic
+  check-and-increment), `fullstack-engineering` 1.2.0 (a worked server boundary
+  example).
+- `libraries/ui` (83): `Reveal` and `Stagger` visible without JavaScript through
+  a shared `useEntrance` hook, and a pause control on `GradientBackdrop`
+  (WCAG 2.2.2), on by default. 72 tests, jsdom only.
+- Check 14 of `validate-orchestration.sh` (84): `agent-tiers.md`,
+  `team-routing.md` and `agent-dispatch.md` must each list every agent; it found
+  five agents missing from `agent-dispatch.md`, now added.
+
+## 3.30.0 the library of resources begins
+
+Phase 8 of `docs/ROADMAP.md`, the turn from a library of knowledge into a
+library of resources. The manifests moved to 3.30.0 with `font-loading`, the
+first skill added in this phase; the entries below are everything since 3.29.0.
+
+- The resource-library direction and the phase 8 roadmap:
+  `docs/architecture/RESOURCE_LIBRARY.md` and the phase 8 plan.
+- The `libraries/` home for shippable code, its contract, and an empty-safe CI
+  guard; the first architecture decision record,
+  `docs/decisions/0001-resource-library-structure.md`.
+- This changelog, rebuilt and separated from `CONTINUITY.md`.
+- The UI reference analysis (`docs/architecture/UI_REFERENCES.md`) and the
+  headless-base decision (`docs/decisions/0002-ui-primitive-base.md`, Radix).
+- The `libraries/ui` foundation: design tokens as CSS variables, and the first
+  accessible primitive (`Dialog`) wrapping Radix behind the suite's own API,
+  with its own toolchain, tests and a tightened CI gate.
+- The start of the motion layer: `useReducedMotion` and a `Reveal` component,
+  CSS-driven and reduced-motion safe, the original of the Reveal the two site
+  examples each copy.
+- A drift guard on the site-template examples: `examples/shared-files.txt` names
+  the twenty-nine files the two examples share, and a CI step fails if any
+  drifts between them. The full single-source refactor is deferred because the
+  shared files import the per-app content model.
+- The motion layer continued in `libraries/ui`: `Tooltip`, `Marquee` and
+  `Counter`, accessible and reduced-motion safe.
+- A third kind for `site-template-generation`: `dashboard`, an operations
+  application for an organisation's staff, with its contract, a twenty-six point
+  gate and a hotel operations specification, drawn from the principles of the
+  owner's back office.
+- The chief sharpened: `delivery-orchestrator` 1.1.0 leads all thirty-three
+  agents as teams under named leads, dispatches in parallel without merge
+  conflicts, accepts handoffs on evidence, escalates by a fixed ladder, and
+  never trades a gate for a date.
+- The documentation brought in line: the agent count in the delivery system,
+  the orchestrator agent's delegation pointing at the team map, and the
+  dashboard kind in the site-template agent and the skills index.
+- The motion layer completed in `libraries/ui`: `Stagger`, `Magnetic`, `Tilt`,
+  `StackedCards`, `GradientBackdrop` and the shared `useInViewOnce` hook;
+  `Reveal` now uses that hook, with no behaviour change. 60 tests, jsdom only.
+- `font-loading` (engineering/dev-skills), skill 169: self-hosted web fonts with
+  woff2 subsets by `unicode-range`, `font-display` per role, one critical
+  preload, a metric-matched fallback, variable fonts on byte counts, immutable
+  caching, font licence and privacy, and before and after CLS, LCP and bytes.
+  Wired into the FRONTEND and UI_UX plans. Manifests 3.30.0.
+- The orchestration skills under the chief aligned with its team map:
+  `engineering-orchestrator` 1.2.0 (agent dispatch per category and plan step,
+  a conflict check before any pull request), `task-complexity` 1.1.0 (size once,
+  feed team composition and waves, re-size on scope change), `model-routing`
+  1.2.0 (a tier rule for every agent, a verifier floor, one explicit model per
+  parallel worker).
+- `dashboard-hotel-operations` built as a runnable Next.js application, with
+  `npm run gate` checking D1 to D26 by id; 26 of 26 passed on the recorded run,
+  in Chromium only, with no screen reader.
+- ADR 0003 (proposed): no PHP or templating domain and no PHP code; the four PHP
+  references read first-hand, licences confirmed, patterns recorded.
+- Reference notes: `docs/architecture/AGENT_REFERENCES.md` (opencode, read from
+  source) and `docs/architecture/APP_REFERENCES.md` (confhub, yc_directory,
+  neither licensed for reuse).
+
+## 3.29.0 the codebase map
+
+The `codebase-mapping` skill and the `codebase-cartographer` agent: a durable,
+commit-stamped structural map of a codebase that agents consult instead of
+re-reading the repository, never trusted while stale.
+
+## 3.28.0 the multi-role expansion
+
+Five agents, 27 to 32: `penetration-tester`, `ci-cd-engineer`,
+`design-director`, `delivery-manager`, `data-collection-engineer`, each
+composing skills that already existed.
+
+## 3.27.0 the research agent and an authorized reproduction exception
+
+The `researcher` agent, the output-quality escalation trigger in model
+routing, and the narrowly gated reproduction exception in `design-research`.
+
+## 3.26.0 the conventions the skill never wrote down
+
+The site-template conventions made explicit.
+
+## 3.25.0 the autonomy of a client who knows nothing
+
+The back office driven by a non-technical owner.
+
+## 3.24.0 the security and operations audit
+
+## 3.23.0 the gate run against the two templates
+
+The site-template gate exercised on both reference builds.
+
+## 3.22.0 the animation that never ran
+
+## 3.21.0 the back office behind the site template
+
+The `admin-console` work behind `site-template-generation`.
+
+## 3.20.0 the site-template-generation skill
+
+The skill and its `site-template-engineer` agent, with two reference builds.
+
+## 3.19.0 the documentation audit and what it uncovered
+
+The audit that falsified several shipped claims and the counts behind them.
+
+## 3.18.0 the advisor agent-level detections
+
+Roadmap phase 5 last item: the Control Center advisor's agent-dispatch
+detections.
+
+## 3.17.0 the documents demonstration
+
+Roadmap phase 6: the three-reader documents demonstration set. Also the release
+that brought `main` up to date with `dev`.
+
+## 3.16.0 the portfolio redesign
+
+Roadmap phase 6: the portfolio redesign, exercising the frontend agents on a
+real motion task.
+
+## 3.15.0 the count-consistency check
+
+Roadmap phase 0: `tests/validate-counts.sh`, which caught live count drift on
+landing.
+
+## 3.14.0 the Control Center agent panel
+
+Roadmap phase 5 second item: the Agents tab over the dispatch telemetry.
+
+## 3.13.0 per-domain agent packs
+
+Roadmap phase 5 first item: each domain's plugin carries its own agents.
+
+## 3.12.0 the verification layer
+
+Roadmap phase 4: the `source-of-truth`, `checkup` and `final-verifier` agents.
+
+## 3.11.0 the template-selection skill
+
+## 3.10.0 the design-research role
+
+Roadmap phase 3: the `design-research` agent.
+
+## 3.9.0 roadmap phase 2
+
+The `llm-integration` and `email-deliverability` skills.
+
+## 3.8.0 roadmap phase 1
+
+The `rate-limiting`, `tls-certificates` and `admin-console` skills.
+
+## 3.7.0 the roadmap and the animation skill
+
+## 3.6.0 the pull request roles
+
+The `pr-author` and `pr-reviewer` agents.
+
+## 3.5.0 workflow automation
+
+The `workflow-automation` skill, last of the original cluster B.
+
+## 3.4.0 the website auditor
+
+The `web-auditor` agent (cluster D).
+
+## 3.3.0 design authenticity
+
+The `design-authenticity` skill and `design-verification` agent (cluster C).
+
+## 3.0.0 the rename and the front page
+
+`claude-writer-suite` becomes Craft Suite, when the writing tree stopped being
+the whole of it. Versions 3.1.0 and 3.2.0 shipped between here and 3.3.0 and
+were not recorded as distinct entries.
+
+## Before 3.0.0
+
+The origin, before versioning, as `claude-writer-suite`:
+
+- Session 1: the engineering system, twenty `dev-skills` and the orchestration
+  validation.
+- Session 2: delivery and operations, the `delivery-skills` and
+  `devops-skills` and the first agents with the handoff protocol.
+- Session 3: the reorganisation into trees.
+- Sessions 4 to 6: the shared, documents, security, research, career and
+  opportunity trees, the plugins and the Control Center.
+
+Detail for all of the above is in `CONTINUITY.md`.

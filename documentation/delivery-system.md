@@ -102,7 +102,7 @@ ones, which is exactly what the gate exists to prevent.
 | `launch-readiness` | the completeness gate for a user-facing web product |
 | `client-handover` | the package another team can take over |
 
-## 7. devops-skills, sixteen skills
+## 7. devops-skills, seventeen skills
 
 | Skill | Responsibility |
 |---|---|
@@ -118,6 +118,7 @@ ones, which is exactly what the gate exists to prevent.
 | `backup-recovery` | an unrestored backup is a hypothesis |
 | `production-verification` | proving the deployed system works |
 | `release-engineering` | versions, tags, changelog, progressive rollout |
+| `self-updating-software` | an installed product that updates itself, with rollback |
 | `incident-response` | declaration to postmortem, mitigation before diagnosis |
 | `workflow-automation` | opt-in workflows through an external engine like n8n |
 | `tls-certificates` | the TLS certificate over its whole life, key never leaked |
@@ -125,9 +126,9 @@ ones, which is exactly what the gate exists to prevent.
 
 ## 8. The agents
 
-Twenty-six roles, defined in `agents/`, grouped by kind of work: `core`,
-`development`, `design`, `security`, `testing`, `documentation`, `devops`. An
-agent is thin by design:
+Thirty-seven roles, defined in `agents/`, grouped by kind of work: `core`,
+`development`, `design`, `security`, `testing`, `documentation`, `devops`,
+`research`, `communication`, `media`. An agent is thin by design:
 the expertise lives in the skills, the agent decides which apply, executes
 within its boundary, and hands off through a durable artefact.
 
@@ -157,7 +158,10 @@ within its boundary, and hands off through a durable artefact.
 ```
 
 The lines are handoff paths, not a chain of command. Every agent reports to
-the orchestrator, which holds the gates.
+the orchestrator, which holds the gates. The diagram shows the core delivery
+path only. The full map, every one of the forty-five agents in its team under
+a named lead with the condition that brings it in, is
+`engineering/delivery-skills/delivery-orchestrator/resources/team-routing.md`.
 
 ### Review gates
 
@@ -214,7 +218,7 @@ Rule: parallelise across a contract, never across an unknown.
 ## 10. Validation
 
 ```bash
-bash tests/validate-structure.sh      structure and metadata of the 166 skills
+bash tests/validate-structure.sh      structure and metadata of the 191 skills
 bash tests/validate-rules.sh          the repository-wide prohibitions
 bash tests/validate-orchestration.sh  thirteen coherence checks
 bash tests/validate-plugins.sh        plugin bundles in sync with the trees
@@ -233,7 +237,7 @@ The third script covers:
 7. no orphan engineering skill, absent from every plan and phase;
 8. every `depends_on` naming an existing skill, in every tree;
 9. every `Interfaces` cross reference existing, in every procedural tree;
-10. the twenty-seven agents, with their metadata and eight mandatory sections;
+10. the forty-five agents, with their metadata and eight mandatory sections;
 11. every skill cited by an agent existing;
 12. the document pipeline: `document-core` declared as a dependency, design
     before production;

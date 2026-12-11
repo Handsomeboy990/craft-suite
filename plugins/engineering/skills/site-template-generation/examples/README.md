@@ -1,6 +1,6 @@
 # Worked examples
 
-Two reference implementations, one per kind, built by running the protocol of
+Two reference implementations, one per site kind, built by running the protocol of
 `SKILL.md` from end to end. Both are Next.js applications with a server, a back
 office, an inbox and an installable shell, both are driven entirely by one
 content file that the back office writes, and both carry clearly fictional data.
@@ -15,6 +15,89 @@ content file that the back office writes, and both carry clearly fictional data.
 | Motion intensity | 0.9 | 0.25 |
 | Form | a message | a quotation request |
 | Back office | the same surface, generated from its own contract | the same |
+
+A third directory, `dashboard-hotel-operations`, carries the `dashboard` kind as
+a running application built from its own specification: an invented thirty two
+room hotel, five roles and their matrix enforced on the server for every route
+and action, the records and their constraints in SQLite, eight KPIs with their
+formulas and drill downs, server side tables with every filter in the URL, the
+designed states, a deterministic fictional seed of a year of records, and a gate
+runner, `npm run gate`, that checks the twenty six lines of
+`resources/dashboard-contract.md` against a seeded instance, twelve of them in a
+real headless browser. On its last run, on 2026-10-22, twenty five passed and
+D2 failed on a known, open defect of the denied page; its README states what
+was observed and what those results do not claim. Everything below this
+point describes the two site examples.
+
+| | `dashboard-hotel-operations` |
+|---|---|
+| Kind | dashboard |
+| Owner | an invented hotel, for its own staff |
+| Routes | sign in, the overview, thirteen modules with their detail routes, settings, 404, 403, offline |
+| Accounts | several, five roles, a matrix of role by module by action |
+| Motion signature | operational |
+| Status | built; gate D1 to D26 run by `npm run gate`, 25 of 26 on the last run, D2 open (denied page unthemed until the client renders) |
+
+## One source for the shared code
+
+The two site examples share their site shell, their back office pages and
+components, their route handlers, their request proxy and its content security
+policy, their service worker, their Next configuration, their operator scripts
+and the library behind all of it, sessions and CSRF included: sixty four files,
+listed in `shared-files.txt`. Those files live once, in `_shared/`, and neither
+example carries a copy. Each example installs `_shared` as the local package
+`site-template-shared`:
+
+```
+package.json      "site-template-shared": "file:../_shared"
+.npmrc            install-links=true    a copy in node_modules, not a link
+next.config.mjs   ...siteNextConfig, transpilePackages: ['site-template-shared']
+proxy.ts          export { proxy } from 'site-template-shared/lib/proxy'
+app/**/route.ts   a thin file per shared route, page or handler
+imports           site-template-shared/lib/auth, ...
+```
+
+Next finds a route only by a file under the app's own `app/`, and reads the
+segment config, the proxy matcher and the configuration statically from the
+app's files, ignoring a re-exported one. So each example keeps one thin file
+per shared route, which re-exports the handler or passes the instance to a
+shared factory, and declares its segment config. Those files, and every other
+file still identical in both examples, are listed in `app-local-files.txt`
+with the reason each one stays in the app.
+
+The content model is not shared and is never imported by the shared code. Each
+example keeps its own `lib/types.ts`, `lib/schema.ts`, `lib/legal.ts` and
+`lib/content.ts`, hands them to the shared routes and admin pages once in
+`lib/instance.ts`, and passes the rest as props: its ui strings to the theme
+toggle and the install prompt, its legal pages to the legal document, its
+theme to the token bridge. The shared code declares only the shape it reads,
+so TypeScript checks each hand over where it happens. `_shared/README.md` has
+the table.
+
+Why a copy and not a link or a path alias: `_shared/` sits outside each app's
+root. Linked there, which is what npm does by default for a `file:`
+dependency, the build fails: Turbopack answers "Module not found" for every
+shared import, observed on the portfolio with the `.npmrc` removed. Even with
+the root widened, a file in `_shared/` would resolve `next`, `react`, `sharp`,
+`nodemailer` and `web-push` from `_shared/`, where none is installed. Installed
+as a copy, the same file sits in the app's `node_modules` and finds the app's
+own libraries, with one React. A workspace at this level would hoist the
+libraries instead, but then neither example would install on its own.
+
+**Copying an example out of the repository.** Take the example directory and
+`_shared/`, nothing else. Keep them side by side, or change the one `file:` path
+in the example's `package.json`, and keep the example's `.npmrc`. Each example's
+README also says how to fold `_shared` into the project for a single standalone
+directory. After editing `_shared`, refresh the installed copy in each example
+(`rm -rf node_modules/site-template-shared && npm install`) and build both.
+
+A CI step holds the arrangement: every listed file exists in `_shared/` and in
+neither example, every file in `_shared/` is listed and shipped by its
+`package.json`, the shared code imports nothing from an example, both examples
+are wired to the package, no file is identical in both examples unless
+`app-local-files.txt` lists it, a listed file stays a short pointer to the
+package rather than logic, and no example, the dashboard included, keeps a
+`middleware.ts`: all three use `proxy.ts`, the Next 16 convention.
 
 ## Why there is a server
 

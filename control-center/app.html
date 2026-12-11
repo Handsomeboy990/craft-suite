@@ -1196,7 +1196,7 @@ function openSession(id) {
     el("dt", null, t("detail.reads")), el("dd", null, fmtInt(e.reads_total) + " (" + fmtInt(e.reads_unique) + ")"),
     el("dt", null, t("detail.edits")), el("dd", null, fmtInt(e.edits_total)),
     el("dt", null, t("detail.bash")), el("dd", null, fmtInt(e.bash_total)),
-    el("dt", null, t("detail.score")), el("dd", null, rep ? String(rep.score) : "-"),
+    el("dt", null, t("detail.score")), el("dd", null, rep && rep.score != null ? String(rep.score) : "-"),
   ]);
   body.appendChild(el("h3", { style: "font-size:13px;margin-bottom:8px" }, t("detail.summary")));
   body.appendChild(dl);

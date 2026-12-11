@@ -1,6 +1,6 @@
 # Craft Suite
 
-**Le métier, encodé.** 167 skills et 27 agents qui tiennent un agent à un
+**Le métier, encodé.** 191 skills et 45 agents qui tiennent un agent à un
 standard professionnel : écrire, produire des documents, construire un
 logiciel, le sécuriser, chercher, mener une recherche d'emploi, évaluer des
 opportunités, et relire son propre travail.
@@ -36,7 +36,7 @@ en plus `python3`.
 git clone https://github.com/Handsomeboy990/craft-suite.git
 cd craft-suite
 bash install.sh              # un menu, choisissez vos arbres
-bash install.sh --all        # ou prenez les 166 et les 27 agents
+bash install.sh --all        # ou prenez les 191 et les 45 agents
 bash install.sh --configure
 ```
 
@@ -45,11 +45,11 @@ quelles étapes l'agent peut exécuter seul plutôt que vous rendre. Aucune vale
 propre à un utilisateur n'est codée en dur dans un skill.
 
 Installations ciblées : `--writing`, `--documents`, `--dev`, `--security`,
-`--research`, `--career`, `--opportunity`, `--shared`, `--agents`, `--all`,
+`--research`, `--career`, `--opportunity`, `--media`, `--shared`, `--agents`, `--all`,
 `--no-agents`, `--remove`. Première visite : commencez par
 [documentation/usage.fr.md](documentation/usage.fr.md).
 
-## Les sept plugins
+## Les huit plugins
 
 Deux comptes, parce qu'ils répondent à deux questions. « Domaine », c'est ce que
 l'arbre contient. « Installé », c'est ce qui arrive sur le disque : le domaine,
@@ -59,21 +59,27 @@ inter-arbres déclarée par ces skills.
 | Plugin | Ce que devient l'agent | Domaine | Installé |
 |---|---|---|---|
 | `craft-writing` | romancier, scénariste, éditeur, critique, correcteur | 42 | 44 |
-| `craft-documents` | rédacteur technique, auteur de rapports, producteur de PDF | 7 | 9 |
-| `craft-engineering` | une équipe de livraison, de la spécification à la production | 83 | 85 et 25 agents |
-| `craft-security` | ingénieur défensif, et auditeur sur autorisation écrite | 12 | 18 et 2 agents |
-| `craft-research` | chercheur qui ne cite que ce qu'il a réellement lu | 5 | 7 et 1 agent |
+| `craft-documents` | rédacteur technique, auteur de rapports, producteur de PDF, responsable éditorial, community manager | 9 | 11 et 1 agent |
+| `craft-engineering` | une équipe de livraison, de la spécification à la production | 94 | 96 et 33 agents |
+| `craft-security` | ingénieur défensif, et auditeur sur autorisation écrite | 15 | 21 et 6 agents |
+| `craft-research` | chercheur qui ne cite que ce qu'il a réellement lu | 6 | 8 et 4 agents |
 | `craft-career` | recherche d'emploi qui n'invente jamais une offre | 7 | 9 |
 | `craft-opportunity` | idées, hackathons, clients, marchés | 9 | 11 |
+| `craft-media` | vidéos de démo et de présentation d'un projet, avec voix off et animations | 7 | 9 et 2 agents |
 
 Chaque plugin est autonome, et c'est pourquoi la seconde colonne est plus
 grande. Le bundle security est le seul qui va aujourd'hui chercher dans un autre
 arbre : son `vulnerability-assessment` déclare `security-audit`, qui vit dans
 l'arbre engineering, donc le bundle emporte ce skill et les trois dont il dépend
-à son tour. Le plugin engineering embarque 25 des 27 agents ; `web-auditor` est
-un outil de sécurité sans rôle dans la séquence de livraison et part avec
-`craft-security`, et `researcher` est un outil de recherche sans rôle dans la
-séquence de livraison non plus, et part avec `craft-research`.
+à son tour. Le plugin engineering embarque 33 des 45 agents. Les outils de
+sécurité sans rôle dans la séquence de livraison, `web-auditor`,
+`penetration-tester`, `reverse-engineer` et la paire `pentest-attacker` et
+`pentest-verifier`, partent avec `craft-security`, aux côtés de
+`security-engineer`, que les deux plugins emportent. Les outils de recherche,
+`researcher`, `data-collection-engineer`, `stack-watcher` et
+`vulnerability-watcher`, partent avec `craft-research`.
+`community-manager` porte les deux skills de communication de l'arbre documents
+et part avec `craft-documents`.
 
 ## Ce que « terminé » veut dire ici
 
@@ -118,12 +124,14 @@ emoji, aucun tiret cadratin. Les deux sont vérifiées par
 |---|---|
 | La suite entière, arbre par arbre | [documentation/overview.fr.md](documentation/overview.fr.md) |
 | Quel skill me faut-il | [documentation/skills-guide.md](documentation/skills-guide.md) |
-| Options d'installation en détail | [documentation/installation.md](documentation/installation.md) |
-| Référence de configuration | [documentation/configuration.md](documentation/configuration.md) |
+| Options d'installation en détail | [documentation/installation.fr.md](documentation/installation.fr.md) |
+| Référence de configuration | [documentation/configuration.fr.md](documentation/configuration.fr.md) |
 | Plugins, et comment les bundles sont générés | [documentation/plugins.md](documentation/plugins.md) |
-| Les 27 agents | [documentation/agents.md](documentation/agents.md) |
+| Les 45 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture du dépôt | [documentation/architecture.md](documentation/architecture.md) |
-| Tableau de bord local d'utilisation | [control-center/README.md](control-center/README.md) |
+| Tableau de bord local d'utilisation, en tokens | [control-center/README.md](control-center/README.md) |
+| La suite du travail | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Où en est le travail | [CONTINUITY.md](CONTINUITY.md) |
 | Contribuer | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Historique | [CHANGELOG.md](CHANGELOG.md) |
 

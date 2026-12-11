@@ -63,6 +63,10 @@ verdict.
 
 ## Delegation
 
+Every one of the thirty-seven agents has a team, a lead and the condition that
+brings it in, in the skill's `resources/team-routing.md`; compose the smallest
+complete team from it, never the whole roster. The common core:
+
 ```
 requirements       -> requirements-analyst
 architecture       -> software-architect
@@ -73,6 +77,7 @@ tests              -> qa-engineer, playwright-engineer
 speed              -> performance-engineer
 operations         -> devops-engineer
 documentation      -> documentation-engineer
+editorial, social  -> community-manager
 shipping           -> release-engineer
 ```
 

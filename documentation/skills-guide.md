@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 166 skills. One line each: what it does, and when to open it.
+Directory of the 191 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -16,12 +16,24 @@ contracts.
 | I need to know what to re-run after a fix | `regression-testing` |
 | The API works and I do not trust it | `api-testing` |
 | I want the defects tests do not find | `exploratory-testing`, `bug-hunting` |
+| My suite is green and I do not trust it | `test-integrity` |
+| Someone else must audit this code without me | `living-docs` |
+| My schema no longer fits what I built | `schema-evolution` |
 | Someone asked whether it is accessible | `accessibility-testing` |
+| I have an accessibility audit full of findings to fix | `accessibility-remediation` |
 | I am authorised to test the security of a running system | `security-testing` |
+| I must map what an authorised target exposes before testing it | `reconnaissance` |
+| I must run a scanner or an exploit tool inside a written scope | `offensive-tooling` |
+| I must understand a binary or a bundle whose source I do not have | `reverse-engineering` |
+| I want a result or a decision attacked before I rely on it | `adversarial-review` |
+| I want to know when my stack releases, breaks or is vulnerable | `tech-watch` |
 | Users are hammering my login or my forms | `rate-limiting` |
 | I need HTTPS, or a certificate is about to expire | `tls-certificates` |
 | I am building an admin panel or back-office | `admin-console` |
 | I am building a feature on a language model | `llm-integration` |
+| I am building a model gateway, a provider adapter or a fallback chain | `llm-gateway-engineering` |
+| My installed app, CLI or plugin must update itself | `self-updating-software` |
+| I am writing a plugin or extension for someone else's editor, harness or CMS | `host-plugin-development` |
 | My confirmation emails go to spam or never arrive | `email-deliverability` |
 | I want to know what happens when a provider fails | `reliability-testing` |
 | I have findings and need a report | `test-reporting` |
@@ -40,6 +52,10 @@ contracts.
 | We are launching in a second language | `internationalization` |
 | The public pages must be found | `seo-engineering` |
 | Every screen looks slightly different | `design-system` |
+| We have no brand yet, or I need a charter or a moodboard | `brand-identity` |
+| We need an editorial line, a tone of voice or a content charter | `editorial-line` |
+| We need a content calendar, social posts or a moderation policy | `social-content` |
+| Custom fonts hide text, shift the layout or load from a third party | `font-loading` |
 | We hold personal data | `data-privacy` |
 | Nobody can answer a question from our data | `analytics-instrumentation` |
 | This must ship disabled, or needs a kill switch | `feature-flags` |
@@ -66,6 +82,7 @@ contracts.
 | The client wants a PDF | `pdf-production` |
 | I have a coding task | `engineering-orchestrator` |
 | I have never seen this codebase | `project-exploration` |
+| The codebase is too large to re-read every session | `codebase-mapping` |
 | I have a bug | `debugging` |
 | It is slow | `performance-engineering` |
 | Is it safe to ship | `release-readiness` |
@@ -151,7 +168,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `literary-critic` | weighted grid, decision scale, one recommendation |
 | `publication-review` | seven checks, written decision, publication dossier |
 
-## documents, 7 skills
+## documents, 9 skills
 
 | Skill | Category | What it does |
 |---|---|---|
@@ -162,10 +179,12 @@ Depend on nothing. Callable from any tree, usable alone.
 | `administrative-writing` | administrative | letters, notices, attestations, minutes, applications |
 | `document-design` | publishing | hierarchy, typography, tables, page furniture, metadata |
 | `pdf-production` | publishing | engine selection, generation, render verification |
+| `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
+| `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 82 skills
+## engineering, 94 skills
 
-### dev-skills, 55
+### dev-skills, 66
 
 | Skill | What it does |
 |---|---|
@@ -175,9 +194,11 @@ Depend on nothing. Callable from any tree, usable alone.
 | `model-routing` | model tier, and effort where a lever exists, from that classification |
 | `token-optimization` | context and output proportional to the task, during the work |
 | `project-exploration` | maps an unfamiliar codebase before any change |
+| `codebase-mapping` | a durable, commit-stamped map of a large codebase, never trusted stale |
 | `architecture-design` | the smallest architecture that serves the product |
 | `ui-ux-engineering` | the rendered experience, states, accessibility |
 | `design-authenticity` | detects generic AI-default design, tests for intent |
+| `brand-identity` | an identity from a brief, contrast measured in both themes, signed off before the tokens leave |
 | `animation` | motion that reads as designed: technique ladder, cheap props, reduced motion |
 | `template-selection` | finds clean, licence-clear templates that fit, shortlists them, then customises the chosen one |
 | `site-template-generation` | builds a client site with its own back office: content contract, both themes, motion by trade, an inbox, legal pages from real facts |
@@ -189,10 +210,14 @@ Depend on nothing. Callable from any tree, usable alone.
 | `security-audit` | twenty four point sweep of the real implementation |
 | `debugging` | reproduction, evidence, root cause, verified fix |
 | `testing-quality` | the right test layer, tests that can actually fail |
+| `test-integrity` | tests from the criteria, red run kept, mutation survivors, a tamper check of the diff |
 | `playwright-automation` | browser verification of real journeys |
 | `performance-engineering` | baseline, bottleneck, targeted fix, proven delta |
 | `code-review-protocol` | senior review that finds defects and fixes them |
+| `adversarial-review` | a challenger attacks a result or a decision until it is defended with evidence or conceded |
 | `technical-documentation` | documentation living in the codebase |
+| `schema-evolution` | review the schema after each feature, change it freely before production, expand and contract after, with a checked ledger |
+| `living-docs` | package map, class and flow diagrams, known issues, checked against the code |
 | `project-continuity` | leaves the project resumable by someone else |
 | `git-workflow` | identity, atomic commits, delegation boundaries, pull requests |
 | `release-readiness` | nine gates, then a go or no go verdict |
@@ -211,17 +236,21 @@ Depend on nothing. Callable from any tree, usable alone.
 | `internationalization` | more than one language and region, done properly |
 | `seo-engineering` | the technical half of search visibility |
 | `design-system` | tokens, component contracts, themes, adoption |
+| `font-loading` | self-hosted fonts that render at once and never shift the layout |
 | `data-privacy` | what is held, for how long, and deletion that works |
 | `analytics-instrumentation` | events designed from the questions they answer |
 | `feature-flags` | flag types, rollout, stale detection, removal |
 | `admin-console` | the privileged back-office: least-privilege roles, audit log, server-side authz |
 | `llm-integration` | a feature on a language model, engineered around its non-determinism and cost |
+| `llm-gateway-engineering` | the layer between clients and model providers, built for servers as they behave |
+| `host-plugin-development` | a plugin that survives its host's upgrades and never takes the host down |
 | `quality-engineering` | coordinates a whole quality campaign and its verdict |
 | `api-testing` | an HTTP surface against its contract, past the 200 |
 | `exploratory-testing` | designed exploration under a charter and a time box |
 | `bug-hunting` | systematic adversarial testing of a working feature |
 | `regression-testing` | what to re-run, and what was deliberately excluded |
 | `accessibility-testing` | keyboard first, scanner last |
+| `accessibility-remediation` | an audit's findings fixed by barrier family, native first, closed by the verify loop |
 | `security-testing` | authorized dynamic testing of the real controls |
 | `reliability-testing` | what happens when a dependency fails |
 | `test-reporting` | findings, severity, evidence, lifecycle, one verdict |
@@ -242,7 +271,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `launch-readiness` | the completeness gate for a user-facing web product before launch |
 | `client-handover` | the delivery package another team can take over |
 
-### devops-skills, 16
+### devops-skills, 17
 
 | Skill | What it does |
 |---|---|
@@ -257,36 +286,57 @@ Depend on nothing. Callable from any tree, usable alone.
 | `backup-recovery` | a backup is untested until a restore has been performed |
 | `production-verification` | proves a deployed system works, by exercising it |
 | `release-engineering` | versioning, tagging, changelog, rollout, hotfix path |
+| `self-updating-software` | in-app updates: signed manifest, atomic replace, rollback |
 | `infrastructure-as-code` | infrastructure in code, state, plans, drift |
 | `incident-response` | declaration to postmortem, mitigation before diagnosis |
 | `workflow-automation` | opt-in workflows through an external engine like n8n, connector never invented |
 | `tls-certificates` | the TLS certificate over its whole life, key never leaked |
 | `email-deliverability` | mail into the inbox: SPF, DKIM, DMARC aligned, reputation, bounces |
 
-### agents, 27
+### agents, 45
 
-Core, nine: `delivery-orchestrator`, `principal-engineer`,
+Core, thirteen: `delivery-orchestrator`, `principal-engineer`,
 `requirements-analyst`, `compliance-verifier`, `source-of-truth`, `checkup`,
-`final-verifier`, `pr-author`, `pr-reviewer`.
+`final-verifier`, `pr-author`, `pr-reviewer`, `delivery-manager`,
+`codebase-cartographer`, and the two standing challengers, `devils-advocate`
+for results and claims and `decision-challenger` for decisions and verdicts.
 
-Development, six: `software-architect`, `frontend-engineer`,
+Development, seven: `software-architect`, `frontend-engineer`,
 `backend-engineer`, `database-engineer`, `performance-engineer`,
-`site-template-engineer`.
+`site-template-engineer`, `llm-engineer`.
 
-Design, three: `ui-ux-engineer`, `design-research`, `design-verification`.
+Design, four: `ui-ux-engineer`, `design-research`, `design-verification`,
+`design-director`.
 
-Security, two: `security-engineer`, `web-auditor`.
+Security, six: `security-engineer`, `web-auditor`, `penetration-tester`,
+`reverse-engineer`, and the authorized pentest pair, `pentest-attacker` and
+`pentest-verifier`, in which no proof is reported before the verifier has
+reproduced it.
 
-Testing, two: `qa-engineer`, `playwright-engineer`.
+Testing, three: `qa-engineer`, `test-author`, which writes a change's tests
+from its criteria without reading the implementation, and
+`playwright-engineer`.
 
-DevOps, three: `devops-engineer`, `release-engineer`, `incident-responder`.
+DevOps, four: `devops-engineer`, `release-engineer`, `incident-responder`,
+`ci-cd-engineer`.
 
 Documentation, one: `documentation-engineer`.
+
+Research, four: `researcher`, `data-collection-engineer`, and the two
+watchers, `stack-watcher` for releases and breaking changes and
+`vulnerability-watcher` for advisories on the versions actually run.
+
+Communication, one: `community-manager`, owner of `editorial-line` and
+`social-content`; it drafts and never publishes.
+
+Media, two: `video-producer`, owner of the media tree's pipeline, who hands
+every video over and never publishes, and `motion-designer`, who builds its
+animated layer.
 
 Public contracts in `agents.md`. An agent is a role: it names the skills it
 uses and restates none of them.
 
-## security, 12 skills
+## security, 15 skills
 
 ### secure-development, 9
 
@@ -308,17 +358,25 @@ uses and restates none of them.
 - `rate-limiting`: a limit per endpoint by the cost of abuse, keyed unforgeably
   by IP or user, over the real control not instead of it.
 
-### security-assurance, 3
+### security-assurance, 6
 
 - `vulnerability-assessment`: a non-intrusive sweep of an owned system, ranked
   findings, a remediation plan.
 - `authorized-pentesting`: active exploitation to prove impact, strictly inside
-  written authorization. The one gated offensive skill.
+  written authorization. With `offensive-tooling`, one of the two skills that
+  cross into offensive technique.
 - `website-audit`: a URL-driven audit across front, back, security,
   performance, accessibility and design. Passive on any URL, active only on an
   owned or authorized target, human in the loop for registration.
+- `reconnaissance`: the attack surface of an owned or authorized target, passive
+  first, provenance on every item; active enumeration only in a written scope.
+- `offensive-tooling`: offensive tools run in scope with safe defaults, every
+  invocation logged with its authorizer, an out-of-scope request refused.
+- `reverse-engineering`: how an owned or authorized compiled or obfuscated
+  artifact behaves, analysed locally, every conclusion with its evidence and
+  limit, no protection defeated.
 
-## research, 5 skills
+## research, 6 skills
 
 - `research-core`: constitution. Question before search, source hierarchy, the
   consulted-only citation rule, fact versus inference versus opinion. Depends on
@@ -327,6 +385,8 @@ uses and restates none of them.
 - `source-verification`: trace a claim to origin, test it, catch circular citation.
 - `competitive-analysis`: axes from the decision, evidence matrix, trade-offs.
 - `synthesis-reporting`: conclusion first, confidence per finding, gaps named.
+- `tech-watch`: the releases, breaking changes and advisories that touch the
+  versions a project actually runs, from project start and on a rhythm.
 
 ## career, 7 skills
 
@@ -363,9 +423,27 @@ uses and restates none of them.
 - `lead-research`: a sourced dossier and a grounded, honest outreach draft.
 - `market-research`: bottom-up sizing, a real competitor map, an honest assessment.
 
+## media, 7 skills
+
+- `video-core`: constitution. The owner's permission, truthfulness, four
+  formats, source-built video, captions and measured audio, the twelve line
+  gate, never published by an agent. Depends on nothing.
+- `video-scripting`: the takeaway, a structure per format, narration timed at a
+  stated rate, every claim confirmed, the storyboard and timing sheet.
+- `screen-capture`: the real product, scripted with Playwright in an agreed
+  environment, seeded data and a fresh profile, zooms as data, a frame review.
+- `motion-design`: titles, diagrams that build with the narration, zooms from
+  the zoom map, as Remotion compositions on the project's own identity.
+- `voice-over`: narration in the configured voice, local by default, one clip
+  per beat, durations measured, no imitated voice, consent for a reader.
+- `video-assembly`: the edit as a text decision list, licensed music ducked
+  under speech, a measured mix, captions from the transcript, one render.
+- `video-delivery`: exports from each destination's current specification, shorts
+  rebuilt at 9:16, every file probed, the gate run, handed over unpublished.
+
 ## Skills that work alone
 
-Ten depend on nothing and can be copied and used on their own:
+Eleven depend on nothing and can be copied and used on their own:
 
 ```
 shared/self-critique
@@ -378,6 +456,7 @@ security/secure-development/security-core
 research/research-core
 career/career-core
 opportunity/ideation/opportunity-core
+media/video-core
 ```
 
 Every other skill declares its dependencies in `depends_on` and in its README.

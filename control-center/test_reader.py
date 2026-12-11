@@ -626,18 +626,282 @@ sess = {s["id"]: s for s in u["sessions"]}
 check("subagent files: only the known session is created", list(sess) == ["s1"])
 check("subagent files: count attributed to the dispatching session",
       sess["s1"]["agent_dispatches"]["sidechain_records"] == 3)
-# The scope decision, pinned: these files are read for the count and for
-# nothing else. Folding their usage into the token and message figures would
-# silently change the meaning of every existing number in the dashboard.
-check("subagent files: session token figures unchanged",
-      sess["s1"]["tokens_out"] == 20 and sess["s1"]["tokens_in"] == 10)
-check("subagent files: session message count unchanged",
+# The scope decision, pinned. Until 2026-10-22 these files fed only the
+# record count, and every consumption figure left out the agents' share. The
+# redesign (docs/control-center-redesign-spec.md) counts their usage in the
+# dispatching session, keeps the session's own message count apart, and adds
+# the agents' messages as their own figure.
+check("subagent files: session tokens include the agents' usage",
+      sess["s1"]["tokens_out"] == 20 + 9000 + 1 and sess["s1"]["tokens_in"] == 10 + 7000 + 1)
+check("subagent files: session message count stays the session's own",
       sess["s1"]["messages"] == 1)
-check("subagent files: aggregate output tokens unchanged",
-      u["totals"]["output_tokens"] == 20)
+check("subagent files: agent messages counted apart",
+      sess["s1"]["agent_messages"] == 2 and sess["s1"]["agent_tokens_out"] == 9001)
+check("subagent files: aggregate output tokens include the agents",
+      u["totals"]["output_tokens"] == 9021 and u["totals"]["agent_assistant_messages"] == 2)
 report_sub = capture_report(build_subagent_files)
 check("subagent files: the report shows the real count, not 'none recorded'",
       _field(report_sub, "Sidechain records") == "4")
+
+
+# --------------------------------------------------------------------------
+# 20. The redesign's data: the usage cube, the real model of a subagent, the
+# meta file read for two keys only, and the repository comparison.
+# --------------------------------------------------------------------------
+META_SECRET = "sk-meta-description-must-never-be-read-0042"
+
+
+def write_meta(root, project, session_id, agent_file, meta):
+    d = os.path.join(root, project, session_id, "subagents")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, agent_file + ".meta.json"), "w") as fh:
+        json.dump(meta, fh)
+
+
+def build_cube(root):
+    write_fixture(root, "proj", "s1", [
+        _assistant("s1", "2026-02-01T09:00:00Z", model="claude-opus-5-5",
+                   usage={"input_tokens": 5, "output_tokens": 50,
+                          "cache_read_input_tokens": 1000, "cache_creation_input_tokens": 200},
+                   content=[_dispatch_block(subagent_type="qa-engineer")]),
+        _assistant("s1", "2026-02-02T09:00:00Z", model="claude-opus-5-5",
+                   usage={"input_tokens": 1, "output_tokens": 10}),
+    ])
+    write_subagent_fixture(root, "proj", "s1", "agent-q1", [
+        _assistant("s1", "2026-02-01T09:05:00Z", isSidechain=True, model="claude-sonnet-5-5",
+                   usage={"input_tokens": 3, "output_tokens": 300,
+                          "cache_read_input_tokens": 4000, "cache_creation_input_tokens": 100}),
+    ])
+    write_meta(root, "proj", "s1", "agent-q1",
+               {"agentType": "qa-engineer", "model": "sonnet", "description": META_SECRET,
+                "toolUseId": "toolu_x"})
+    # A subagent transcript with no meta file: counted, as unattributed.
+    write_subagent_fixture(root, "proj", "s1", "agent-nometa", [
+        _assistant("s1", "2026-02-01T09:06:00Z", isSidechain=True, model="claude-haiku-5-5",
+                   usage={"input_tokens": 1, "output_tokens": 7}),
+    ])
+    # A meta file whose agentType is not a string names no agent.
+    write_subagent_fixture(root, "proj", "s1", "agent-bad", [
+        _assistant("s1", "2026-02-01T09:07:00Z", isSidechain=True, model="claude-haiku-5-5",
+                   usage={"input_tokens": 1, "output_tokens": 2}),
+    ])
+    write_meta(root, "proj", "s1", "agent-bad", {"agentType": {"x": META_SECRET}})
+    # An orphan agent transcript: in the totals and the cube, in no session.
+    write_subagent_fixture(root, "proj", "s-gone", "agent-o1", [
+        _assistant("s-gone", "2026-02-03T09:00:00Z", isSidechain=True, model="claude-opus-5-5",
+                   usage={"input_tokens": 2, "output_tokens": 20}),
+    ])
+
+
+u = read_with_fixture(build_cube)
+cube = u["usage_cube"]
+check("cube: output sums to the totals", sum(c["output"] for c in cube) == u["totals"]["output_tokens"] == 50 + 10 + 300 + 7 + 2 + 20)
+check("cube: cache kinds kept apart",
+      sum(c["cache_read"] for c in cube) == 5000 and sum(c["cache_write"] for c in cube) == 300)
+check("cube: input kept apart", sum(c["input"] for c in cube) == 5 + 1 + 3 + 1 + 1 + 2)
+main_cells = [c for c in cube if c["agent"] is None]
+check("cube: the session's own usage has no agent", sum(c["output"] for c in main_cells) == 60)
+qa = [c for c in cube if c["agent"] == "qa-engineer"]
+check("cube: an agent cell carries the model it ran on, not the one requested",
+      len(qa) == 1 and qa[0]["model"] == "claude-sonnet-5-5" and qa[0]["project"] == "fixture-project")
+check("cube: one cell per day", sorted({c["day"] for c in main_cells}) == ["2026-02-01", "2026-02-02"])
+check("cube: an orphan is counted with no project",
+      any(c["project"] is None and c["output"] == 20 for c in cube) and u["orphan_agent_messages"] == 1)
+agents = {a["agent"]: a for a in u["agent_usage"]}
+check("agents: real models from the transcript",
+      agents["qa-engineer"]["models"] == [["claude-sonnet-5-5", 1]] or agents["qa-engineer"]["models"] == [("claude-sonnet-5-5", 1)])
+check("agents: the requested model is kept beside it",
+      [tuple(x) for x in agents["qa-engineer"]["requested"]] == [("sonnet", 1)])
+# Three transcripts carry no usable agent type: the one with no meta file, the
+# one whose agentType is not a string, and the orphan, which has no meta file.
+check("agents: a transcript with no usable meta is unattributed",
+      agents["unattributed"]["transcripts"] == 3 and agents["unattributed"]["output"] == 7 + 2 + 20)
+check("agents: last use recorded", agents["qa-engineer"]["last"].startswith("2026-02-01T09:05"))
+check("meta: the description never reaches the output", META_SECRET not in json.dumps(u))
+check("last dispatch recorded per agent",
+      u["agent_last_dispatched"].get("qa-engineer", "").startswith("2026-02-01T09:00"))
+
+
+def build_repo(root):
+    os.makedirs(os.path.join(root, "agents", "core"))
+    for name in ("checkup", "README"):
+        open(os.path.join(root, "agents", "core", name + ".md"), "w").close()
+    open(os.path.join(root, "agents", "handoff-protocol.md"), "w").close()
+    for rel in ("media/video-core", "engineering/dev-skills/api-design",
+                "plugins/media/skills/video-core", "x/node_modules/pkg"):
+        os.makedirs(os.path.join(root, rel))
+        open(os.path.join(root, rel, "SKILL.md"), "w").close()
+
+
+with tempfile.TemporaryDirectory() as repo_root:
+    original = reader.REPO_DIR
+    reader.REPO_DIR = repo_root
+    try:
+        missing = reader.read_repository()
+        build_repo(repo_root)
+        absent_marker = reader.read_repository()
+        for f in ("AGENTS.md", "install.sh"):
+            open(os.path.join(repo_root, f), "w").close()
+        repo = reader.read_repository()
+    finally:
+        reader.REPO_DIR = original
+check("repository: not found without its markers", missing["found"] is False and absent_marker["found"] is False)
+check("repository: skills from the trees, plugins and dependencies skipped",
+      sorted(s["name"] for s in repo["skills"]) == ["api-design", "video-core"])
+check("repository: each skill names its tree",
+      {s["name"]: s["tree"] for s in repo["skills"]} == {"api-design": "engineering", "video-core": "media"})
+check("repository: agents without the README and the protocol", repo["agents"] == ["checkup"])
+drift = reader.compare_installation(
+    {"skills": [{"name": "video-core"}, {"name": "playwright-cli"}], "agents": ["checkup", "old-agent"]}, repo)
+check("drift: missing and extra, both ways",
+      drift["missing_skills"] == ["api-design"] and drift["extra_skills"] == ["playwright-cli"]
+      and drift["missing_agents"] == [] and drift["extra_agents"] == ["old-agent"])
+check("drift: not comparable without a repository",
+      reader.compare_installation({}, {"found": False}) == {"comparable": False})
+
+
+# Pattern sizes: the characters a tool returned or an edit carried, beyond the
+# first time, for the files and commands a repetition names. Sizes only.
+SECRET = "TOP-SECRET-RESULT-TEXT"
+
+
+def build_sizes(root):
+    recs = []
+    for i, size in enumerate((100, 200, 300)):
+        recs.append(_assistant("s-size", f"2026-03-01T09:0{i}:00Z",
+                               content=[{"type": "tool_use", "id": f"r{i}", "name": "Read",
+                                         "input": {"file_path": "/p/app.ts"}}]))
+        recs.append(_rec("user", "s-size", f"2026-03-01T09:0{i}:30Z",
+                         message={"content": [{"type": "tool_result", "tool_use_id": f"r{i}",
+                                               "content": SECRET + "x" * (size - len(SECRET))}]}))
+    for i in range(5):
+        recs.append(_assistant("s-size", f"2026-03-01T10:0{i}:00Z",
+                               content=[{"type": "tool_use", "id": f"b{i}", "name": "Bash",
+                                         "input": {"command": "npm test"}}]))
+        recs.append(_rec("user", "s-size", f"2026-03-01T10:0{i}:30Z",
+                         message={"content": [{"type": "tool_result", "tool_use_id": f"b{i}",
+                                               "content": [{"type": "text", "text": "y" * 40}]}]}))
+    for i in range(4):
+        recs.append(_assistant("s-size", f"2026-03-01T11:0{i}:00Z",
+                               content=[{"type": "tool_use", "id": f"e{i}", "name": "Edit",
+                                         "input": {"file_path": "/p/app.ts", "old_string": "a" * 10,
+                                                   "new_string": "b" * 20}}]))
+    recs.append(_assistant("s-size", "2026-03-01T12:00:00Z",
+                           usage={"input_tokens": 1, "output_tokens": 9000}))
+    recs.append(_assistant("s-size", "2026-03-01T12:01:00Z",
+                           usage={"input_tokens": 1, "output_tokens": 300}))
+    write_fixture(root, "proj", "s-size", recs)
+
+
+u = read_with_fixture(build_sizes)
+ev = [x for x in u["sessions"] if x["id"] == "s-size"][0]["evidence"]
+check("sizes: re-reads beyond the first, for a file read three times", ev["reread_chars"] == 200 + 300)
+check("sizes: repeated command output beyond the first", ev["repeated_bash_chars"] == 4 * 40)
+check("sizes: edits beyond the first, for a file edited four times", ev["churn_chars"] == 3 * 30)
+check("sizes: large outputs in measured tokens", ev["large_output_tokens"] == 9000)
+check("sizes: the text of a tool result is never kept", SECRET not in json.dumps(u, default=str))
+
+
+# Token accounting: a pure function over the cube, tested on a cube built by
+# hand so every expected figure is computed here, not read back.
+import datetime  # noqa: E402
+
+
+def _row(day, project, model, agent, i=0, cw=0, cr=0, o=0, m=1):
+    return {"day": day, "project": project, "model": model, "agent": agent,
+            "input": i, "cache_write": cw, "cache_read": cr, "output": o, "messages": m}
+
+
+TODAY = datetime.date(2026, 12, 11)
+acc_cube = [
+    _row("2026-12-11", "alpha", "claude-opus-5-5", None, i=100, cw=50, cr=9000, o=400, m=3),
+    _row("2026-12-05", "alpha", "claude-sonnet-5-5", "qa-engineer", i=20, cr=500, o=80, m=2),
+    _row("2026-12-05", "beta", "claude-opus-5-5", None, i=300, o=200, m=1),
+    _row("2026-11-12", "beta", "claude-haiku-5-5", "checkup", i=10, o=40, m=1),
+    _row("2026-11-11", "gamma", "claude-opus-5-5", None, i=1000, o=1000, m=4),
+    _row("2026-12-12", "alpha", "claude-opus-5-5", None, i=7, o=7, m=1),
+    _row(None, "beta", "claude-opus-5-5", None, i=5, o=5, m=2),
+]
+acc_sessions = [
+    {"id": "s1", "project": "alpha", "end": "2026-12-11T10:00:00", "work_tokens": 500, "agent_messages": 2},
+    {"id": "s2", "project": "beta", "end": "2026-12-05T09:00:00", "work_tokens": 500, "agent_messages": 0},
+    {"id": "s3", "project": "gamma", "end": "2026-11-11T09:00:00", "work_tokens": 2000, "agent_messages": 0},
+    {"id": "s4", "project": "beta", "end": None, "work_tokens": 9, "agent_messages": 0},
+]
+
+a7 = reader.token_accounting(acc_cube, acc_sessions, 7, TODAY)
+a30 = reader.token_accounting(acc_cube, acc_sessions, 30, TODAY)
+aall = reader.token_accounting(acc_cube, acc_sessions, None, TODAY)
+
+check("accounting: a 7 day period starts six days back and ends today",
+      a7["from"] == "2026-12-05" and a7["to"] == "2026-12-11")
+check("accounting: work is fresh input plus output, cache kept apart",
+      a7["work_total"] == 100 + 400 + 20 + 80 + 300 + 200
+      and a7["totals"]["cache_read"] == 9500 and a7["totals"]["cache_write"] == 50)
+check("accounting: a 30 day period keeps the 12th of November and drops the 11th",
+      a30["work_total"] == a7["work_total"] + 50 and a30["from"] == "2026-11-12")
+check("accounting: a day after today is outside every bounded period",
+      all(r["key"] != "2026-12-12" for r in a30["by_day"]))
+check("accounting: an undated row is counted in all time only, and reported",
+      a30["undated_messages"] == 2 and aall["undated_messages"] == 0
+      and aall["work_total"] == sum(r["input"] + r["output"] for r in acc_cube))
+for name, acc in (("7", a7), ("30", a30), ("all", aall)):
+    for dim in ("by_project", "by_model", "by_agent", "by_day"):
+        check(f"accounting {name}: {dim} sums to the totals",
+              sum(r["work"] for r in acc[dim]) == acc["work_total"]
+              and all(sum(r[k] for r in acc[dim]) == acc["totals"][k]
+                      for k in ("input", "cache_write", "cache_read", "output", "messages")))
+        check(f"accounting {name}: {dim} shares add up to one",
+              abs(sum(r["share"] for r in acc[dim]) - 1) < 0.001)
+check("accounting: groups are ranked by work, heaviest first",
+      [r["key"] for r in a30["by_project"]] == ["alpha", "beta"]
+      and a30["by_project"][0]["work"] == 600)
+check("accounting: days are in calendar order",
+      [r["key"] for r in a30["by_day"]] == ["2026-11-12", "2026-12-05", "2026-12-11"])
+check("accounting: the main session is the agent None",
+      {r["key"] for r in a7["by_agent"]} == {None, "qa-engineer"})
+check("accounting: the subagents' work and share",
+      a30["subagents"]["work"] == 100 + 50
+      and a30["subagents"]["share"] == round(150 / a30["work_total"], 4)
+      and a30["subagents"]["messages"] == 3)
+check("accounting: heaviest sessions are those ending in the period, heaviest first",
+      [s["id"] for s in a30["heaviest_sessions"]] == ["s1", "s2"]
+      and [s["id"] for s in aall["heaviest_sessions"]][:1] == ["s3"]
+      and len(aall["heaviest_sessions"]) == 4)
+after_dated = reader.token_accounting(
+    [_row("2026-12-10", "alpha", "m", None, i=1, o=1),
+     _row(None, "alpha", "m", None, i=50, o=50, m=4),
+     _row("not-a-day", "alpha", "m", None, i=60, o=60, m=5)], [], 7, TODAY)
+check("accounting: an undated row never borrows the day of the row before it",
+      after_dated["work_total"] == 2 and after_dated["undated_messages"] == 9)
+empty = reader.token_accounting([], [], 7, TODAY)
+check("accounting: an empty period has no share rather than a division by zero",
+      empty["work_total"] == 0 and empty["subagents"]["share"] is None
+      and empty["by_project"] == [])
+many = [{"id": f"m{i}", "project": "p", "end": "2026-12-10T00:00:00", "work_tokens": i} for i in range(25)]
+check("accounting: heaviest sessions are capped",
+      len(reader.token_accounting([], many, 7, TODAY)["heaviest_sessions"]) == reader.HEAVIEST_SESSIONS_MAX)
+periods = reader.accounting_by_period({"usage_cube": acc_cube, "sessions": acc_sessions}, TODAY)
+check("accounting: one entry per period the interface offers",
+      sorted(periods) == ["30", "7", "90", "all"] and periods["30"] == a30)
+check("accounting: no currency anywhere in the result",
+      not re.search(r"cost|price|usd|\$", json.dumps(periods), re.I))
+
+
+def build_report_fixture(root):
+    today = datetime.date.today().isoformat()
+    write_fixture(root, "proj", "s-rep", [
+        _assistant("s-rep", today + "T09:00:00Z",
+                   usage={"input_tokens": 1200, "output_tokens": 800,
+                          "cache_read_input_tokens": 3_000_000_000}),
+    ])
+
+
+report = capture_report(build_report_fixture)
+check("report: prints the 30 day work tokens",
+      "Last 30 days" in report and "work                2.0K" in report and "subagents" in report)
+check("report: billions are shown as B", "3.0B" in report)
+check("report: no currency in the report", "$" not in report and "USD" not in report)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ are ignored. See `Why this file exists` at the end.
 
 ## What this repository is
 
-Craft Suite: 167 skills and 27 agents, in eight trees. Named
+Craft Suite: 191 skills and 45 agents, in nine trees. Named
 `claude-writer-suite` until 3.0.0, when the writing tree stopped being the
 whole of it.
 
@@ -21,13 +21,14 @@ whole of it.
 |---|---|---|
 | `shared/` | 2 cross domain skills | none, they depend on nothing |
 | `writing/` | 42 creative writing skills | `writing/core/writing-constitution` |
-| `documents/` | 7 professional document skills | `documents/documentation/document-core` |
-| `engineering/` | 83 software skills | `engineering/dev-skills/engineering-core` and `engineering/devops-skills/devops-core` |
-| `agents/` | 27 role definitions, repository wide | none, defined once per role |
-| `security/` | 12 defensive security skills | `security/secure-development/security-core` |
-| `research/` | 5 general research skills | `research/research-core` |
+| `documents/` | 9 professional document skills | `documents/documentation/document-core` |
+| `engineering/` | 94 software skills | `engineering/dev-skills/engineering-core` and `engineering/devops-skills/devops-core` |
+| `agents/` | 45 role definitions, repository wide | none, defined once per role |
+| `security/` | 15 defensive security skills | `security/secure-development/security-core` |
+| `research/` | 6 general research skills | `research/research-core` |
 | `career/` | 7 job search and application skills | `career/career-core` |
 | `opportunity/` | 9 ideation, hackathon and business skills | `opportunity/ideation/opportunity-core` |
+| `media/` | 7 project demo and presentation video skills | `media/video-core` |
 
 The counts above are checked against the filesystem by
 `tests/validate-counts.sh`, so this table cannot drift from the trees.
@@ -49,6 +50,10 @@ skill. Never run a whole chain by reflex: compose the smallest complete plan.
 | A specification, brief or client request | `delivery-orchestrator` |
 | Environment, pipeline, deployment, production database, secret | `devops-core` |
 | Validating a whole product, or a QA campaign | `quality-engineering` |
+| Fixing the findings of an accessibility audit | `accessibility-remediation` |
+| A brand identity, a visual charter or a moodboard | `brand-identity` |
+| An editorial line, a tone of voice or a content charter | `editorial-line` |
+| A content calendar, social posts or a moderation policy | `social-content` |
 | A degraded production system | `incident-response` |
 | Threat modeling, a security audit, or hardening | `security-core` |
 | Active testing under written authorization | `authorized-pentesting` |
@@ -57,6 +62,7 @@ skill. Never run a whole chain by reflex: compose the smallest complete plan.
 | Generating and evaluating ideas | `opportunity-core` |
 | Finding or winning a hackathon | `hackathon-discovery` |
 | Finding clients or sizing a market | `client-discovery` |
+| A demo, presentation, tutorial or short video of a project | `video-core` |
 | Anything just finished | `self-critique` |
 
 `engineering-orchestrator` loads `engineering-core` then selects the rest.
@@ -82,12 +88,15 @@ skill. Never run a whole chain by reflex: compose the smallest complete plan.
 - Research and career: a source, a listing, a deadline or a market figure is
   cited from a live source or withheld, never invented. `research-core`,
   `career-core`.
+- Video: no project is filmed without its owner's written permission, nothing
+  staged passes as working, and no video is handed over before the twelve line
+  gate of `video-core`; none is published by an agent.
 
 ## Permanent rules
 
 1. No emoji, in any file or any output.
 2. No em dash. The en dash is for dialogue only.
-3. Skill language is English, for all 166 skills and all 25 agents. Output
+3. Skill language is English, for all 191 skills and all 45 agents. Output
    language is the recipient's, set in the configuration. The three layers are
    defined in `documentation/configuration.md`.
 4. Commits are atomic, in English, with no mention of an AI, an assistant or

@@ -104,6 +104,8 @@ no em dash.
 | `feature-flags` | flag lifecycle, rollout, and removal |
 | `admin-console` | the privileged back-office, role-bounded and audited |
 | `llm-integration` | a feature on a language model, contract, evals, grounding, guardrails |
+| `llm-gateway-engineering` | provider adapter and gateway: one stream, one failure vocabulary, safe routing |
+| `host-plugin-development` | a plugin for a host the team does not own: one seam, tested range, contained failure |
 
 ### Change and continuity
 
@@ -252,13 +254,13 @@ bash tests/validate-plugins.sh        plugin bundles in sync with the trees
 bash tests/validate-model-routing.sh  routing fixtures against the tier table
 ```
 
-The third script covers the eight trees and the agents. It verifies that every
+The third script covers the nine trees and the agents. It verifies that every
 task category has a plan, that every step names an existing skill, that the
 mandatory gates appear where they are required, that plan ordering is
 coherent, that no engineering skill is orphaned, that `depends_on` and cross
 references resolve, and that the five reference routing scenarios hold.
 
-It also covers the fourteen delivery phases, the twenty-seven agent definitions,
+It also covers the fourteen delivery phases, the forty-five agent definitions,
 the document pipeline and the independence of `shared/`. The thirteen checks
 are listed in `tests/README.md`.
 

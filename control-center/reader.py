@@ -209,6 +209,75 @@ def _agent_dispatch_from_input(name, inp):
     return agent, model
 
 
+_MODEL_LABELS = {}
+
+
+def _model_label(raw):
+    """_safe_label for a model name, remembered per raw value.
+
+    A transcript repeats the same few model names on tens of thousands of
+    records, and cleaning each one character by character dominated the read
+    time; the result for a given string never changes.
+    """
+    if not isinstance(raw, str) or not raw or raw == "<synthetic>":
+        return None
+    label = _MODEL_LABELS.get(raw)
+    if label is None and raw not in _MODEL_LABELS:
+        label = _safe_label(raw)
+        if len(_MODEL_LABELS) < 1000:
+            _MODEL_LABELS[raw] = label
+    return label
+
+
+def _usage_kinds(usage):
+    """(input, cache write, cache read, output) from a usage block, as ints.
+
+    The four kinds are priced differently and mean different things, so they
+    are kept apart from the first record onwards and never merged into a
+    single "tokens" figure until a reader asks for one. A missing or malformed
+    count is a zero, which is what the record shows.
+    """
+    if not isinstance(usage, dict):
+        return 0, 0, 0, 0
+
+    def num(key):
+        value = usage.get(key)
+        return int(value) if isinstance(value, (int, float)) and value > 0 else 0
+
+    return (num("input_tokens"), num("cache_creation_input_tokens"),
+            num("cache_read_input_tokens"), num("output_tokens"))
+
+
+def _result_chars(content):
+    """The size of a tool result in characters, whatever its shape. Only the
+    length is kept; the text itself is never stored."""
+    if isinstance(content, str):
+        return len(content)
+    if isinstance(content, list):
+        return sum(len(b.get("text", "")) for b in content if isinstance(b, dict))
+    return 0
+
+
+def _subagent_meta(transcript_path):
+    """(agent type, requested model) from a subagent transcript's meta file.
+
+    The runtime writes agent-<id>.meta.json beside agent-<id>.jsonl. Like a
+    dispatch call, it also carries a free-text description, which can hold
+    anything the user typed, so exactly two keys are read and nothing else:
+    agentType and model, both through _safe_label. A missing or unreadable
+    meta file names no agent; its usage is still counted, as "unattributed".
+    """
+    meta_path = transcript_path[:-len(".jsonl")] + ".meta.json"
+    try:
+        with open(meta_path, "r", errors="replace") as fh:
+            meta = json.load(fh)
+    except (OSError, ValueError):
+        return None, None
+    if not isinstance(meta, dict):
+        return None, None
+    return _safe_label(meta.get("agentType")), _safe_label(meta.get("model"))
+
+
 def read_transcripts():
     """Aggregate the real figures from every transcript. Returns a dict.
 
@@ -232,6 +301,22 @@ def read_transcripts():
     agent_dispatch_models = Counter()
     agent_dispatch_total = 0
     sidechain_records = 0
+    # The usage cube: every assistant message, from a session or from a
+    # subagent, summed by day, session, model and agent (None for the session
+    # itself), with the four token kinds apart. Every consumption figure the
+    # interface shows is a sum over this cube, so the totals, the per-day,
+    # per-project, per-model and per-agent views agree by construction.
+    cube = defaultdict(lambda: [0, 0, 0, 0, 0])
+    agent_usage = {}
+    orphan_agent_messages = 0
+    skill_last = {}
+    agent_last = {}
+
+    def add_usage(day, sid, model, agent, kinds):
+        cell = cube[(day, sid, model, agent)]
+        for i, value in enumerate(kinds):
+            cell[i] += value
+        cell[4] += 1
     # per_project is aggregated from the finished sessions after the loop, by
     # session identity; per_day is aggregated per record here.
     per_day = defaultdict(lambda: {"tokens_in": 0, "fresh_in": 0, "tokens_out": 0,
@@ -243,6 +328,7 @@ def read_transcripts():
         "cache_read_tokens": 0,
         "cache_creation_tokens": 0,
         "assistant_messages": 0,
+        "agent_assistant_messages": 0,
         "user_messages": 0,
     }
 
@@ -306,12 +392,21 @@ def read_transcripts():
                         "bash_signatures": Counter(),
                         "bash_count": 0,
                         "output_tokens_per_msg": [],
+                        # Sizes only, never content: the characters a tool
+                        # returned, per read file and per command shape, and
+                        # the characters of each edit's input, per file. They
+                        # put a measured size on a repeated pattern.
+                        "pending_tools": {},
+                        "result_chars": defaultdict(list),
+                        "edit_chars": defaultdict(list),
                         # Agent dispatch evidence for this session alone,
                         # mirroring the run's own totals above.
                         "agent_dispatch_total": 0,
                         "agent_dispatches": Counter(),
                         "agent_dispatch_models": Counter(),
                         "sidechain_records": 0,
+                        "agent_messages": 0,
+                        "agent_tokens_out": 0,
                     }
                 if sid:
                     s = sessions[sid]
@@ -336,6 +431,14 @@ def read_transcripts():
 
                 if rtype == "user":
                     totals["user_messages"] += 1
+                    if sid:
+                        pending = sessions[sid]["pending_tools"]
+                        content = (rec.get("message") or {}).get("content")
+                        for blk in content if isinstance(content, list) else []:
+                            if isinstance(blk, dict) and blk.get("type") == "tool_result":
+                                key = pending.pop(blk.get("tool_use_id"), None)
+                                if key:
+                                    sessions[sid]["result_chars"][key].append(_result_chars(blk.get("content")))
                     if day:
                         per_day[day]["messages"] += 0  # user turns not counted as cost
                 elif rtype == "assistant":
@@ -346,11 +449,8 @@ def read_transcripts():
                         models[model] += 1
                         if sid:
                             sessions[sid]["models"][model] += 1
-                    usage = msg.get("usage") or {}
-                    ti = int(usage.get("input_tokens") or 0)
-                    to = int(usage.get("output_tokens") or 0)
-                    cr = int(usage.get("cache_read_input_tokens") or 0)
-                    cc = int(usage.get("cache_creation_input_tokens") or 0)
+                    ti, cc, cr, to = _usage_kinds(msg.get("usage"))
+                    add_usage(day, sid, _model_label(model), None, (ti, cc, cr, to))
                     totals["input_tokens"] += ti
                     totals["output_tokens"] += to
                     totals["cache_read_tokens"] += cr
@@ -386,21 +486,33 @@ def read_transcripts():
                                 # edit churn and command repetition.
                                 if tname in ("Read", "NotebookEdit") and inp.get("file_path"):
                                     s["files_read"][str(inp["file_path"])] += 1
+                                    if blk.get("id"):
+                                        s["pending_tools"][blk["id"]] = ("read", str(inp["file_path"]))
                                 elif tname in ("Edit", "Write") and inp.get("file_path"):
                                     s["files_edited"][str(inp["file_path"])] += 1
+                                    s["edit_chars"][str(inp["file_path"])].append(
+                                        sum(len(str(v)) for k, v in inp.items() if k != "file_path"))
                                 elif tname == "Bash" and inp.get("command"):
                                     s["bash_count"] += 1
-                                    s["bash_signatures"][_bash_signature(str(inp["command"]))] += 1
+                                    sig = _bash_signature(str(inp["command"]))
+                                    s["bash_signatures"][sig] += 1
+                                    if blk.get("id"):
+                                        s["pending_tools"][blk["id"]] = ("bash", sig)
                             if tname == "Skill":
                                 sname = inp.get("skill")
                                 if sname:
                                     skills[str(sname)] += 1
+                                    sname_label = _safe_label(sname)
+                                    if sname_label and ts and (sname_label not in skill_last or ts > skill_last[sname_label]):
+                                        skill_last[sname_label] = ts
                             dispatch = _agent_dispatch_from_input(tname, inp)
                             if dispatch:
                                 d_agent, d_model = dispatch
                                 agent_dispatches[d_agent] += 1
                                 agent_dispatch_models[d_model] += 1
                                 agent_dispatch_total += 1
+                                if ts and (d_agent not in agent_last or ts > agent_last[d_agent]):
+                                    agent_last[d_agent] = ts
                                 if sid:
                                     sessions[sid]["agent_dispatch_total"] += 1
                                     sessions[sid]["agent_dispatches"][d_agent] += 1
@@ -408,26 +520,34 @@ def read_transcripts():
 
     # A dispatched agent writes its own transcript one level deeper than the
     # session transcripts, under <project>/<sessionId>/subagents/, so the
-    # "*/*.jsonl" scan above never sees a single one of those records. Without
-    # this pass the sidechain count is not a measured zero but an unlooked-for
-    # one, and reporting it as "none recorded" would state that no dispatched
-    # work produced messages while the evidence sits on disk unread.
+    # "*/*.jsonl" scan above never sees those records.
     #
-    # These files are read for one purpose: counting the records that
-    # dispatched work produced. They are deliberately not folded into the
-    # token, tool, model and session figures, which are defined over the
-    # session transcripts; folding them in would silently change the meaning
-    # of every existing number. Each record carries its dispatching session's
-    # id, so the evidence lands on the session that asked for it. A record is
-    # written to one file or the other, never both, so the inline check in the
-    # main loop and this pass do not count the same record twice.
+    # Their usage is consumption like any other, and since the redesign agreed
+    # on 2026-10-22 (docs/control-center-redesign-spec.md) it is counted: in
+    # the totals, the per-day and per-model figures, the dispatching session
+    # and its project, and the per-agent view, with the model the subagent
+    # actually ran on. Before that decision these files only fed a record
+    # count, and every consumption figure left out the agents' share of the
+    # work. Tool evidence for the advisor stays per session: a subagent's own
+    # file reads and commands are not folded into its parent's findings.
+    #
+    # Each record carries its dispatching session's id. A record is written to
+    # one file or the other, never both, so nothing is counted twice.
     sidechain_pattern = os.path.join(PROJECTS_DIR, "*", "*", "subagents", "*.jsonl")
     for path in sorted(glob.glob(sidechain_pattern)):
+        agent_type, requested = _subagent_meta(path)
+        agent = agent_type or "unattributed"
         try:
             fh = open(path, "r", errors="replace")
         except OSError:
             continue
         with fh:
+            entry = agent_usage.setdefault(agent, {
+                "transcripts": 0, "messages": 0, "kinds": [0, 0, 0, 0],
+                "models": Counter(), "requested": Counter(), "last": None})
+            entry["transcripts"] += 1
+            if requested:
+                entry["requested"][requested] += 1
             for line in fh:
                 line = line.strip()
                 if not line:
@@ -442,11 +562,52 @@ def read_transcripts():
                 sub_sid = rec.get("sessionId")
                 if not isinstance(sub_sid, str):
                     sub_sid = None
+                known = sub_sid in sessions if sub_sid else False
                 # Only a session the main scan actually saw can carry the
                 # count. An orphan subagent transcript still counts in the
                 # total, where it is true, and nowhere else.
-                if sub_sid and sub_sid in sessions:
+                if known:
                     sessions[sub_sid]["sidechain_records"] += 1
+                if rec.get("type") != "assistant":
+                    continue
+                msg = rec.get("message")
+                if not isinstance(msg, dict):
+                    continue
+                ts = _parse_ts(rec.get("timestamp"))
+                day = ts.date().isoformat() if ts else None
+                model = _model_label(msg.get("model"))
+                ti, cc, cr, to = _usage_kinds(msg.get("usage"))
+                totals["input_tokens"] += ti
+                totals["output_tokens"] += to
+                totals["cache_read_tokens"] += cr
+                totals["cache_creation_tokens"] += cc
+                totals["agent_assistant_messages"] += 1
+                if model:
+                    models[model] += 1
+                    entry["models"][model] += 1
+                for i, value in enumerate((ti, cc, cr, to)):
+                    entry["kinds"][i] += value
+                entry["messages"] += 1
+                if ts and (entry["last"] is None or ts > entry["last"]):
+                    entry["last"] = ts
+                if day:
+                    per_day[day]["tokens_in"] += ti + cr + cc
+                    per_day[day]["fresh_in"] += ti
+                    per_day[day]["tokens_out"] += to
+                if known:
+                    s = sessions[sub_sid]
+                    s["tokens_in"] += ti + cr + cc
+                    s["tokens_out"] += to
+                    s["cache_read"] += cr
+                    s["cache_creation"] += cc
+                    s["agent_messages"] += 1
+                    s["agent_tokens_out"] += to
+                    if model:
+                        s["models"][model] += 1
+                    add_usage(day, sub_sid, model, agent, (ti, cc, cr, to))
+                else:
+                    orphan_agent_messages += 1
+                    add_usage(day, None, model, agent, (ti, cc, cr, to))
 
     # Shape sessions for output, newest first by last activity. The evidence
     # block carries only real counts; the advisor turns them into findings.
@@ -488,6 +649,8 @@ def read_transcripts():
             "cache_read": s["cache_read"],
             "cache_creation": s["cache_creation"],
             "messages": s["messages"],
+            "agent_messages": s["agent_messages"],
+            "agent_tokens_out": s["agent_tokens_out"],
             "tool_calls": sum(s["tools"].values()),
             "tool_types": len(s["tools"]),
             "top_tools": s["tools"].most_common(5),
@@ -516,6 +679,16 @@ def read_transcripts():
                     {"signature": sig, "count": c}
                     for sig, c in bash_sigs.most_common(5) if c >= 5
                 ],
+                # Characters beyond the first occurrence, for exactly the
+                # files and commands the repetition lists above name. Sizes of
+                # what was returned or written, never the text.
+                "reread_chars": sum(sum(s["result_chars"].get(("read", f), [])[1:])
+                                    for f, c in reads.items() if c >= 3),
+                "repeated_bash_chars": sum(sum(s["result_chars"].get(("bash", sig), [])[1:])
+                                           for sig, c in bash_sigs.items() if c >= 5),
+                "churn_chars": sum(sum(s["edit_chars"].get(f, [])[1:])
+                                   for f, c in edits.items() if c >= 4),
+                "large_output_tokens": sum(v for v in out_msgs if v >= LARGE_OUTPUT_TOKENS),
                 "output_max": max(out_msgs) if out_msgs else 0,
                 "output_median": _median(out_msgs),
                 "large_outputs": sum(1 for v in out_msgs if v >= LARGE_OUTPUT_TOKENS),
@@ -585,6 +758,34 @@ def read_transcripts():
         ],
     }
 
+    project_of = {s["id"]: s["project"] for s in session_list}
+    folded = defaultdict(lambda: [0, 0, 0, 0, 0])
+    for (day, sid, model, agent), cell in cube.items():
+        key = (day, project_of.get(sid) if sid else None, model, agent)
+        target = folded[key]
+        for i, value in enumerate(cell):
+            target[i] += value
+    usage_cube = [
+        {"day": day, "project": project, "model": model, "agent": agent,
+         "input": c[0], "cache_write": c[1], "cache_read": c[2], "output": c[3],
+         "messages": c[4]}
+        for (day, project, model, agent), c in sorted(
+            folded.items(), key=lambda kv: tuple("" if x is None else x for x in kv[0]))
+    ]
+    agents_out = []
+    for name, e in agent_usage.items():
+        agents_out.append({
+            "agent": name,
+            "transcripts": e["transcripts"],
+            "messages": e["messages"],
+            "input": e["kinds"][0], "cache_write": e["kinds"][1],
+            "cache_read": e["kinds"][2], "output": e["kinds"][3],
+            "models": e["models"].most_common(),
+            "requested": e["requested"].most_common(),
+            "last": e["last"].isoformat() if e["last"] else None,
+        })
+    agents_out.sort(key=lambda a: a["output"], reverse=True)
+
     return {
         "available": len(files) > 0,
         "transcript_files": len(files),
@@ -604,6 +805,13 @@ def read_transcripts():
             "by_model": agent_dispatch_models.most_common(AGENT_LIST_MAX),
             "sidechain_records": sidechain_records,
         },
+        # The redesign's data, added beside the figures above so the current
+        # page keeps working while it reads the corrected totals.
+        "usage_cube": usage_cube,
+        "agent_usage": agents_out[:AGENT_LIST_MAX],
+        "orphan_agent_messages": orphan_agent_messages,
+        "skill_last_used": {k: v.isoformat() for k, v in skill_last.items()},
+        "agent_last_dispatched": {k: v.isoformat() for k, v in agent_last.items()},
     }
 
 
@@ -713,12 +921,189 @@ def read_config():
     return {"present": True, "path": CONFIG_FILE, "fields": fields}
 
 
+REPO_DIR = os.environ.get(
+    "CRAFT_SUITE_REPO", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+)
+
+
+def read_repository():
+    """The suite's own skills and agents, from its repository, when found.
+
+    The Control Center ships inside the repository, so its parent directory is
+    the repository unless CRAFT_SUITE_REPO says otherwise. It is recognised by
+    AGENTS.md and install.sh at its root; anywhere else this returns found
+    False and the interface says it cannot compare, rather than comparing
+    against nothing. Generated plugin bundles and dependencies are skipped, so
+    a skill counts once, from its tree.
+    """
+    root = REPO_DIR
+    if not (os.path.isfile(os.path.join(root, "AGENTS.md"))
+            and os.path.isfile(os.path.join(root, "install.sh"))):
+        return {"found": False, "path": root, "skills": [], "agents": []}
+    skills = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames
+                       if d not in ("plugins", "node_modules", ".git", ".next", "dist")]
+        if "SKILL.md" in filenames:
+            rel = os.path.relpath(dirpath, root)
+            skills.append({"name": os.path.basename(dirpath), "tree": rel.split(os.sep)[0]})
+    agents = sorted(
+        os.path.basename(p)[:-3]
+        for p in glob.glob(os.path.join(root, "agents", "*", "*.md"))
+        if os.path.basename(p) not in ("README.md", "handoff-protocol.md"))
+    skills.sort(key=lambda x: (x["tree"], x["name"]))
+    return {"found": True, "path": root, "skills": skills, "agents": agents}
+
+
+def compare_installation(installed, repository):
+    """What the repository holds that this machine has not installed, and the
+    reverse. Names only; nothing is installed or removed from here."""
+    if not repository.get("found"):
+        return {"comparable": False}
+    have_skills = {s["name"] for s in installed.get("skills", [])}
+    have_agents = set(installed.get("agents", []))
+    repo_skills = {s["name"] for s in repository["skills"]}
+    repo_agents = set(repository["agents"])
+    return {
+        "comparable": True,
+        "missing_skills": sorted(repo_skills - have_skills),
+        "missing_agents": sorted(repo_agents - have_agents),
+        "extra_skills": sorted(have_skills - repo_skills),
+        "extra_agents": sorted(have_agents - repo_agents),
+    }
+
+
+TOKEN_KINDS = ("input", "cache_write", "cache_read", "output")
+ACCOUNTING_PERIODS = (7, 30, 90, None)
+HEAVIEST_SESSIONS_MAX = 10
+
+
+def _work(kinds):
+    """Work tokens: the fresh input the model read plus the output it wrote.
+
+    The measure every share and ranking uses, the same as the sessions' work
+    tokens. Cache writes and cache reads are kept beside it, never added in:
+    a long session rereads its cache on every turn, and summing those reads
+    would rank sessions by their length rather than by the work done."""
+    return kinds["input"] + kinds["output"]
+
+
+def token_accounting(cube, sessions=(), period_days=None, today=None):
+    """Consumption in tokens over a period, from the usage cube.
+
+    period_days of None is all recorded time; otherwise the last period_days
+    days up to today, both included. A cube row with no day cannot be placed
+    in a period: it counts in "all" only, and the number of such messages is
+    reported so the gap is visible rather than silent.
+
+    Every group (project, model, agent, day) sums to the totals by
+    construction, since each row of the cube lands in exactly one entry of
+    each group. No currency appears anywhere: the owner chose tokens.
+    """
+    if today is None:
+        today = datetime.date.today()
+    start = None
+    if period_days is not None:
+        start = today - datetime.timedelta(days=period_days - 1)
+
+    def blank():
+        return {k: 0 for k in TOKEN_KINDS + ("messages",)}
+
+    totals = blank()
+    groups = {"project": defaultdict(blank), "model": defaultdict(blank),
+              "agent": defaultdict(blank), "day": defaultdict(blank)}
+    subagents = blank()
+    undated = 0
+    for row in cube:
+        day = row.get("day")
+        if start is not None:
+            try:
+                d = datetime.date.fromisoformat(day or "")
+            except ValueError:
+                undated += row.get("messages", 0) or 0
+                continue
+            if d < start or d > today:
+                continue
+        targets = [totals,
+                   groups["project"][row.get("project")],
+                   groups["model"][row.get("model")],
+                   groups["agent"][row.get("agent")],
+                   groups["day"][day]]
+        if row.get("agent"):
+            targets.append(subagents)
+        for target in targets:
+            for k in TOKEN_KINDS + ("messages",):
+                target[k] += row.get(k, 0) or 0
+
+    work_total = _work(totals)
+
+    def share(value):
+        return round(value / work_total, 4) if work_total else None
+
+    def shaped(group, by_day=False):
+        out = [dict(key=key, work=_work(k), share=share(_work(k)), **k)
+               for key, k in group.items()]
+        if by_day:
+            out.sort(key=lambda e: e["key"] or "")
+        else:
+            out.sort(key=lambda e: (-e["work"], e["key"] or ""))
+        return out
+
+    in_period = []
+    for s in sessions:
+        if start is not None:
+            try:
+                d = datetime.date.fromisoformat((s.get("end") or "")[:10])
+            except ValueError:
+                continue
+            if d < start or d > today:
+                continue
+        in_period.append(s)
+    heaviest = sorted(in_period, key=lambda s: s.get("work_tokens", 0), reverse=True)
+
+    return {
+        "measure": "work tokens: fresh input plus output",
+        "period_days": period_days,
+        "from": start.isoformat() if start else None,
+        "to": today.isoformat() if start else None,
+        "totals": totals,
+        "work_total": work_total,
+        "by_project": shaped(groups["project"]),
+        "by_model": shaped(groups["model"]),
+        "by_agent": shaped(groups["agent"]),
+        "by_day": shaped(groups["day"], by_day=True),
+        "subagents": dict(work=_work(subagents), share=share(_work(subagents)), **subagents),
+        "heaviest_sessions": [
+            {"id": s.get("id"), "project": s.get("project"), "end": s.get("end"),
+             "work_tokens": s.get("work_tokens", 0),
+             "agent_messages": s.get("agent_messages", 0)}
+            for s in heaviest[:HEAVIEST_SESSIONS_MAX]
+        ],
+        "undated_messages": undated,
+    }
+
+
+def accounting_by_period(usage, today=None):
+    """token_accounting for each period the interface offers, keyed by its
+    length in days, or "all"."""
+    cube = usage.get("usage_cube", [])
+    sessions = usage.get("sessions", [])
+    return {("all" if p is None else str(p)): token_accounting(cube, sessions, p, today)
+            for p in ACCOUNTING_PERIODS}
+
+
 def collect():
     """The full data object the server serves and the report prints."""
+    installed = read_installed()
+    repository = read_repository()
+    usage = read_transcripts()
     return {
         "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
-        "usage": read_transcripts(),
-        "installed": read_installed(),
+        "usage": usage,
+        "accounting": accounting_by_period(usage),
+        "installed": installed,
+        "repository": repository,
+        "installation_drift": compare_installation(installed, repository),
         "config": read_config(),
         "notes": {
             "token_source": "real usage figures recorded in local transcripts",
@@ -727,8 +1112,14 @@ def collect():
     }
 
 
+def _pct(share):
+    return "n/a" if share is None else f"{share * 100:.1f}%"
+
+
 def _fmt(n):
     n = int(n)
+    if n >= 1_000_000_000:
+        return f"{n/1_000_000_000:.1f}B"
     if n >= 1_000_000:
         return f"{n/1_000_000:.1f}M"
     if n >= 1_000:
@@ -793,19 +1184,39 @@ def print_report():
             tot = _fmt(p["fresh_in"] + p["tokens_out"])
             print(f"  {p['name']:<28} {p['sessions']} sessions  {tot} tokens")
         print(line)
+        acc = data["accounting"]["30"]
+        print(f"Last 30 days, {acc['from']} to {acc['to']}, work tokens "
+              f"(fresh input plus output)")
+        if acc["work_total"]:
+            k = acc["totals"]
+            sub = acc["subagents"]
+            print(f"  work                {_fmt(acc['work_total'])}")
+            print(f"  cache write         {_fmt(k['cache_write'])}   cache read  {_fmt(k['cache_read'])}")
+            print(f"  subagents           {_fmt(sub['work'])}  {_pct(sub['share'])} of work")
+            for title, rows in (("by model", acc["by_model"]), ("by agent", acc["by_agent"])):
+                print(f"  {title}")
+                for r in [r for r in rows if r["work"]][:6]:
+                    label = r["key"] or ("main session" if title == "by agent" else "unknown")
+                    print(f"    {label:<26} {_fmt(r['work']):>8}  {_pct(r['share'])}")
+        else:
+            print("  nothing recorded in this period")
+        if acc["undated_messages"]:
+            print(f"  {acc['undated_messages']} messages carry no date and are counted only in all time")
+        print(line)
         # Optimization summary. advisor is imported lazily so the reader stays
         # independent of it; if it is unavailable the report simply omits this.
         try:
             import advisor as _advisor
             adv = _advisor.analyze(data)
             if adv.get("available"):
-                score = adv.get("score")
-                print("Optimization score    "
-                      + (f"{score} / 100" if score is not None else "not available"))
-                print(f"  findings            {adv.get('findings_total', 0)}"
-                      f" across {adv.get('sessions_analysed', 0)} sessions")
+                print(f"Findings              {adv.get('findings_total', 0)}"
+                      f" across {adv.get('sessions_analysed', 0)} sessions,"
+                      f" ranked by tokens at stake")
                 for pat in adv.get("patterns", [])[:6]:
-                    print(f"  {pat['category']:<26} {pat['count']}")
+                    skill = (pat.get("action") or {}).get("skill") or "-"
+                    print(f"  {pat['category']:<30} {pat['count']:>4}"
+                          f"  {_fmt(pat.get('tokens_at_stake', 0)):>8}"
+                          f"  {pat.get('basis', ''):<11}  {skill}")
                 print(line)
         except Exception:  # noqa: BLE001  the report is useful without it
             pass

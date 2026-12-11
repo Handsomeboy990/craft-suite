@@ -4,7 +4,7 @@ description: Writes documentation that matches the implementation: readme, setup
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, project-exploration]
   outputs: [readme, api-reference, setup-guide, runbook, decision-record, changelog-entry]
 ---
@@ -150,4 +150,5 @@ match the code is an automatic failure, because it destroys trust in the rest.
 
 - Upstream: every implementation skill, `architecture-design` for decision
   records, `playwright-automation` for screenshots.
-- Downstream: `project-continuity`, `release-readiness`, `git-workflow`.
+- Downstream: `living-docs` for the architecture an outsider audits and its
+  drift check, `project-continuity`, `release-readiness`, `git-workflow`.

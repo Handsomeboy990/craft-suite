@@ -3,6 +3,8 @@
 The skills and agents are Markdown, the installer is shell. No runtime and no
 package manager are needed to use them.
 
+[Version francaise](installation.fr.md)
+
 If you are new to the suite, read [usage.md](usage.md) first: it says what runs
 these skills, what happens after the install, and how a skill comes to be used
 at all. This page covers the install itself.
@@ -24,7 +26,7 @@ could not be run when they are absent rather than implying they passed.
 ## Choosing what to install
 
 The installer never decides for you. With no argument it asks, and it installs
-only what you pick. That is deliberate: the eight trees serve different people,
+only what you pick. That is deliberate: the nine trees serve different people,
 and a developer has no use for a prosody skill.
 
 ```bash
@@ -35,15 +37,16 @@ bash install.sh
 
 ```
    1) Creative writing        42 skills   novels, poetry, screenplay, editing
-   2) Professional documents   7 skills   guides, manuals, reports, letters, PDF
-   3) Software engineering    83 skills   plus 25 agents
-   4) Cybersecurity           12 skills   threat models, audits, hardening
-   5) Research                 5 skills   sources, verification, synthesis
+   2) Professional documents   9 skills   guides, manuals, reports, letters, PDF
+   3) Software engineering    94 skills   plus 33 agents
+   4) Cybersecurity           15 skills   threat models, audits, hardening
+   5) Research                 6 skills   sources, verification, synthesis
    6) Career                   7 skills   job search, CV, interviews
    7) Opportunity              9 skills   ideation, hackathons, business
-   8) Everything             167 skills   plus 27 agents
-   9) Individual skills, chosen by name
-  10) One or more categories, for example genres only
+   8) Media                    7 skills   project demo and presentation videos
+   9) Everything             191 skills   plus 45 agents
+  10) Individual skills, chosen by name
+  11) One or more categories, for example genres only
 
 Choice [1]:
 ```
@@ -59,15 +62,16 @@ everything.
 
 ```bash
 bash install.sh --writing      42 creative writing skills
-bash install.sh --documents     7 professional document skills
-bash install.sh --dev          82 engineering skills and 24 agents
-bash install.sh --security     12 defensive security skills and 2 agents
-bash install.sh --research      5 general research skills and 1 agent
+bash install.sh --documents     9 professional document skills and 1 agent
+bash install.sh --dev          94 engineering skills and 33 agents
+bash install.sh --security     15 defensive security skills and 6 agents
+bash install.sh --research      6 general research skills and 4 agents
 bash install.sh --career        7 job search and application skills
 bash install.sh --opportunity   9 ideation, hackathon and business skills
+bash install.sh --media         7 video skills, project demos and presentations, and 2 agents
 bash install.sh --all          everything
 bash install.sh --shared        the 2 cross domain skills only
-bash install.sh --agents        the 27 agents only
+bash install.sh --agents        the 45 agents only
 bash install.sh --no-agents     skills without agents
 bash install.sh --remove        uninstall the scope instead of installing it
 ```
@@ -84,8 +88,11 @@ bash install.sh --dev --zip
 bash install.sh --writing --remove
 ```
 
-Two scopes carry agents of their own: `--dev` installs the 24-agent delivery
-team, `--security` installs `security-engineer` and `web-auditor`. No other
+Five scopes carry agents of their own: `--dev` installs the 33-agent delivery
+team, `--security` its 6 security agents, `--research` `researcher`,
+`data-collection-engineer`, `stack-watcher` and `vulnerability-watcher`,
+`--media` `video-producer` and `motion-designer`, and `--documents`
+`community-manager`. No other
 scope installs an agent unless `--agents` asks for the whole roster, and
 `--no-agents` suppresses them everywhere. The mapping lives in `install.sh`,
 in `agent_domains`, and `tests/validate-plugins.sh` check 4 verifies it per
@@ -123,16 +130,18 @@ bash install.sh --group devops-skills     operations only
 | `documentation` | 4 | documents |
 | `administrative` | 1 | documents |
 | `publishing` | 2 | documents |
-| `dev-skills` | 56 | engineering |
+| `communication` | 2 | documents |
+| `dev-skills` | 66 | engineering |
 | `delivery-skills` | 11 | engineering |
-| `devops-skills` | 16 | engineering |
+| `devops-skills` | 17 | engineering |
 | `secure-development` | 9 | security |
-| `security-assurance` | 3 | security |
+| `security-assurance` | 6 | security |
 | `research` | 5 | research |
 | `career` | 7 | career |
 | `ideation` | 3 | opportunity |
 | `hackathons` | 3 | opportunity |
 | `business` | 3 | opportunity |
+| `media` | 7 | media |
 | `shared` | 2 | shared |
 
 Everything combines, and the result is deduplicated:
@@ -189,6 +198,7 @@ security-core          security
 research-core          research
 career-core            career
 opportunity-core       opportunity
+video-core             media
 ```
 
 For those, copying the directory is equivalent:
@@ -338,15 +348,16 @@ counted in:
 | Scope | Skills | Agents |
 |---|---|---|
 | `--writing` | 44 | 0 |
-| `--documents` | 9 | 0 |
-| `--dev` | 85 | 25 |
-| `--security` | 18 | 2 |
-| `--research` | 7 | 1 |
+| `--documents` | 11 | 1 |
+| `--dev` | 96 | 33 |
+| `--security` | 21 | 6 |
+| `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
+| `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 167 | 27 |
-| `--agents` | 0 | 27 |
+| `--all` | 191 | 45 |
+| `--agents` | 0 | 45 |
 
 `~/.claude/skills` is shared. It holds every skill you have, not only this
 suite's: a skill installed from somewhere else sits beside them, and claude.ai

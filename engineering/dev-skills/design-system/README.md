@@ -10,9 +10,12 @@ path that ends.
 - Outputs: token set, component contracts, theme definition, usage
   documentation, adoption plan.
 - Depends on: engineering-core, ui-ux-engineering.
+- Upstream: brand-identity, whose signed tokens it receives.
 - Lateral: frontend-engineering, accessibility-testing, internationalization,
   dependency-selection.
 - Downstream: playwright-automation, technical-documentation, technical-debt.
+- Handoff to code: `resources/design-to-code-handoff.md`, from a validated
+  brief to a delivered site through a signed prototype, eight gated steps.
 
 Tokens carry the decisions and components consume them by semantic name, so a
 theme is one indirection away. A component that accepts arbitrary style
