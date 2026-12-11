@@ -38,13 +38,13 @@ bash install.sh
 ```
    1) Creative writing        42 skills   novels, poetry, screenplay, editing
    2) Professional documents   9 skills   guides, manuals, reports, letters, PDF
-   3) Software engineering    93 skills   plus 33 agents
+   3) Software engineering    94 skills   plus 33 agents
    4) Cybersecurity           15 skills   threat models, audits, hardening
    5) Research                 6 skills   sources, verification, synthesis
    6) Career                   7 skills   job search, CV, interviews
    7) Opportunity              9 skills   ideation, hackathons, business
    8) Media                    7 skills   project demo and presentation videos
-   9) Everything             190 skills   plus 45 agents
+   9) Everything             191 skills   plus 45 agents
   10) Individual skills, chosen by name
   11) One or more categories, for example genres only
 
@@ -63,7 +63,7 @@ everything.
 ```bash
 bash install.sh --writing      42 creative writing skills
 bash install.sh --documents     9 professional document skills and 1 agent
-bash install.sh --dev          93 engineering skills and 33 agents
+bash install.sh --dev          94 engineering skills and 33 agents
 bash install.sh --security     15 defensive security skills and 6 agents
 bash install.sh --research      6 general research skills and 4 agents
 bash install.sh --career        7 job search and application skills
@@ -131,7 +131,7 @@ bash install.sh --group devops-skills     operations only
 | `administrative` | 1 | documents |
 | `publishing` | 2 | documents |
 | `communication` | 2 | documents |
-| `dev-skills` | 65 | engineering |
+| `dev-skills` | 66 | engineering |
 | `delivery-skills` | 11 | engineering |
 | `devops-skills` | 17 | engineering |
 | `secure-development` | 9 | security |
@@ -349,14 +349,14 @@ counted in:
 |---|---|---|
 | `--writing` | 44 | 0 |
 | `--documents` | 11 | 1 |
-| `--dev` | 95 | 33 |
+| `--dev` | 96 | 33 |
 | `--security` | 21 | 6 |
 | `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 190 | 45 |
+| `--all` | 191 | 45 |
 | `--agents` | 0 | 45 |
 
 `~/.claude/skills` is shared. It holds every skill you have, not only this

@@ -1,6 +1,6 @@
 # dev-skills
 
-Senior full-stack engineering skill system. Sixty five skills that let an agent
+Senior full-stack engineering skill system. Sixty six skills that let an agent
 work on a production codebase the way an experienced engineer does: read
 before writing, verify before claiming, and finish the whole vertical slice
 rather than the part that demonstrates well.
@@ -65,6 +65,7 @@ no em dash.
 | `debugging` | root cause with a file, a line and a mechanism |
 | `testing-quality` | the right layer, ten mandatory cases, tests that can fail |
 | `living-docs` | architecture diagrams and known issues in the repository, checked against the code |
+| `schema-evolution` | the schema as a draft before production, expand and contract after, a ledger and its check |
 | `test-integrity` | tests from the criteria, red run kept, mutation survivors, a tamper check of the diff |
 | `playwright-automation` | browser journeys, responsive and keyboard proof |
 | `performance-engineering` | measure, fix the dominant cost, prove the delta |
