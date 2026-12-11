@@ -449,8 +449,8 @@ price table is read or kept.
   models (#126), and the comparison of the installation with the repository.
 - [x] **2. Token accounting** (M). In tokens by period, every breakdown summing
   to the totals (#135).
-- [ ] **3. Advisor** (M). Findings with the tokens at stake and the action;
-  the score removed.
+- [x] **3. Advisor** (M). Findings with the tokens at stake, their measure
+  and basis, and the action; the score removed (#143).
 - [ ] **4. The new page** (L). The four screens, sources and privacy, the
   terminal report, and an inventory of every installed skill and agent, its
   location and what it does, compared with the repository.
@@ -481,7 +481,7 @@ same, ours replaces Forge's at that point.
   diagram per package and a sequence diagram per key flow, updated in the
   change that alters the code, and a script that fails when a diagram names
   what the code no longer has; a structured known issues register.
-- [ ] **`schema-evolution` skill** (M). The schema as a draft revised after
+- [x] **`schema-evolution` skill** (M). 3.53.0 (#142); challenged and fixed (#144). The schema as a draft revised after
   each feature before production, expand and contract only after, and a
   schema ledger either way; it hands to `database-operations` in production.
 - [ ] **`session-learning`, in the Control Center** (M). Incidents read from
