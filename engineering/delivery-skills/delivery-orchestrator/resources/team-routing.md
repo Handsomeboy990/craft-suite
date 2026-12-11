@@ -67,11 +67,12 @@ Ten teams plus the independent gates. Thirty-seven agents in all.
 | `ui-ux-engineer` | any visual or interaction work, before and after the build | `frontend-engineer` |
 | `design-verification` | after a UI is built, before a public page ships | `ui-ux-engineer`, `frontend-engineer`, `compliance-verifier` |
 
-### Quality team, lead `qa-engineer`, two agents
+### Quality team, lead `qa-engineer`, three agents
 
 | Agent | Brought in when | Hands to |
 |---|---|---|
 | `qa-engineer` | lead: any behaviour change, any release, any QA campaign | the implementer with findings, `release-engineer` when the gate passes |
+| `test-author` | a behaviour change, before its implementation, so the tests are not written by the code's author | the implementer with the red run, `qa-engineer` with the read log |
 | `playwright-engineer` | a browser surface exists and tooling exists or is justified | `qa-engineer`, `release-engineer`, `frontend-engineer` for an accessibility defect |
 
 ### Security team, lead `security-engineer`, six agents

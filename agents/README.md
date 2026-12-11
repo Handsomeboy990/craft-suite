@@ -1,6 +1,6 @@
 # agents
 
-Forty-four specialised agent definitions for an agent runtime that supports
+Forty-five specialised agent definitions for an agent runtime that supports
 subagents, such as Claude Code.
 
 An agent here is a role with a narrow responsibility. It is thin by design:
@@ -19,7 +19,7 @@ Agent   who owns this piece of work, what they may touch, what they hand on
 Duplicating a skill's content into an agent produces two documents that drift.
 Every agent below references the skills it uses and never restates them.
 
-## The forty-four
+## The forty-five
 
 | Agent | Owns | Primary skills |
 |---|---|---|
@@ -44,6 +44,7 @@ Every agent below references the skills it uses and never restates them.
 | `web-auditor` | audits a live site from its URL, passive anywhere and active on authorization | website-audit, playwright-automation |
 | `reverse-engineer` | how an owned or authorized compiled or obfuscated artifact behaves, with evidence and limits | reverse-engineering, security-core |
 | `qa-engineer` | test strategy and quality gates | testing-quality, code-review-protocol |
+| `test-author` | a change's tests from its criteria, without reading the implementation | test-integrity, testing-quality |
 | `playwright-engineer` | browser verification | playwright-automation |
 | `ui-ux-engineer` | rendered experience and accessibility | ui-ux-engineering |
 | `design-verification` | design drift and generic-defaults, verified against intent | design-authenticity, ui-ux-engineering |
@@ -111,6 +112,8 @@ frontend-engineer      -> qa-engineer, ui-ux-engineer, code review
 site-template-engineer -> ui-ux-engineer for the rendered result, qa-engineer
                           for the gate
 backend-engineer       -> security-engineer, qa-engineer, code review
+test-author            -> qa-engineer, who checks its read log against the
+                          change; the implementer never edits its tests to pass
 llm-engineer           -> security-engineer before exposure, qa-engineer for the
                           evaluation and fixture review, backend-engineer
 database-engineer      -> backend-engineer, performance-engineer,
