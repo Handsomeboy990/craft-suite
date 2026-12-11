@@ -89,10 +89,11 @@ bash install.sh --dev --zip
 bash install.sh --writing --remove
 ```
 
-Quatre portées portent leurs propres agents : `--dev` installe l'équipe de
-livraison de 30 agents, `--security` ses 3 agents de sécurité, `--research`
-`researcher` et `data-collection-engineer`, et `--documents`
-`community-manager`. Aucune autre portée n'installe d'agent, sauf si `--agents`
+Cinq portées portent leurs propres agents : `--dev` installe l'équipe de
+livraison de 32 agents, `--security` ses 6 agents de sécurité, `--research`
+`researcher`, `data-collection-engineer`, `stack-watcher` et
+`vulnerability-watcher`, `--media` `video-producer` et `motion-designer`, et
+`--documents` `community-manager`. Aucune autre portée n'installe d'agent, sauf si `--agents`
 demande l'effectif complet, et `--no-agents` les supprime partout. La
 correspondance vit dans `install.sh`, dans `agent_domains`, et le contrôle 4 de
 `tests/validate-plugins.sh` la vérifie domaine par domaine.

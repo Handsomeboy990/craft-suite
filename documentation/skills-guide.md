@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 183 skills. One line each: what it does, and when to open it.
+Directory of the 188 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -19,6 +19,11 @@ contracts.
 | Someone asked whether it is accessible | `accessibility-testing` |
 | I have an accessibility audit full of findings to fix | `accessibility-remediation` |
 | I am authorised to test the security of a running system | `security-testing` |
+| I must map what an authorised target exposes before testing it | `reconnaissance` |
+| I must run a scanner or an exploit tool inside a written scope | `offensive-tooling` |
+| I must understand a binary or a bundle whose source I do not have | `reverse-engineering` |
+| I want a result or a decision attacked before I rely on it | `adversarial-review` |
+| I want to know when my stack releases, breaks or is vulnerable | `tech-watch` |
 | Users are hammering my login or my forms | `rate-limiting` |
 | I need HTTPS, or a certificate is about to expire | `tls-certificates` |
 | I am building an admin panel or back-office | `admin-console` |
@@ -174,9 +179,9 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 90 skills
+## engineering, 91 skills
 
-### dev-skills, 62
+### dev-skills, 63
 
 | Skill | What it does |
 |---|---|
@@ -205,6 +210,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `playwright-automation` | browser verification of real journeys |
 | `performance-engineering` | baseline, bottleneck, targeted fix, proven delta |
 | `code-review-protocol` | senior review that finds defects and fixes them |
+| `adversarial-review` | a challenger attacks a result or a decision until it is defended with evidence or conceded |
 | `technical-documentation` | documentation living in the codebase |
 | `project-continuity` | leaves the project resumable by someone else |
 | `git-workflow` | identity, atomic commits, delegation boundaries, pull requests |
@@ -283,10 +289,11 @@ Depend on nothing. Callable from any tree, usable alone.
 
 ### agents, 44
 
-Core, eleven: `delivery-orchestrator`, `principal-engineer`,
+Core, thirteen: `delivery-orchestrator`, `principal-engineer`,
 `requirements-analyst`, `compliance-verifier`, `source-of-truth`, `checkup`,
 `final-verifier`, `pr-author`, `pr-reviewer`, `delivery-manager`,
-`codebase-cartographer`.
+`codebase-cartographer`, and the two standing challengers, `devils-advocate`
+for results and claims and `decision-challenger` for decisions and verdicts.
 
 Development, seven: `software-architect`, `frontend-engineer`,
 `backend-engineer`, `database-engineer`, `performance-engineer`,
@@ -295,7 +302,10 @@ Development, seven: `software-architect`, `frontend-engineer`,
 Design, four: `ui-ux-engineer`, `design-research`, `design-verification`,
 `design-director`.
 
-Security, three: `security-engineer`, `web-auditor`, `penetration-tester`.
+Security, six: `security-engineer`, `web-auditor`, `penetration-tester`,
+`reverse-engineer`, and the authorized pentest pair, `pentest-attacker` and
+`pentest-verifier`, in which no proof is reported before the verifier has
+reproduced it.
 
 Testing, two: `qa-engineer`, `playwright-engineer`.
 
@@ -304,7 +314,9 @@ DevOps, four: `devops-engineer`, `release-engineer`, `incident-responder`,
 
 Documentation, one: `documentation-engineer`.
 
-Research, two: `researcher`, `data-collection-engineer`.
+Research, four: `researcher`, `data-collection-engineer`, and the two
+watchers, `stack-watcher` for releases and breaking changes and
+`vulnerability-watcher` for advisories on the versions actually run.
 
 Communication, one: `community-manager`, owner of `editorial-line` and
 `social-content`; it drafts and never publishes.
@@ -316,7 +328,7 @@ animated layer.
 Public contracts in `agents.md`. An agent is a role: it names the skills it
 uses and restates none of them.
 
-## security, 12 skills
+## security, 15 skills
 
 ### secure-development, 9
 
@@ -338,17 +350,25 @@ uses and restates none of them.
 - `rate-limiting`: a limit per endpoint by the cost of abuse, keyed unforgeably
   by IP or user, over the real control not instead of it.
 
-### security-assurance, 3
+### security-assurance, 6
 
 - `vulnerability-assessment`: a non-intrusive sweep of an owned system, ranked
   findings, a remediation plan.
 - `authorized-pentesting`: active exploitation to prove impact, strictly inside
-  written authorization. The one gated offensive skill.
+  written authorization. With `offensive-tooling`, one of the two skills that
+  cross into offensive technique.
 - `website-audit`: a URL-driven audit across front, back, security,
   performance, accessibility and design. Passive on any URL, active only on an
   owned or authorized target, human in the loop for registration.
+- `reconnaissance`: the attack surface of an owned or authorized target, passive
+  first, provenance on every item; active enumeration only in a written scope.
+- `offensive-tooling`: offensive tools run in scope with safe defaults, every
+  invocation logged with its authorizer, an out-of-scope request refused.
+- `reverse-engineering`: how an owned or authorized compiled or obfuscated
+  artifact behaves, analysed locally, every conclusion with its evidence and
+  limit, no protection defeated.
 
-## research, 5 skills
+## research, 6 skills
 
 - `research-core`: constitution. Question before search, source hierarchy, the
   consulted-only citation rule, fact versus inference versus opinion. Depends on
@@ -357,6 +377,8 @@ uses and restates none of them.
 - `source-verification`: trace a claim to origin, test it, catch circular citation.
 - `competitive-analysis`: axes from the decision, evidence matrix, trade-offs.
 - `synthesis-reporting`: conclusion first, confidence per finding, gaps named.
+- `tech-watch`: the releases, breaking changes and advisories that touch the
+  versions a project actually runs, from project start and on a rhythm.
 
 ## career, 7 skills
 

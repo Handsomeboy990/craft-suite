@@ -34,7 +34,7 @@ the optional Control Center and the report also want `python3`.
 git clone https://github.com/Handsomeboy990/craft-suite.git
 cd craft-suite
 bash install.sh              # a menu, pick the trees you want
-bash install.sh --all        # or take all 183 and the 37 agents
+bash install.sh --all        # or take all 188 and the 44 agents
 bash install.sh --configure
 ```
 
@@ -69,10 +69,12 @@ Each plugin is self contained, which is why the second column is larger. The
 security bundle is the one that currently reaches into another tree: its
 `vulnerability-assessment` declares `security-audit`, which lives in the
 engineering tree, so the bundle carries that skill and the three it depends on
-in turn. The engineering plugin ships 30 of the 37 agents; `web-auditor` is a
-security tool with no role in the delivery sequence and ships with
-`craft-security` instead, and `researcher` is a research tool with no role in
-the delivery sequence either, and ships with `craft-research` instead.
+in turn. The engineering plugin ships 32 of the 44 agents. The security tools
+with no role in the delivery sequence, `web-auditor`, `penetration-tester`,
+`reverse-engineer` and the `pentest-attacker` and `pentest-verifier` pair, ship
+with `craft-security`, alongside `security-engineer`, which both plugins carry.
+The research tools, `researcher`, `data-collection-engineer`, `stack-watcher`
+and `vulnerability-watcher`, ship with `craft-research`.
 `community-manager` owns the two communication skills of the documents tree
 and ships with `craft-documents`.
 
@@ -121,9 +123,11 @@ emoji, no em dash. Both are enforced by `tests/validate-rules.sh` in CI.
 | Installation options in detail | [documentation/installation.md](documentation/installation.md) |
 | Configuration reference | [documentation/configuration.md](documentation/configuration.md) |
 | Plugins, and how the bundles are built | [documentation/plugins.md](documentation/plugins.md) |
-| The 37 agents | [documentation/agents.md](documentation/agents.md) |
+| The 44 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture of the repository | [documentation/architecture.md](documentation/architecture.md) |
-| Local usage dashboard | [control-center/README.md](control-center/README.md) |
+| Local usage dashboard, in tokens | [control-center/README.md](control-center/README.md) |
+| What comes next | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Where the work stands | [CONTINUITY.md](CONTINUITY.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | History | [CHANGELOG.md](CHANGELOG.md) |
 

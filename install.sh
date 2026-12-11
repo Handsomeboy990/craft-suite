@@ -8,18 +8,18 @@
 #   bash install.sh                ask what to install
 #   bash install.sh --writing      creative writing, 42 skills
 #   bash install.sh --documents    professional documents, 9 skills and 1 agent
-#   bash install.sh --dev          software engineering, its skills and 30 agents
-#   bash install.sh --security     defensive security, 12 skills and 3 agents
+#   bash install.sh --dev          software engineering, its skills and 32 agents
+#   bash install.sh --security     defensive security, 15 skills and 6 agents
 #   bash install.sh --research     general research, 6 skills and 4 agents
 #   bash install.sh --career       job search and applications, 7 skills
 #   bash install.sh --opportunity  ideation, hackathons, business, 9 skills
 #   bash install.sh --media        project demo and presentation videos, 7 skills and 2 agents
 #   bash install.sh --shared       the 2 cross domain skills only
-#   bash install.sh --all          everything, all skills and 37 agents
+#   bash install.sh --all          everything, all skills and 44 agents
 #   bash install.sh --group a,b    only these categories
 #   bash install.sh --skill a,b    only these skills, with their dependencies
 #   bash install.sh --list         print every installable skill and exit
-#   bash install.sh --agents       the 37 agents only
+#   bash install.sh --agents       the 44 agents only
 #   bash install.sh --no-agents    skills without agents
 #   bash install.sh --configure    ask for the user specific values only
 #   bash install.sh --control-center   start the local Control Center and exit
@@ -476,6 +476,30 @@ count_in() {
   printf '%s' "$total"
 }
 
+# How many agents a domain carries, or the whole roster with "all", read from
+# the agents directory and agent_domains() so the menu cannot drift from them.
+count_agents_in() {
+  local agent name domain total=0
+  for agent in "$ROOT/agents"/*/*.md; do
+    [ -f "$agent" ] || continue
+    name="$(basename "$agent" .md)"
+    case "$name" in
+      README|handoff-protocol) continue ;;
+    esac
+    if [ "$1" = "all" ]; then
+      total=$((total + 1))
+      continue
+    fi
+    for domain in $(agent_domains "$name"); do
+      if [ "$domain" = "$1" ]; then
+        total=$((total + 1))
+        break
+      fi
+    done
+  done
+  printf '%s' "$total"
+}
+
 # ---------------------------------------------------------------------------
 # Choosing what to install
 # ---------------------------------------------------------------------------
@@ -551,13 +575,13 @@ interactive_select() {
     printf 'Nothing is installed until you choose. Pick what you actually do.\n\n'
     printf '   1) Creative writing        %2s skills   novels, poetry, screenplay, editing\n' "$writing"
     printf '   2) Professional documents  %2s skills   guides, manuals, reports, letters, PDF\n' "$documents"
-    printf '   3) Software engineering    %2s skills   plus 30 agents\n' "$engineering"
+    printf '   3) Software engineering    %2s skills   plus %s agents\n' "$engineering" "$(count_agents_in engineering)"
     printf '   4) Cybersecurity           %2s skills   threat models, audits, hardening\n' "$security"
     printf '   5) Research                %2s skills   sources, verification, synthesis\n' "$research"
     printf '   6) Career                  %2s skills   job search, CV, interviews\n' "$career"
     printf '   7) Opportunity             %2s skills   ideation, hackathons, business\n' "$opportunity"
     printf '   8) Media                   %2s skills   project demo and presentation videos\n' "$media"
-    printf '   9) Everything             %3s skills   plus 37 agents\n' "$total"
+    printf '   9) Everything             %3s skills   plus %s agents\n' "$total" "$(count_agents_in all)"
     printf '  10) Individual skills, chosen by name\n'
     printf '  11) One or more categories, for example genres only\n\n'
     printf 'Every choice also installs the 2 cross domain skills, self-critique and\n'

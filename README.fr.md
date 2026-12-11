@@ -36,7 +36,7 @@ en plus `python3`.
 git clone https://github.com/Handsomeboy990/craft-suite.git
 cd craft-suite
 bash install.sh              # un menu, choisissez vos arbres
-bash install.sh --all        # ou prenez les 183 et les 37 agents
+bash install.sh --all        # ou prenez les 188 et les 44 agents
 bash install.sh --configure
 ```
 
@@ -71,10 +71,13 @@ Chaque plugin est autonome, et c'est pourquoi la seconde colonne est plus
 grande. Le bundle security est le seul qui va aujourd'hui chercher dans un autre
 arbre : son `vulnerability-assessment` déclare `security-audit`, qui vit dans
 l'arbre engineering, donc le bundle emporte ce skill et les trois dont il dépend
-à son tour. Le plugin engineering embarque 30 des 37 agents ; `web-auditor` est
-un outil de sécurité sans rôle dans la séquence de livraison et part avec
-`craft-security`, et `researcher` est un outil de recherche sans rôle dans la
-séquence de livraison non plus, et part avec `craft-research`.
+à son tour. Le plugin engineering embarque 32 des 44 agents. Les outils de
+sécurité sans rôle dans la séquence de livraison, `web-auditor`,
+`penetration-tester`, `reverse-engineer` et la paire `pentest-attacker` et
+`pentest-verifier`, partent avec `craft-security`, aux côtés de
+`security-engineer`, que les deux plugins emportent. Les outils de recherche,
+`researcher`, `data-collection-engineer`, `stack-watcher` et
+`vulnerability-watcher`, partent avec `craft-research`.
 `community-manager` porte les deux skills de communication de l'arbre documents
 et part avec `craft-documents`.
 
@@ -124,9 +127,11 @@ emoji, aucun tiret cadratin. Les deux sont vérifiées par
 | Options d'installation en détail | [documentation/installation.fr.md](documentation/installation.fr.md) |
 | Référence de configuration | [documentation/configuration.fr.md](documentation/configuration.fr.md) |
 | Plugins, et comment les bundles sont générés | [documentation/plugins.md](documentation/plugins.md) |
-| Les 37 agents | [documentation/agents.md](documentation/agents.md) |
+| Les 44 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture du dépôt | [documentation/architecture.md](documentation/architecture.md) |
-| Tableau de bord local d'utilisation | [control-center/README.md](control-center/README.md) |
+| Tableau de bord local d'utilisation, en tokens | [control-center/README.md](control-center/README.md) |
+| La suite du travail | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Où en est le travail | [CONTINUITY.md](CONTINUITY.md) |
 | Contribuer | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Historique | [CHANGELOG.md](CHANGELOG.md) |
 

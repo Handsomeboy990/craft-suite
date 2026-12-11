@@ -88,9 +88,11 @@ bash install.sh --dev --zip
 bash install.sh --writing --remove
 ```
 
-Four scopes carry agents of their own: `--dev` installs the 30-agent delivery
-team, `--security` its 3 security agents, `--research` `researcher` and
-`data-collection-engineer`, and `--documents` `community-manager`. No other
+Five scopes carry agents of their own: `--dev` installs the 32-agent delivery
+team, `--security` its 6 security agents, `--research` `researcher`,
+`data-collection-engineer`, `stack-watcher` and `vulnerability-watcher`,
+`--media` `video-producer` and `motion-designer`, and `--documents`
+`community-manager`. No other
 scope installs an agent unless `--agents` asks for the whole roster, and
 `--no-agents` suppresses them everywhere. The mapping lives in `install.sh`,
 in `agent_domains`, and `tests/validate-plugins.sh` check 4 verifies it per
