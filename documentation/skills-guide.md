@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 188 skills. One line each: what it does, and when to open it.
+Directory of the 189 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -16,6 +16,7 @@ contracts.
 | I need to know what to re-run after a fix | `regression-testing` |
 | The API works and I do not trust it | `api-testing` |
 | I want the defects tests do not find | `exploratory-testing`, `bug-hunting` |
+| My suite is green and I do not trust it | `test-integrity` |
 | Someone asked whether it is accessible | `accessibility-testing` |
 | I have an accessibility audit full of findings to fix | `accessibility-remediation` |
 | I am authorised to test the security of a running system | `security-testing` |
@@ -179,9 +180,9 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 91 skills
+## engineering, 92 skills
 
-### dev-skills, 63
+### dev-skills, 64
 
 | Skill | What it does |
 |---|---|
@@ -207,6 +208,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `security-audit` | twenty four point sweep of the real implementation |
 | `debugging` | reproduction, evidence, root cause, verified fix |
 | `testing-quality` | the right test layer, tests that can actually fail |
+| `test-integrity` | tests from the criteria, red run kept, mutation survivors, a tamper check of the diff |
 | `playwright-automation` | browser verification of real journeys |
 | `performance-engineering` | baseline, bottleneck, targeted fix, proven delta |
 | `code-review-protocol` | senior review that finds defects and fixes them |
