@@ -73,6 +73,26 @@ Session sizes use work tokens, which is fresh input plus output. The
 skill-invocation counts are explicit `Skill`-tool calls only; a skill used
 implicitly is not counted, and the page says so rather than guessing.
 
+## Token accounting
+
+Consumption is counted in tokens and never in a currency: no price table is
+read or kept. The reader adds an `accounting` block to the data it serves, one
+entry per period the interface offers: the last 7, 30 and 90 days, and all
+recorded time. Each entry gives the four token kinds and the work tokens in
+total, by project, by model, by agent (the main session is the agent `null`)
+and by day, each with its share of the work; the subagents' share; and the
+heaviest sessions that ended in the period.
+
+Work tokens, fresh input plus output, are the measure every share and ranking
+uses. Cache writes and reads are reported beside them, never added in, so a
+long session is not ranked first merely for rereading its own cache. Every
+group sums to the period's totals by construction. A record with no date
+cannot be placed in a period: it counts in all time only, and the number of
+such messages is reported.
+
+The terminal report, `python3 control-center/reader.py --report`, prints the
+last 30 days of it.
+
 ## The Token Optimization Advisor
 
 The Optimization tab analyses your real session evidence and surfaces concrete,

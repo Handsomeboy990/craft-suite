@@ -33,24 +33,22 @@ state shown as empty rather than as zero, English and French, light and dark.
 
 | Decision | The question the screen answers | Evidence it uses |
 |---|---|---|
-| Reduce consumption | where do tokens and money go, and which repeated waste is worth fixing first | usage per session, project, model and day; the advisor's findings ranked by tokens or cost at stake, each with its action |
+| Reduce consumption | where do tokens go, and which repeated waste is worth fixing first | usage per session, project, model and day; the advisor's findings ranked by tokens at stake, each with its action |
 | Choose models | which model really served each session and each agent, and did each dispatch follow the tier rule of `model-routing` | the model recorded in each subagent's own transcript; the agent's tier rule from `agent-tiers.md` |
 | Clean the suite | which skills and agents are used, which never are, and how the installation differs from the repository | invocations and dispatches from the transcripts; the installed directories; the repository's own trees when it is found |
-| Follow projects | which projects are active, how much work and cost each takes, and when each was last worked on | the transcripts' working directory and timestamps |
+| Follow projects | which projects are active, how many tokens each takes, and when each was last worked on | the transcripts' working directory and timestamps |
 
 A screen that serves none of these is cut. Every figure states its source on
 hover or in a note; every recommendation states the evidence and the expected
 saving where one can be computed.
 
-## Cost
+## Measure
 
-Shown in tokens and in US dollars side by side. The price per model and per
-token kind (input, cache write, cache read, output) is read from a `pricing`
-section of the suite configuration, each entry with its source and the date it
-was read. It is pre-filled from the provider's official pricing page, consulted
-on the day of implementation. A model with no configured price shows tokens
-only and says the price is missing; no cost is ever estimated without a
-configured price.
+Tokens only. Amended by the owner on 2026-12-11: the dollar figures this brief
+first asked for, priced from a table in the configuration, are dropped. Every
+figure is a token count, the four kinds kept apart, and shares and rankings
+use work tokens, fresh input plus output, with cache reads shown beside them.
+The detail is section 2.3 of the specification.
 
 ## Design
 
@@ -68,9 +66,9 @@ real browser at 1440 and 1024 pixels.
 - `reader.py` extended: the real model of every subagent, per-model and
   per-token-kind usage, skill and agent usage against what is installed, the
   repository's trees when found.
-- `advisor.py` reworked: findings ranked by tokens and cost at stake, each with
+- `advisor.py` reworked: findings ranked by tokens at stake, each with
   its action; the single 0 to 100 score removed.
-- A `pricing` configuration section, documented in `config/README.md`.
+- Token accounting by period, documented in `control-center/README.md`.
 - Tests for every new reading and every new finding; the existing suites still
   pass.
 - `documentation/control-center.md` and its French twin updated, and a short
@@ -82,8 +80,8 @@ real browser at 1440 and 1024 pixels.
   local data, verified against the transcripts on this machine.
 - No agent dispatch is shown as "default" when its subagent transcript records
   the model.
-- Costs appear only for models with a configured price, with the price's
-  source and date visible.
+- No currency appears anywhere: every figure is a token count, and the
+  measure behind each share is named on screen.
 - All test suites pass, including the new ones, and the six repository
   scripts pass.
 - A browser pass at 1440 and 1024 pixels, light and dark, shows no console
