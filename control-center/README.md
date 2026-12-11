@@ -93,6 +93,23 @@ such messages is reported.
 The terminal report, `python3 control-center/reader.py --report`, prints the
 last 30 days of it.
 
+## Inventory and tier conformance
+
+The reader lists every installed skill and agent with its path, its
+description, its use and last use, and where it comes from: a copy of the
+repository, a link to the repository, or a link to somewhere else, named. Each
+is compared with the repository byte for byte, `current` or `differs`, and
+what the repository has that this machine lacks is listed. A skill linked from
+another tool's copy of this suite shows as such, with its own content.
+
+Tier conformance reads `model-routing`'s `agent-tiers.md`. An agent whose rule
+is a floor, `independent-verifier-floor` or `security-driving-signal` on every
+dispatch, must run on the strongest tier, resolved by the configuration's
+`model_routing.strongest` or the documented default mapping; each dispatch is
+judged on the model most of its messages used. A rule that depends on the
+slice, `table`, `lead` or conditional, is shown and never judged, because
+transcripts do not carry the slice's classification.
+
 ## The Token Optimization Advisor
 
 The Optimization tab analyses your real session evidence and surfaces concrete,

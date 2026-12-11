@@ -544,8 +544,13 @@ def read_transcripts():
         with fh:
             entry = agent_usage.setdefault(agent, {
                 "transcripts": 0, "messages": 0, "kinds": [0, 0, 0, 0],
-                "models": Counter(), "requested": Counter(), "last": None})
+                "models": Counter(), "requested": Counter(), "last": None,
+                "dispatch_models": Counter()})
             entry["transcripts"] += 1
+            # The model this dispatch ran on: the one most of its messages
+            # name. One dispatch, one model, so tier conformance can be judged
+            # per dispatch rather than per message.
+            t_models = Counter()
             if requested:
                 entry["requested"][requested] += 1
             for line in fh:
@@ -585,6 +590,7 @@ def read_transcripts():
                 if model:
                     models[model] += 1
                     entry["models"][model] += 1
+                    t_models[model] += 1
                 for i, value in enumerate((ti, cc, cr, to)):
                     entry["kinds"][i] += value
                 entry["messages"] += 1
@@ -608,6 +614,7 @@ def read_transcripts():
                 else:
                     orphan_agent_messages += 1
                     add_usage(day, None, model, agent, (ti, cc, cr, to))
+            entry["dispatch_models"][t_models.most_common(1)[0][0] if t_models else None] += 1
 
     # Shape sessions for output, newest first by last activity. The evidence
     # block carries only real counts; the advisor turns them into findings.
@@ -782,6 +789,7 @@ def read_transcripts():
             "cache_read": e["kinds"][2], "output": e["kinds"][3],
             "models": e["models"].most_common(),
             "requested": e["requested"].most_common(),
+            "dispatch_models": [[m, c] for m, c in e["dispatch_models"].most_common()],
             "last": e["last"].isoformat() if e["last"] else None,
         })
     agents_out.sort(key=lambda a: a["output"], reverse=True)
@@ -870,20 +878,165 @@ def read_installed():
                     "description": desc,
                     "depends_on": depends_on,
                     "outputs": outputs,
+                    "path": d,
+                    "link": os.path.realpath(d) if os.path.islink(d) else None,
                 })
     agents = []
+    agent_details = []
     if os.path.isdir(AGENTS_DIR):
         for name in sorted(os.listdir(AGENTS_DIR)):
             if name.endswith(".md") and name != "README.md":
                 agents.append(name[:-3])
+                path = os.path.join(AGENTS_DIR, name)
+                agent_details.append({
+                    "name": name[:-3],
+                    "description": _front_field(path, "description"),
+                    "path": path,
+                    "link": os.path.realpath(path) if os.path.islink(path) else None,
+                })
     return {
         "skills_dir": SKILLS_DIR,
         "agents_dir": AGENTS_DIR,
         "skills": skills,
         "skill_count": len(skills),
         "agents": agents,
+        "agent_details": agent_details,
         "agent_count": len(agents),
     }
+
+
+def _front_field(path, field):
+    """One field of a Markdown file's front matter, or an empty string."""
+    try:
+        with open(path, "r", errors="replace") as fh:
+            if fh.readline().strip() != "---":
+                return ""
+            for ln in fh:
+                if ln.strip() == "---":
+                    break
+                if ln.startswith(field + ":"):
+                    return ln.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return ""
+
+
+TIERS_FILE = os.path.join("engineering", "dev-skills", "model-routing", "resources", "agent-tiers.md")
+DEFAULT_MAPPING = {"fast": "haiku", "balanced": "sonnet", "strongest": "opus"}
+FLOOR_RULES = ("independent-verifier-floor", "security-driving-signal")
+
+
+def read_tier_rules(repo_dir):
+    """{agent: (kind, rule text)} from agent-tiers.md, the repository's copy
+    when it is found, otherwise the installed one. kind is floor, lead, table
+    or conditional; only floor is checkable against a dispatch's model."""
+    candidates = [os.path.join(repo_dir, TIERS_FILE)] if repo_dir else []
+    candidates.append(os.path.join(SKILLS_DIR, "model-routing", "resources", "agent-tiers.md"))
+    path = next((c for c in candidates if os.path.isfile(c)), None)
+    if path is None:
+        return {}, None
+    rules = {}
+    with open(path, "r", errors="replace") as fh:
+        for ln in fh:
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) < 2 or not cells[0].startswith("`"):
+                continue
+            agent, rule = cells[0].strip("`"), cells[1]
+            first = rule.split(",")[0].split(";")[0].strip().strip("`").strip()
+            if first in FLOOR_RULES and " when " not in rule.split(";")[0]:
+                kind = "floor"
+            elif rule.startswith("lead") or rule.startswith("not routed"):
+                kind = "lead"
+            elif ";" in rule:
+                kind = "conditional"
+            else:
+                kind = "table"
+            rules[agent] = (kind, rule)
+    return rules, path
+
+
+def tier_conformance(agent_usage, rules, config_fields=None):
+    """Per agent: dispatches, the real models, and for a floor rule how many
+    ran below the strongest tier. A rule that depends on the slice is shown,
+    never judged, because transcripts do not carry the slice's classification."""
+    routing = ((config_fields or {}).get("model_routing") or {}) if isinstance(config_fields, dict) else {}
+    strongest = (routing.get("strongest") if isinstance(routing, dict) else None) or DEFAULT_MAPPING["strongest"]
+    source = "configuration" if isinstance(routing, dict) and routing.get("strongest") else "default mapping"
+    out = []
+    for a in agent_usage:
+        kind, rule = rules.get(a["agent"], ("unknown", ""))
+        models = a.get("dispatch_models") or []
+        total = sum(c for _, c in models)
+        row = {"agent": a["agent"], "kind": kind, "rule": rule, "dispatches": total, "models": models,
+               "checkable": kind == "floor"}
+        if kind == "floor":
+            row["expected"] = strongest
+            row["below_floor"] = sum(c for m, c in models if not m or strongest.lower() not in str(m).lower())
+        out.append(row)
+    out.sort(key=lambda r: (not r["checkable"], -(r.get("below_floor") or 0), -r["dispatches"], r["agent"]))
+    return {"strongest": strongest, "strongest_source": source, "agents": out,
+            "checkable_dispatches": sum(r["dispatches"] for r in out if r["checkable"]),
+            "below_floor": sum(r.get("below_floor", 0) for r in out),
+            "not_checkable_dispatches": sum(r["dispatches"] for r in out if not r["checkable"])}
+
+
+def inventory(installed, repository, usage):
+    """Every installed skill and agent: where it lives, where it comes from,
+    what it does, and its use; plus what the repository has that is not
+    installed. A link names its target, so a skill installed from another tool
+    is visible as such."""
+    repo_skills = {s["name"]: s for s in (repository or {}).get("skills", [])}
+    repo_agents = set((repository or {}).get("agents", []))
+    repo_path = (repository or {}).get("path") or ""
+
+    def same(a, b):
+        """current when the installed file is the repository's, byte for byte;
+        differs when it is not; None when there is nothing to compare."""
+        try:
+            with open(a, "rb") as fa, open(b, "rb") as fb:
+                return "current" if fa.read() == fb.read() else "differs"
+        except (OSError, TypeError):
+            return None
+
+    def agent_file(name):
+        found = glob.glob(os.path.join(repo_path, "agents", "*", name + ".md")) if repo_path else []
+        return found[0] if found else None
+    used = dict(usage.get("skills") or [])
+    last_used = usage.get("skill_last_used") or {}
+    dispatched = dict((usage.get("agent_dispatches") or {}).get("by_agent") or [])
+    last_dispatched = usage.get("agent_last_dispatched") or {}
+
+    def origin(item, in_repo):
+        link = item.get("link")
+        if link and repo_path and link.startswith(repo_path.rstrip("/") + "/"):
+            return "repository, linked"
+        if link:
+            return "linked from " + os.path.dirname(os.path.dirname(link)) if "/skills/" in link else "linked from " + os.path.dirname(link)
+        return "repository copy" if in_repo else "not in the repository"
+
+    skills = [{
+        "kind": "skill", "name": s["name"], "category": s.get("category"), "version": s.get("version"),
+        "description": s.get("description"), "path": s.get("path"), "link": s.get("link"),
+        "origin": origin(s, s["name"] in repo_skills), "tree": (repo_skills.get(s["name"]) or {}).get("tree"),
+        "state": same(os.path.join(s.get("path") or "", "SKILL.md"),
+                      os.path.join((repo_skills.get(s["name"]) or {}).get("dir") or "", "SKILL.md"))
+        if s["name"] in repo_skills else None,
+        "uses": used.get(s["name"], 0), "last_used": last_used.get(s["name"]),
+    } for s in installed.get("skills", [])]
+    agents = [{
+        "kind": "agent", "name": a["name"], "description": a.get("description"), "path": a.get("path"),
+        "link": a.get("link"), "origin": origin(a, a["name"] in repo_agents),
+        "state": same(a.get("path"), agent_file(a["name"])) if a["name"] in repo_agents else None,
+        "uses": dispatched.get(a["name"], 0), "last_used": last_dispatched.get(a["name"]),
+    } for a in installed.get("agent_details", [])]
+    have_s = {s["name"] for s in skills}
+    have_a = {a["name"] for a in agents}
+    missing = ([{"kind": "skill", "name": n, "tree": repo_skills[n].get("tree")} for n in sorted(set(repo_skills) - have_s)]
+               + [{"kind": "agent", "name": n} for n in sorted(repo_agents - have_a)])
+    items = skills + agents
+    return {"items": items, "missing": missing,
+            "installed_skills": len(skills), "installed_agents": len(agents),
+            "differs": sum(1 for i in items if i.get("state") == "differs")}
 
 
 def read_config():
@@ -946,7 +1099,8 @@ def read_repository():
                        if d not in ("plugins", "node_modules", ".git", ".next", "dist")]
         if "SKILL.md" in filenames:
             rel = os.path.relpath(dirpath, root)
-            skills.append({"name": os.path.basename(dirpath), "tree": rel.split(os.sep)[0]})
+            skills.append({"name": os.path.basename(dirpath), "tree": rel.split(os.sep)[0],
+                           "dir": dirpath})
     agents = sorted(
         os.path.basename(p)[:-3]
         for p in glob.glob(os.path.join(root, "agents", "*", "*.md"))
@@ -1097,6 +1251,8 @@ def collect():
     installed = read_installed()
     repository = read_repository()
     usage = read_transcripts()
+    config = read_config()
+    rules, rules_path = read_tier_rules(repository.get("path") if repository.get("found") else None)
     return {
         "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
         "usage": usage,
@@ -1104,7 +1260,10 @@ def collect():
         "installed": installed,
         "repository": repository,
         "installation_drift": compare_installation(installed, repository),
-        "config": read_config(),
+        "inventory": inventory(installed, repository, usage),
+        "tier_conformance": dict(tier_conformance(usage.get("agent_usage") or [], rules,
+                                                  config.get("fields")), rules_file=rules_path),
+        "config": config,
         "notes": {
             "token_source": "real usage figures recorded in local transcripts",
             "privacy": "all data is local; nothing is sent anywhere",
@@ -1220,6 +1379,16 @@ def print_report():
                 print(line)
         except Exception:  # noqa: BLE001  the report is useful without it
             pass
+    inv = data.get("inventory") or {}
+    linked = sum(1 for i in inv.get("items", []) if str(i.get("origin", "")).startswith("linked from"))
+    print(f"Inventory             {inv.get('differs', 0)} installed items differ from the repository,"
+          f" {linked} linked from elsewhere, {len(inv.get('missing', []))} not installed")
+    tc = data.get("tier_conformance") or {}
+    if tc.get("agents"):
+        print(f"Tier conformance      {tc['below_floor']} of {tc['checkable_dispatches']} checkable dispatches"
+              f" below the strongest tier ({tc['strongest']}, {tc['strongest_source']});"
+              f" {tc['not_checkable_dispatches']} not checkable")
+    print(line)
     print(f"Installed skills      {inst['skill_count']}  in {inst['skills_dir']}")
     print(f"Installed agents      {inst['agent_count']}  in {inst['agents_dir']}")
     if cfg["present"]:
