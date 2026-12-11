@@ -18,7 +18,36 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.49.0.
+Nothing since 3.52.0.
+
+## 3.52.0 living-docs
+
+- `living-docs` (engineering), skill 190 (#140): a package map, class and
+  sequence diagrams and a known issues register kept in the repository, and
+  `docs_check.py`, which fails when a diagram names a type, a member or a
+  participant the code no longer has. Delivery phase 12 and the documentation,
+  refactoring, migration and legacy plans run it.
+
+## 3.51.0 test-author
+
+- `test-author` (agents/testing), agent 45 (#139): writes a change's tests from
+  its criteria without reading the implementation, and returns the log of
+  every file it opened so its blindness can be checked.
+
+## 3.50.0 test-integrity
+
+- `test-integrity` (engineering), skill 189 (#138): tests from the criteria
+  with the red run kept, a production scenario matrix, mutation survivors as
+  findings, a limitations register, and `tamper_check.py`, which reads a diff
+  for skipped or weakened tests, lowered thresholds and softened test
+  commands. Every plan that runs `testing-quality` runs it next.
+- Since 3.49.0, without a version of its own: the Control Center accounts for
+  consumption in tokens by period (#135); the readmes, the catalogues and the
+  installer menu state the real counts (#136); the Copilot merge commit is
+  mapped to the owner in `.mailmap` (#137).
+
+Phase 14 items so far are rebuilt from the review of Forge, with its author's
+agreement as reported by the owner.
 
 ## 3.49.0 repository expansion, first series
 

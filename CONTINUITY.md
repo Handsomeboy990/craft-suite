@@ -10,8 +10,9 @@ override them. What comes next is phases 12 to 14 of `docs/ROADMAP.md`.
 
 ### State
 
-Manifests 3.49.0, 188 skills, 44 agents in nine trees. #124 to #133 are on
-`dev`; `CHANGELOG.md` 3.49.0 lists them. The roadmap of the repository
+Manifests 3.52.0, 190 skills, 45 agents in nine trees, as of the end of the
+day; #124 to #140 are on `dev`, and `CHANGELOG.md` 3.49.0 to 3.52.0 lists
+them. The roadmap of the repository
 expansion, agreed on 2026-10-25 and until now kept outside the repository, is
 phase 12.
 
@@ -22,15 +23,16 @@ byte, into worktrees of this clone under `~/Importants/craft-wt/`, with their
 patches in `~/Importants/craft-wt/patches/`:
 
 - `control-center-pricing`, branch `feat/control-center-pricing`: phase 13
-  step 2, drafted in dollars, to be reworked in tokens;
+  step 2 drafted in dollars, superseded by the token accounting of #135 and
+  kept only as a reference patch;
 - `growth`, branch `wip/growth-tree`: phase 12 chantier D, three skills,
   based on `0230170`, to be rebased onto `dev`.
 
 ### What remains, in order
 
-1. Phase 13 step 2, in tokens, then steps 3 to 5.
-2. Phase 14, a verification machine rebuilt from Forge, `test-integrity` and
-   `test-author` first; then the owner uninstalls Forge locally.
+1. Phase 14, from `schema-evolution` on; `test-integrity`, `test-author` and
+   `living-docs` are done. Then the owner uninstalls Forge locally.
+2. Phase 13 steps 3 to 5: the advisor in tokens, the new page, the docs.
 3. Phase 12 chantiers D, E and F.
 4. Still open from 2026-10-22: a worked run of one real brief, a first real
    video, and the owner's own checks.
@@ -44,9 +46,11 @@ patches in `~/Importants/craft-wt/patches/`:
   plugins`; renaming it silently removes the gate.
 - The pre-push hook refused a rebased branch because of `54ced18`, a merge on
   `dev` authored by `copilot-swe-agent[bot]`, and let every new branch through
-  unread; #133 fixed both. `54ced18`, like `6372ed3`, still breaks rule 4 on
-  `dev`: correcting either rewrites a shared branch, or takes a `.mailmap`
-  entry as #123 did; the owner decides.
+  unread; #133 fixed both. `54ced18` and `6372ed3` are mapped to the owner in
+  `.mailmap` (#123, #137); history was not rewritten, so GitHub's own views
+  still show the recorded authors.
+- The local clone pushes over SSH. Over HTTPS the `gh` token lacks the
+  `workflow` scope, and any change under `.github/workflows/` is refused.
 - Rebasing a branch that adds a skill or an agent conflicts on every count;
   keep `dev`'s numbers, then let `tests/validate-counts.sh` name each line to
   correct. Number words in prose (`forty-four`) are checked too, in six files.
