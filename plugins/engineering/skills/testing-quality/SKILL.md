@@ -4,7 +4,7 @@ description: Chooses the right test layer and writes tests that catch real defec
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.1.0
+  version: 1.2.0
   depends_on: [engineering-core, project-exploration]
   outputs: [test-plan, tests, coverage-gaps, execution-log]
 ---
@@ -221,5 +221,6 @@ access case on a feature that has authorization is an automatic failure.
 - Lateral: `playwright-automation` for the browser layer, `api-testing` for
   the contract layer, `input-validation` for the adversarial matrix,
   `reliability-testing` for stubbed dependency failure.
-- Downstream: `regression-testing` for what to re-run, `code-review-protocol`,
+- Downstream: `test-integrity` for the mechanical checks the suite must
+  survive, `regression-testing` for what to re-run, `code-review-protocol`,
   `release-readiness`, `project-continuity`, `test-reporting`.

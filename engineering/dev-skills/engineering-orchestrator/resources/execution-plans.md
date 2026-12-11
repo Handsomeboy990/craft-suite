@@ -38,7 +38,7 @@ the design implies a new library.
 ## FRONTEND
 
 category: FRONTEND
-plan: project-exploration -> template-selection -> ui-ux-engineering -> frontend-engineering -> font-loading -> animation -> input-validation -> testing-quality -> playwright-automation -> accessibility-testing -> accessibility-remediation -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> template-selection -> ui-ux-engineering -> frontend-engineering -> font-loading -> animation -> input-validation -> testing-quality -> test-integrity -> playwright-automation -> accessibility-testing -> accessibility-remediation -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `template-selection` runs only when the build starts from a template rather
 than a blank page, and hands the chosen one to `ui-ux-engineering` for
@@ -52,7 +52,7 @@ run by another agent, which alone closes a finding.
 ## BACKEND
 
 category: BACKEND
-plan: project-exploration -> architecture-design -> backend-engineering -> host-plugin-development -> llm-integration -> llm-gateway-engineering -> input-validation -> security-audit -> testing-quality -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> architecture-design -> backend-engineering -> host-plugin-development -> llm-integration -> llm-gateway-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `architecture-design` is dropped for a change confined to one existing module.
 `security-audit` is never dropped when the endpoint returns user scoped data.
@@ -65,14 +65,14 @@ loaded by a host the team does not control.
 ## FULLSTACK
 
 category: FULLSTACK
-plan: project-exploration -> architecture-design -> api-design -> fullstack-engineering -> backend-engineering -> admin-console -> ui-ux-engineering -> frontend-engineering -> input-validation -> security-audit -> testing-quality -> playwright-automation -> accessibility-testing -> regression-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow -> release-readiness
+plan: project-exploration -> architecture-design -> api-design -> fullstack-engineering -> backend-engineering -> admin-console -> ui-ux-engineering -> frontend-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> playwright-automation -> accessibility-testing -> regression-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow -> release-readiness
 
 The widest plan. `release-readiness` runs only when the request is to ship.
 
 ## DATABASE
 
 category: DATABASE
-plan: project-exploration -> database-design -> backend-engineering -> database-operations -> testing-quality -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> database-design -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Migrations are treated as production changes: reversibility, ordering and
 index impact are decided before writing the migration file.
@@ -80,14 +80,14 @@ index impact are decided before writing the migration file.
 ## API
 
 category: API
-plan: project-exploration -> api-design -> backend-engineering -> input-validation -> security-audit -> testing-quality -> api-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> api-design -> backend-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> api-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Contract changes require the documentation step, never optional here.
 
 ## AUTHENTICATION
 
 category: AUTHENTICATION
-plan: project-exploration -> architecture-design -> security-audit -> backend-engineering -> input-validation -> testing-quality -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> architecture-design -> security-audit -> backend-engineering -> input-validation -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `security-audit` runs before implementation as well as after, because the
 threat model constrains the design.
@@ -95,7 +95,7 @@ threat model constrains the design.
 ## SECURITY
 
 category: SECURITY
-plan: project-exploration -> security-audit -> security-testing -> debugging -> backend-engineering -> input-validation -> testing-quality -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> security-audit -> security-testing -> debugging -> backend-engineering -> input-validation -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `debugging` establishes exploitability before anything is changed. The fix
 skill is chosen by surface: `backend-engineering`, `frontend-engineering` or
@@ -104,12 +104,12 @@ skill is chosen by surface: `backend-engineering`, `frontend-engineering` or
 ## VALIDATION
 
 category: VALIDATION
-plan: project-exploration -> input-validation -> backend-engineering -> testing-quality -> security-audit -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> input-validation -> backend-engineering -> testing-quality -> test-integrity -> security-audit -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 ## DEBUGGING
 
 category: DEBUGGING
-plan: project-exploration -> debugging -> backend-engineering -> testing-quality -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> debugging -> backend-engineering -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Exploration is dropped only when every file involved was already read in this
 session. The fix skill follows the surface of the defect.
@@ -117,7 +117,7 @@ session. The fix skill follows the surface of the defect.
 ## PERFORMANCE
 
 category: PERFORMANCE
-plan: project-exploration -> performance-engineering -> debugging -> caching-strategy -> backend-engineering -> testing-quality -> regression-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> performance-engineering -> debugging -> caching-strategy -> backend-engineering -> testing-quality -> test-integrity -> regression-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 No optimisation without a measurement. `performance-engineering` runs first to
 produce the baseline, and again at the end to prove the delta.
@@ -125,7 +125,7 @@ produce the baseline, and again at the end to prove the delta.
 ## UI_UX
 
 category: UI_UX
-plan: project-exploration -> template-selection -> ui-ux-engineering -> design-system -> font-loading -> frontend-engineering -> design-authenticity -> animation -> testing-quality -> playwright-automation -> accessibility-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> template-selection -> ui-ux-engineering -> design-system -> font-loading -> frontend-engineering -> design-authenticity -> animation -> testing-quality -> test-integrity -> playwright-automation -> accessibility-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `template-selection` runs only when the design starts from a template rather
 than a blank page; it shortlists clean, licence-clear candidates for the user
@@ -136,12 +136,12 @@ responsive verification live inside `ui-ux-engineering` and
 ## TESTING
 
 category: TESTING
-plan: project-exploration -> quality-engineering -> testing-quality -> api-testing -> playwright-automation -> regression-testing -> test-reporting -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> quality-engineering -> testing-quality -> test-integrity -> api-testing -> playwright-automation -> regression-testing -> test-reporting -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 ## BROWSER_AUTOMATION
 
 category: BROWSER_AUTOMATION
-plan: project-exploration -> playwright-automation -> testing-quality -> accessibility-testing -> test-reporting -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> playwright-automation -> testing-quality -> test-integrity -> accessibility-testing -> test-reporting -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 ## DOCUMENTATION
 
@@ -162,12 +162,12 @@ carries it, not after.
 ## RELEASE
 
 category: RELEASE
-plan: project-exploration -> testing-quality -> regression-testing -> security-audit -> performance-engineering -> test-reporting -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow -> release-readiness
+plan: project-exploration -> testing-quality -> test-integrity -> regression-testing -> security-audit -> performance-engineering -> test-reporting -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow -> release-readiness
 
 ## REFACTORING
 
 category: REFACTORING
-plan: project-exploration -> technical-debt -> testing-quality -> refactoring -> regression-testing -> code-review-protocol -> performance-engineering -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> technical-debt -> testing-quality -> test-integrity -> refactoring -> regression-testing -> code-review-protocol -> performance-engineering -> technical-documentation -> project-continuity -> git-workflow
 
 Tests come before the refactor, as the behaviour contract that must not move.
 A refactor with no covering test is a rewrite in disguise.
@@ -175,12 +175,12 @@ A refactor with no covering test is a rewrite in disguise.
 ## DEPENDENCY
 
 category: DEPENDENCY
-plan: project-exploration -> dependency-selection -> security-audit -> testing-quality -> regression-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> dependency-selection -> security-audit -> testing-quality -> test-integrity -> regression-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 ## QUALITY_CAMPAIGN
 
 category: QUALITY_CAMPAIGN
-plan: project-exploration -> quality-engineering -> testing-quality -> api-testing -> playwright-automation -> exploratory-testing -> bug-hunting -> accessibility-testing -> reliability-testing -> security-testing -> regression-testing -> test-reporting -> code-review-protocol -> project-continuity -> git-workflow
+plan: project-exploration -> quality-engineering -> testing-quality -> test-integrity -> api-testing -> playwright-automation -> exploratory-testing -> bug-hunting -> accessibility-testing -> reliability-testing -> security-testing -> regression-testing -> test-reporting -> code-review-protocol -> project-continuity -> git-workflow
 
 A whole product validated rather than one change verified.
 `quality-engineering` selects which disciplines apply and drops the rest with
@@ -189,7 +189,7 @@ a stated reason. `security-testing` runs only inside a written authorization.
 ## ACCESSIBILITY
 
 category: ACCESSIBILITY
-plan: project-exploration -> accessibility-testing -> accessibility-remediation -> ui-ux-engineering -> design-system -> frontend-engineering -> testing-quality -> playwright-automation -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> accessibility-testing -> accessibility-remediation -> ui-ux-engineering -> design-system -> frontend-engineering -> testing-quality -> test-integrity -> playwright-automation -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 The audit runs first, because the findings decide what is built.
 `accessibility-remediation` triages them, escalates the intent questions and
@@ -202,7 +202,7 @@ that loop's outcome class "fixed" closes a finding.
 ## REGRESSION
 
 category: REGRESSION
-plan: project-exploration -> regression-testing -> testing-quality -> api-testing -> playwright-automation -> test-reporting -> project-continuity -> git-workflow
+plan: project-exploration -> regression-testing -> testing-quality -> test-integrity -> api-testing -> playwright-automation -> test-reporting -> project-continuity -> git-workflow
 
 Selection is derived from the diff. The layers below the browser run first,
 since a failure there makes the browser results uninterpretable.
@@ -210,7 +210,7 @@ since a failure there makes the browser results uninterpretable.
 ## MIGRATION
 
 category: MIGRATION
-plan: project-exploration -> legacy-code -> migration-engineering -> database-design -> backend-engineering -> testing-quality -> database-operations -> regression-testing -> decision-records -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> legacy-code -> migration-engineering -> database-design -> backend-engineering -> testing-quality -> test-integrity -> database-operations -> regression-testing -> decision-records -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `legacy-code` is dropped when the source system is well covered.
 `database-design` and `database-operations` are dropped for a migration that
@@ -219,7 +219,7 @@ does not move data.
 ## LEGACY
 
 category: LEGACY
-plan: project-exploration -> codebase-mapping -> legacy-code -> debugging -> testing-quality -> refactoring -> technical-debt -> regression-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> codebase-mapping -> legacy-code -> debugging -> testing-quality -> test-integrity -> refactoring -> technical-debt -> regression-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Characterization tests come before any structural change, which is why
 `testing-quality` precedes `refactoring` here.
@@ -227,7 +227,7 @@ Characterization tests come before any structural change, which is why
 ## INCIDENT
 
 category: INCIDENT
-plan: incident-response -> observability -> debugging -> testing-quality -> regression-testing -> production-verification -> technical-documentation -> project-continuity -> git-workflow
+plan: incident-response -> observability -> debugging -> testing-quality -> test-integrity -> regression-testing -> production-verification -> technical-documentation -> project-continuity -> git-workflow
 
 The only plan that does not begin with exploration: service is restored
 first. `debugging` starts once the bleeding has stopped, and
@@ -244,7 +244,7 @@ warranted at all.
 ## PAYMENTS
 
 category: PAYMENTS
-plan: project-exploration -> architecture-design -> payment-engineering -> api-design -> database-design -> backend-engineering -> input-validation -> security-audit -> testing-quality -> reliability-testing -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> architecture-design -> payment-engineering -> api-design -> database-design -> backend-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> reliability-testing -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 No step is dropped here except by written decision. `reliability-testing` is
 mandatory: the timeout after capture is the defining failure of this surface.
@@ -252,7 +252,7 @@ mandatory: the timeout after capture is the defining failure of this surface.
 ## JOBS
 
 category: JOBS
-plan: project-exploration -> architecture-design -> background-jobs -> backend-engineering -> input-validation -> testing-quality -> reliability-testing -> observability -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> architecture-design -> background-jobs -> backend-engineering -> input-validation -> testing-quality -> test-integrity -> reliability-testing -> observability -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Covers queues, workers, schedulers and webhook consumers. `reliability-testing`
 verifies duplicate delivery and failure mid job.
@@ -260,7 +260,7 @@ verifies duplicate delivery and failure mid job.
 ## REALTIME
 
 category: REALTIME
-plan: project-exploration -> architecture-design -> realtime-systems -> api-design -> backend-engineering -> frontend-engineering -> testing-quality -> reliability-testing -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> architecture-design -> realtime-systems -> api-design -> backend-engineering -> frontend-engineering -> testing-quality -> test-integrity -> reliability-testing -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `security-testing` is kept because channel authorization is the defect this
 surface produces most often.
@@ -268,7 +268,7 @@ surface produces most often.
 ## FILES
 
 category: FILES
-plan: project-exploration -> file-handling -> input-validation -> backend-engineering -> security-audit -> testing-quality -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> file-handling -> input-validation -> backend-engineering -> security-audit -> testing-quality -> test-integrity -> security-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Uploads, downloads, media and generated documents. The adversarial matrix of
 `file-handling` is run before release, never after.
@@ -276,7 +276,7 @@ Uploads, downloads, media and generated documents. The adversarial matrix of
 ## I18N
 
 category: I18N
-plan: project-exploration -> internationalization -> ui-ux-engineering -> frontend-engineering -> backend-engineering -> testing-quality -> playwright-automation -> accessibility-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> internationalization -> ui-ux-engineering -> frontend-engineering -> backend-engineering -> testing-quality -> test-integrity -> playwright-automation -> accessibility-testing -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `backend-engineering` stays because mails, documents and error messages are
 the surfaces usually left untranslated.
@@ -284,7 +284,7 @@ the surfaces usually left untranslated.
 ## SEO
 
 category: SEO
-plan: project-exploration -> seo-engineering -> frontend-engineering -> performance-engineering -> testing-quality -> playwright-automation -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> seo-engineering -> frontend-engineering -> performance-engineering -> testing-quality -> test-integrity -> playwright-automation -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Public surfaces only. Verification happens on rendered output, which is why
 `playwright-automation` stays in the plan.
@@ -292,7 +292,7 @@ Public surfaces only. Verification happens on rendered output, which is why
 ## DESIGN_SYSTEM
 
 category: DESIGN_SYSTEM
-plan: project-exploration -> brand-identity -> ui-ux-engineering -> design-system -> frontend-engineering -> design-authenticity -> animation -> accessibility-testing -> testing-quality -> playwright-automation -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> brand-identity -> ui-ux-engineering -> design-system -> frontend-engineering -> design-authenticity -> animation -> accessibility-testing -> testing-quality -> test-integrity -> playwright-automation -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 Tokens are applied to the existing product before any component is rewritten.
 `brand-identity` runs only when the product has no signed identity, or the
@@ -303,7 +303,7 @@ and never on the signature of the agent that drafted them.
 ## PRIVACY
 
 category: PRIVACY
-plan: project-exploration -> data-privacy -> database-design -> security-audit -> backend-engineering -> database-operations -> testing-quality -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> data-privacy -> database-design -> security-audit -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 The inventory precedes everything, because erasure and export cannot be built
 against an unknown set of copies.
@@ -311,7 +311,7 @@ against an unknown set of copies.
 ## CACHING
 
 category: CACHING
-plan: project-exploration -> performance-engineering -> caching-strategy -> backend-engineering -> testing-quality -> reliability-testing -> observability -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> performance-engineering -> caching-strategy -> backend-engineering -> testing-quality -> test-integrity -> reliability-testing -> observability -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `performance-engineering` runs first and often ends the plan: most caching
 requests are answered by an index or a smaller payload.
@@ -319,7 +319,7 @@ requests are answered by an index or a smaller payload.
 ## ANALYTICS
 
 category: ANALYTICS
-plan: project-exploration -> analytics-instrumentation -> data-privacy -> backend-engineering -> frontend-engineering -> testing-quality -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> analytics-instrumentation -> data-privacy -> backend-engineering -> frontend-engineering -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `data-privacy` is never dropped here: an analytics event is personal data
 until proven otherwise. Business figures are emitted server side, which is why
@@ -328,7 +328,7 @@ until proven otherwise. Business figures are emitted server side, which is why
 ## FEATURE_FLAGS
 
 category: FEATURE_FLAGS
-plan: project-exploration -> feature-flags -> backend-engineering -> frontend-engineering -> testing-quality -> regression-testing -> release-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> feature-flags -> backend-engineering -> frontend-engineering -> testing-quality -> test-integrity -> regression-testing -> release-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `release-engineering` owns the rollout steps and their thresholds.
 `regression-testing` runs on flag removal as well as on flag introduction,
@@ -337,7 +337,7 @@ since deleting a branch changes behaviour for whoever was on it.
 ## SITE_TEMPLATE
 
 category: SITE_TEMPLATE
-plan: project-exploration -> template-selection -> brand-identity -> site-template-generation -> design-system -> ui-ux-engineering -> frontend-engineering -> backend-engineering -> admin-console -> authentication-security -> rate-limiting -> input-validation -> file-handling -> data-privacy -> design-authenticity -> animation -> seo-engineering -> security-audit -> accessibility-testing -> testing-quality -> playwright-automation -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> template-selection -> brand-identity -> site-template-generation -> design-system -> ui-ux-engineering -> frontend-engineering -> backend-engineering -> admin-console -> authentication-security -> rate-limiting -> input-validation -> file-handling -> data-privacy -> design-authenticity -> animation -> seo-engineering -> security-audit -> accessibility-testing -> testing-quality -> test-integrity -> playwright-automation -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 A site delivered to a client, driven by a content file the client edits from a
 back office. `site-template-generation` fixes the content contract, both token

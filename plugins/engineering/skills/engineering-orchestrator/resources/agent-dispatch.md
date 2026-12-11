@@ -101,7 +101,7 @@ write dispatch, whatever this column says.
 | `reverse-engineering` | `reverse-engineer`, on an owned or authorized artifact; drives a configured RE tool, never defeats a protection | read, local and contained |
 | `security-testing` | `penetration-tester`, or the `pentest-attacker` and `pentest-verifier` pair, only with written authorization on record | read, bounded proofs |
 | `website-audit` | `web-auditor`, when a live site is audited from its URL; active testing only with written authorization on record | read; fixes go back to the owner |
-| `testing-quality`, `api-testing`, `regression-testing`, `quality-engineering`, `exploratory-testing`, `bug-hunting`, `reliability-testing`, `test-reporting` | `qa-engineer` | write for tests, read for findings |
+| `testing-quality`, `test-integrity`, `api-testing`, `regression-testing`, `quality-engineering`, `exploratory-testing`, `bug-hunting`, `reliability-testing`, `test-reporting` | `qa-engineer` | write for tests, read for findings |
 | `playwright-automation` | `playwright-engineer` | write for specs, read for runs |
 | `performance-engineering`, `caching-strategy` | `performance-engineer` | read for the baseline, write for the fix |
 | `code-review-protocol` | `qa-engineer` for the task gate, `pr-reviewer` on the pull request | read |
