@@ -31,9 +31,10 @@ from pathlib import Path
 
 MIGRATION_FILE = re.compile(
     r"(^|/)migrations?/.+\.(sql|py|ts|js|rb)$|(^|/)alembic/versions/.+\.py$"
-    r"|(^|/)prisma/migrations/.+/migration\.sql$|(^|/)db/migrate/.+\.rb$|(^|/)[^/]+\.up\.sql$")
+    r"|(^|/)prisma/migrations/.+/migration\.sql$|(^|/)db/migrate/.+\.rb$|(^|/)[^/]+\.up\.sql$"
+    r"|(^|/)drizzle/.+\.sql$")
 DESTRUCTIVE = re.compile(
-    r"\bDROP\s+(TABLE|COLUMN|INDEX|TYPE|SCHEMA)\b|\bRENAME\s+(COLUMN|TO)\b"
+    r"\bDROP\s+(TABLE|COLUMN|INDEX|TYPE|SCHEMA)\b|\bALTER\s+TABLE\b[^;]*\bDROP\b|\bRENAME\s+(COLUMN|TO)\b"
     r"|\bALTER\s+COLUMN\b.*\bTYPE\b|\bTRUNCATE\b|\bDELETE\s+FROM\b"
     r"|op\.drop_(table|column)|op\.alter_column|remove_column|drop_table|rename_column", re.I)
 PHASE = re.compile(r"^\s*Current phase:\s*(pre-production|production)\s*$", re.M | re.I)
@@ -45,7 +46,15 @@ SKIP_DIRS = {"node_modules", ".git", "dist", ".next", "__pycache__", ".venv", "v
 
 
 def git(root, *args):
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=True).stdout
+    return out.decode("utf-8", errors="replace")
+
+
+def file_at(root, ref, path):
+    try:
+        return git(root, "show", f"{ref}:{path}")
+    except subprocess.CalledProcessError:
+        return ""
 
 
 def parse_ledger(text):
@@ -67,7 +76,16 @@ def parse_ledger(text):
 
 
 def listed(entry, field):
-    return [v.strip() for value in entry["fields"].get(field, []) for v in value.split(",") if v.strip()]
+    """The comma separated values of a field, without backticks and without a
+    parenthesised note: a Removed line holding a.b in backticks, then c with a
+    note in parentheses, gives a.b and c."""
+    out = []
+    for value in entry["fields"].get(field, []):
+        for v in value.split(","):
+            v = re.sub(r"\([^)]*\)", "", v).replace("`", "").strip()
+            if v:
+                out.append(v)
+    return out
 
 
 def code_files(root, exclude):
@@ -82,24 +100,39 @@ def check(root, base, ledger_path="docs/db/schema-ledger.md"):
     root = Path(root).resolve()
     start = git(root, "merge-base", base, "HEAD").strip()
     errors = []
-    changed = {}
-    for line in git(root, "diff", "--name-status", start).splitlines():
-        status, *paths = line.split("\t")
-        if MIGRATION_FILE.search(paths[-1]) and status[0] != "D":
+    changed, gone = {}, {}
+    fields = git(root, "diff", "--name-status", "-z", "-M", start).split("\0")
+    k = 0
+    while k < len(fields) and fields[k]:
+        status = fields[k]
+        n = 2 if status[0] in "RC" else 1
+        paths = fields[k + 1:k + 1 + n]
+        k += 1 + n
+        if status[0] == "D" and MIGRATION_FILE.search(paths[0]):
+            gone[paths[0]] = "deleted"
+        elif status[0] == "R" and MIGRATION_FILE.search(paths[0]):
+            gone[paths[0]] = f"renamed to {paths[-1]}"
+            if MIGRATION_FILE.search(paths[-1]):
+                changed[paths[-1]] = "A"
+        elif MIGRATION_FILE.search(paths[-1]):
             changed[paths[-1]] = status[0]
-    for path in git(root, "ls-files", "--others", "--exclude-standard").splitlines():
-        if MIGRATION_FILE.search(path):
+    for path in git(root, "ls-files", "-z", "--others", "--exclude-standard").split("\0"):
+        if path and MIGRATION_FILE.search(path):
             changed[path] = "A"
 
     ledger = root / ledger_path
     if not ledger.is_file():
-        if changed:
+        if changed or gone:
             errors.append(f"{ledger_path}: missing, while {len(changed)} migration(s) changed")
         return errors
     phase, entries = parse_ledger(ledger.read_text(errors="replace"))
     if phase is None:
         errors.append(f"{ledger_path}: no 'Current phase: pre-production|production' line")
 
+    if phase == "production":
+        for path, what in sorted(gone.items()):
+            errors.append(f"{path}: an applied migration {what}, in production")
+    base_titles = {e["title"] for e in parse_ledger(file_at(root, start, ledger_path))[1]}
     cited = {}
     for e in entries:
         for m in listed(e, "migration"):
@@ -117,14 +150,18 @@ def check(root, base, ledger_path="docs/db/schema-ledger.md"):
             errors.append(f"{path}: a migration already on the base edited in place, in production")
         text = (root / path).read_text(errors="replace")
         if DESTRUCTIVE.search(text):
+            here = entries.index(entry)
+            earlier = [e["title"] for e in entries[:here]]
             expand = listed(entry, "expand")
-            if not expand or not any(t.startswith(x) or x.startswith(t) for x in expand for t in titles
-                                     if t != entry["title"]):
+            if not expand or not any(x == t or (len(x) >= 10 and t.startswith(x)) for x in expand for t in earlier):
                 errors.append(f"{path}: destructive in production, and its entry names no earlier Expand entry")
-            if not entry["fields"].get("rows affected"):
-                errors.append(f"{path}: destructive in production, and its entry has no Rows affected line")
+            if not any(re.search(r"\d", v) for v in entry["fields"].get("rows affected", [])):
+                errors.append(f"{path}: destructive in production, and its entry has no Rows affected count")
 
-    removed = [(e["title"], name) for e in entries for name in listed(e, "removed")]
+    # Only the entries this change adds are checked: an old Removed line is not
+    # re-litigated forever against code written long after it.
+    removed = [(e["title"], name) for e in entries if e["title"] not in base_titles
+               for name in listed(e, "removed")]
     if removed:
         texts = [(p, p.read_text(errors="replace")) for p in code_files(root, {ledger_path})]
         for title, name in removed:

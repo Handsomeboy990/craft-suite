@@ -253,6 +253,62 @@ check("source committed after its diagram: a staleness warning",
 code, e, w = run(project(git_history=True))
 check("same commit for code and diagram: no staleness warning", w == [])
 
+# Regressions from the devils-advocate review of 2026-12-11: each passed the
+# first version.
+def collide(root):
+    with open(os.path.join(root, "src/modules/bookings/http.ts"), "w") as fh:
+        fh.write("export const reply = () => ({ status: 200, cancel: true });\n")
+    edit("src/modules/bookings/service.ts", "status: BookingStatus;", "state: BookingStatus;")(root)
+    edit("src/modules/bookings/service.ts", "async cancel(id", "async cancelBooking(id")(root)
+
+
+code, e, _ = run(project(collide))
+check("challenge: a renamed property is caught though a sibling file has a status key",
+      any("member 'status BookingStatus' not found in Booking" in x for x in e))
+check("challenge: a renamed method is caught though a return value has a cancel key",
+      any("member 'cancel' not found in BookingService" in x for x in e))
+
+
+def py_twin(root):
+    with open(os.path.join(root, "src/modules/payments/refund.py"), "a") as fh:
+        fh.write("\n\nclass Audit:\n    def issue(self):\n        return 1\n")
+    edit("src/modules/payments/refund.py", "    def issue(self, booking_id):", "    def emit(self, booking_id):")(root)
+
+
+code, e, _ = run(project(py_twin))
+check("challenge: a Python method renamed in its class, kept in another, is caught",
+      any("member 'issue' not found in Refund" in x for x in e))
+
+code, e, _ = run(project(edit("docs/architecture/flows/cancel.md", "BookingService->>BookingRepository: markCancelled(id)",
+                              "BookingService->>BookingRepository: markCancelled(id)\nBookingService->>RefundService: refund(id)")))
+check("challenge: a participant only implied by a message is checked", any("'RefundService'" in x for x in e))
+
+code, e, _ = run(project(edit("docs/architecture/flows/cancel.md", "participant Client", "actor Clerk\nparticipant Client")))
+check("challenge: an actor is checked like a participant", any("'Clerk'" in x for x in e))
+
+
+def prose_billing(root):
+    os.makedirs(os.path.join(root, "src/modules/billing"))
+    with open(os.path.join(root, "src/modules/billing/invoice.ts"), "w") as fh:
+        fh.write("export class Invoice {}\n")
+    with open(os.path.join(root, "docs/architecture/packages.md"), "a") as fh:
+        fh.write("\nBilling is planned; see billing notes.\n")
+
+
+code, e, _ = run(project(prose_billing))
+check("challenge: a package named only in prose is still unlisted", any("'src/modules/billing' not listed" in x for x in e))
+
+reordered = project()
+with open(os.path.join(reordered, "docs/KNOWN_ISSUES.md"), "w") as fh:
+    fh.write("# Known issues\n\n| Kind | Id | What |\n|---|---|---|\n| defect | KI-001 | cancel keeps the money |\n\n"
+             "## Severity legend\n\n| Level | Meaning |\n|---|---|\n| high | money or data at risk |\n")
+code, e, _ = run(reordered)
+check("challenge: the Id column found by its header, a legend table ignored", e == [] and code == 0)
+
+code, e, w = run(project(edit("docs/architecture/flows/cancel.md", "%% external: Client", "%% external: Client, BookingService")))
+check("challenge: a name listed external that the code defines is warned",
+      any("'BookingService' is listed as external" in x for x in w))
+
 with tempfile.TemporaryDirectory() as empty:
     code, e, _ = run(empty)
     check("no docs directory: exit 2, nothing claimed", code == 2 and e is None)
