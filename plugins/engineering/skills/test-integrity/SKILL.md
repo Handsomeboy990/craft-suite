@@ -4,7 +4,7 @@ description: Makes tests written by the agent that wrote the code hard to game. 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.4.0
+  version: 1.5.0
   depends_on: [engineering-core, testing-quality]
   outputs: [criteria-test-map, red-run, scenario-matrix, mutation-survivors, tamper-report, limitations-register]
 ---
@@ -47,7 +47,25 @@ dispatch a separate agent, that agent writes them without reading the
 implementation; otherwise they are written before any implementation file is
 opened, and the report says which of the two happened. The `test-author`
 agent is that separate author: it returns its red run, its scenario decisions
-and the log of every file it opened, so its blindness can be checked.
+and the log of every file it opened.
+
+Its blindness is enforced by a hook, `resources/scripts/blind_guard.py`, that
+runs before each of its tool calls. Before dispatching it, write the scope at
+the project root, and remove it after the run; it is never committed:
+
+```
+.test-author-scope.json
+{
+  "read":  ["docs/SPEC.md", "src/bookings/booking.dto.ts", "tests/**"],
+  "write": ["tests/**"],
+  "run":   ["npx vitest run"]
+}
+```
+
+`read` holds the criteria, the interface files and the existing tests and
+fixtures, never an implementation body; `write` the test folders; `run` the
+test commands. Everything else is refused, and so is everything when the file
+is missing.
 
 Each criterion maps to at least one test, and the test's name carries the
 criterion's id, so the map can be read back from the runner's output:

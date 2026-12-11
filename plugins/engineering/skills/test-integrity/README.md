@@ -15,12 +15,15 @@ easier to pass.
 - Lateral: code-review-protocol, adversarial-review, database-operations.
 - Downstream: test-reporting, release-readiness, project-continuity.
 
-Two scripts, `python3` and `git` only, in `resources/scripts/`:
+Three scripts, `python3` and `git` only, in `resources/scripts/`; the third,
+`blind_guard.py`, is the hook that keeps `test-author` blind to the
+implementation:
 
 ```
 python3 resources/scripts/tamper_check.py --base main
 python3 resources/scripts/mutation_survivors.py reports/mutation/mutation.json
 python3 resources/scripts/test_scripts.py
+python3 resources/scripts/test_blind_guard.py
 ```
 
 The last line runs the scripts' own tests, so an installed copy can prove

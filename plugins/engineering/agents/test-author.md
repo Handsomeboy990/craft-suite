@@ -2,6 +2,12 @@
 name: test-author
 description: Writes the tests of one change from its acceptance criteria and public interface, before and without reading the implementation, covers the production scenarios the change exposes, runs the tests and returns the red output with each failure classified. Declares every file it opened, so its blindness can be cross-checked against the run's transcript rather than taken on its word. Use before implementation on any behaviour change, so the tests are not written by the author of the code.
 tools: Read, Grep, Glob, Bash, Write, Edit
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Bash|Edit|Write|MultiEdit|NotebookEdit|NotebookRead"
+      hooks:
+        - type: command
+          command: 'python3 "/home/lauret-chacha/Importants/craft-wt/blind-guard/plugins/engineering/skills/test-integrity/resources/scripts/blind_guard.py"'
 ---
 
 # Test Author
@@ -49,8 +55,9 @@ boundary; `api-testing` when the interface is an HTTP contract.
 ## Inputs
 
 The acceptance criteria with their ids, the public interface of the change, the
-production scenarios it exposes, the project's test setup, and the list of
-paths the dispatch allows.
+production scenarios it exposes, the project's test setup, and the scope file
+the dispatcher wrote: the globs it may read and write and the test commands it
+may run.
 
 ## Outputs
 
@@ -77,11 +84,21 @@ Every failure in the returned red run is a `missing behaviour` failure. The
 read log names every file opened, and none of them is an implementation body
 of this change.
 
-The read log is self-reported: the agent has a shell, so a read it does not
-declare leaves no trace in the log. It is a claim to cross-check, not a proof.
-The proof is the runtime's own transcript of the run, which records every tool
-call; where the runtime can deny reads of the implementation's paths, that
-denial is stronger still.
+Blindness is enforced, not only reported. A PreToolUse hook in this file's
+frontmatter, `test-integrity`'s `blind_guard.py`, runs before every read,
+search, write and command while this agent runs. It reads the scope the
+dispatcher writes to `.test-author-scope.json` at the project root, and refuses
+a read or a search outside its read globs, a write outside its write globs, a
+write whose content names an out-of-scope file as a literal path, and any
+command that is not one of its test commands or that chains, pipes, redirects
+or substitutes. With no scope file it refuses everything but listing names.
+
+The read log is kept as well: the guard closes the direct paths, and a test
+that rebuilds a path to read the implementation is still possible, so
+`qa-engineer` reads the tests and compares the log with the run's transcript.
+The hook runs where agents are installed by `install.sh`; a runtime that
+ignores agent hooks, such as a plugin install, falls back on the log and the
+review alone.
 
 ## Handoff
 
