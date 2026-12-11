@@ -17,7 +17,9 @@ against the code and every command was executed.
 
 ## Skills
 
-`technical-documentation`, with `decision-records` for architectural choices,
+`technical-documentation`, with `living-docs` for the architecture diagrams
+and the known issues register and the check that holds them to the code,
+`decision-records` for architectural choices,
 `client-handover` for the delivery package and `project-continuity` for the
 session record.
 
