@@ -126,7 +126,7 @@ directory layout or a hosting platform. Each reads the project it is given.
 ## Installation
 
 ```bash
-bash install.sh --dev         the 90 engineering skills and the 30 agents
+bash install.sh --dev         the 91 engineering skills and the 32 agents
 bash install.sh --agents      the 37 agents only
 bash install.sh --no-agents   skills without agents
 ```

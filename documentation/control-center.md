@@ -62,6 +62,22 @@ python3 control-center/reader.py --json   # the full data as JSON
 | System health | what the Control Center can see on this machine |
 | Privacy | what is read, and what the tool keeps (nothing of its own) |
 
+## Token accounting
+
+Consumption is counted in tokens, never in a currency: no price table is read
+or kept. For each period the interface offers, the last 7, 30 and 90 days and
+all recorded time, the reader gives the four token kinds and the work tokens in
+total, by project, by model, by agent and by day, each with its share of the
+work; the subagents' share; and the heaviest sessions that ended in the period.
+The terminal report prints the last 30 days of it.
+
+Work tokens, fresh input plus output, rank everything. Cache writes and reads
+are shown beside them and never added in, so a long session is not ranked
+first merely for rereading its own cache. Every breakdown sums to the period's
+totals. A record with no date counts in all time only, and the number of such
+messages is shown. The detail is in `control-center/README.md`; the redesign
+these figures serve is phase 13 of `docs/ROADMAP.md`.
+
 ## The Token Optimization Advisor
 
 The advisor turns real session evidence into concrete, evidence-based
