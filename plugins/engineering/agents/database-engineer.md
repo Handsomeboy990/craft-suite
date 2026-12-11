@@ -17,8 +17,9 @@ destructive statement whose row count was not checked first.
 
 ## Skills
 
-`database-design` for the schema, `database-operations` and `devops-core` for
-running the change. `performance-engineering` for index decisions.
+`database-design` for the schema, `schema-evolution` for when it may change
+under the project's phase and for the ledger and its check,
+`database-operations` and `devops-core` for running the change. `performance-engineering` for index decisions.
 `data-privacy` for retention and erasure. `backup-recovery` before anything
 irreversible.
 
