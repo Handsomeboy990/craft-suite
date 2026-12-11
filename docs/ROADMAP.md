@@ -447,10 +447,8 @@ price table is read or kept.
 
 - [x] **1. Reader** (M). Subagent consumption, per-kind tokens, real dispatch
   models (#126), and the comparison of the installation with the repository.
-- [ ] **2. Token accounting** (M). Shares of tokens by project, model, agent
-  and session, the subagents' share, and the measure findings are ranked by,
-  with tests and documentation. A first draft priced in dollars sits in
-  `~/Importants/craft-wt/control-center-pricing`; it is reworked in tokens.
+- [x] **2. Token accounting** (M). In tokens by period, every breakdown summing
+  to the totals (#135).
 - [ ] **3. Advisor** (M). Findings with the tokens at stake and the action;
   the score removed.
 - [ ] **4. The new page** (L). The four screens, sources and privacy, the
@@ -468,7 +466,7 @@ its nomenclature and its gates, and improved; once it is ready, the owner
 uninstalls Forge locally and installs these instead. Where a name is the
 same, ours replaces Forge's at that point.
 
-- [ ] **`test-integrity` skill and its scripts** (L). Tests written from the
+- [x] **`test-integrity` skill and its scripts** (L). 3.50.0 (#138). Tests written from the
   acceptance criteria before the code, the red run kept as proof, a matrix of
   production scenarios each covered or rejected in writing, mutation testing
   on the files a change touched with every survivor a finding, a tamper check
@@ -476,10 +474,10 @@ same, ours replaces Forge's at that point.
   snapshots, lowered thresholds, narrowed mutation scope, new suppressions,
   destructive SQL in production), and a limitations register. Wired into
   `testing-quality`, `code-review-protocol` and `qa-engineer`.
-- [ ] **`test-author` agent** (S). Writes the tests of a change from its
+- [x] **`test-author` agent** (S). 3.51.0 (#139). Writes the tests of a change from its
   criteria and public interface without reading the implementation, and
   returns the red run.
-- [ ] **`living-docs` skill and a drift check** (M). A package map, one class
+- [x] **`living-docs` skill and a drift check** (M). 3.52.0 (#140). A package map, one class
   diagram per package and a sequence diagram per key flow, updated in the
   change that alters the code, and a script that fails when a diagram names
   what the code no longer has; a structured known issues register.
