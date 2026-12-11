@@ -18,7 +18,21 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.52.0.
+Nothing since 3.54.0.
+
+## 3.54.0 the advisor in tokens, and the phase 14 tools challenged
+
+- The Control Center advisor ranks findings by the tokens at stake instead of a
+  0 to 100 score: each finding names its measure and its basis, measured,
+  estimated or upper bound, the action that addresses it and its skill; the
+  reader records the size of repeated patterns, never their text (#143).
+- An independent `devils-advocate` run on #138 to #142 reproduced 8 major and 5
+  minor defects in the phase 14 scripts; all fixed, each reproduction now a
+  test (#144). `test-integrity` 1.4.0, `living-docs` 1.1.0, `schema-evolution`
+  1.1.0; `test-author`'s read log is described as self-reported and
+  `qa-engineer` cross-checks it.
+- 3.53.0, `schema-evolution`, skill 191 (#142): the schema as a draft before
+  production, expand and contract after, and `ledger_check.py`.
 
 ## 3.52.0 living-docs
 
