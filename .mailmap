@@ -2,3 +2,4 @@
 # rewritten; this maps an identity recorded by mistake to the real author.
 # Format: Proper Name <proper@email> Commit Name <commit@email>
 Handsomeboy990 <lauretchacha@gmail.com> Claude <noreply@anthropic.com>
+Handsomeboy990 <lauretchacha@gmail.com> copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>
