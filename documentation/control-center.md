@@ -51,10 +51,10 @@ python3 control-center/reader.py --json   # the full data as JSON
 
 | Tab | Purpose |
 |---|---|
-| Dashboard | the four token components, sessions, optimization score, cache reuse |
+| Dashboard | the four token components, sessions, cache reuse |
 | Sessions | a filterable, searchable table; a row opens a detail view with per-session evidence and optimization findings |
 | Analytics | fresh input, output and messages per day, with a date range |
-| Optimization | the Token Optimization Advisor: score, recurring patterns, top opportunities, per-session findings and the methodology |
+| Optimization | the Token Optimization Advisor: findings ranked by tokens at stake, recurring patterns, per-session findings and the methodology |
 | Usage | tool calls and explicit skill invocations |
 | Projects | work tokens grouped by project |
 | Skills | installed skills by category, and the agents |
@@ -86,14 +86,32 @@ opportunities to reduce token consumption. It is a separate, pure module
 
 It never invents a finding. Every finding is backed by counts that appear in the
 transcripts, each detection has a documented threshold below which nothing is
-raised, and a session with no qualifying signal produces no findings and a
-perfect score. Findings describe what was observed and what could reduce
+raised, and a session with no qualifying signal produces no findings. Findings describe what was observed and what could reduce
 repetition; they never assert that a pattern caused waste.
 
-The optimization score is deterministic and explainable, and the exact formula
-and thresholds are shown in the interface and documented in
-`docs/control-center-evolution.md`. With no analysable data the score is null,
-shown as not available, because absence of data is not evidence of efficiency.
+There is no score any more: a number out of 100 hid where the tokens went.
+Each finding carries what is at stake, in tokens, with its measure and its
+basis:
+
+| Measure | Basis | For |
+|---|---|---|
+| output tokens of the large generations | measured | large outputs |
+| tokens written to the cache | measured | low context reuse |
+| output tokens of the session's subagents | measured | dispatch patterns |
+| characters re-read, re-returned or re-written beyond the first time, divided by four | estimated | repeated exploration, repeated commands, edit churn |
+| work tokens of the session, or of every session a pattern spans | upper bound | broad scope, a project re-explored, older data with no sizes |
+
+The reader records only the size of a tool result, never its text. Findings and
+patterns are ranked by basis, then by tokens: an upper bound says where a
+pattern happened, not what it cost, so it never outranks a measured or
+estimated cost. Each finding also names the action that addresses it and the
+skill that holds the method, such as `token-optimization`, `task-complexity`,
+`model-routing` or `codebase-mapping`. The command line prints the patterns
+in `--report`.
+
+The current page still has a place for the score, which now reads as not
+available; the page that replaces it is step 4 of the redesign, phase 13 of
+`docs/ROADMAP.md`.
 
 ## Reports and export
 

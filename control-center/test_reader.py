@@ -760,6 +760,48 @@ check("drift: not comparable without a repository",
       reader.compare_installation({}, {"found": False}) == {"comparable": False})
 
 
+# Pattern sizes: the characters a tool returned or an edit carried, beyond the
+# first time, for the files and commands a repetition names. Sizes only.
+SECRET = "TOP-SECRET-RESULT-TEXT"
+
+
+def build_sizes(root):
+    recs = []
+    for i, size in enumerate((100, 200, 300)):
+        recs.append(_assistant("s-size", f"2026-03-01T09:0{i}:00Z",
+                               content=[{"type": "tool_use", "id": f"r{i}", "name": "Read",
+                                         "input": {"file_path": "/p/app.ts"}}]))
+        recs.append(_rec("user", "s-size", f"2026-03-01T09:0{i}:30Z",
+                         message={"content": [{"type": "tool_result", "tool_use_id": f"r{i}",
+                                               "content": SECRET + "x" * (size - len(SECRET))}]}))
+    for i in range(5):
+        recs.append(_assistant("s-size", f"2026-03-01T10:0{i}:00Z",
+                               content=[{"type": "tool_use", "id": f"b{i}", "name": "Bash",
+                                         "input": {"command": "npm test"}}]))
+        recs.append(_rec("user", "s-size", f"2026-03-01T10:0{i}:30Z",
+                         message={"content": [{"type": "tool_result", "tool_use_id": f"b{i}",
+                                               "content": [{"type": "text", "text": "y" * 40}]}]}))
+    for i in range(4):
+        recs.append(_assistant("s-size", f"2026-03-01T11:0{i}:00Z",
+                               content=[{"type": "tool_use", "id": f"e{i}", "name": "Edit",
+                                         "input": {"file_path": "/p/app.ts", "old_string": "a" * 10,
+                                                   "new_string": "b" * 20}}]))
+    recs.append(_assistant("s-size", "2026-03-01T12:00:00Z",
+                           usage={"input_tokens": 1, "output_tokens": 9000}))
+    recs.append(_assistant("s-size", "2026-03-01T12:01:00Z",
+                           usage={"input_tokens": 1, "output_tokens": 300}))
+    write_fixture(root, "proj", "s-size", recs)
+
+
+u = read_with_fixture(build_sizes)
+ev = [x for x in u["sessions"] if x["id"] == "s-size"][0]["evidence"]
+check("sizes: re-reads beyond the first, for a file read three times", ev["reread_chars"] == 200 + 300)
+check("sizes: repeated command output beyond the first", ev["repeated_bash_chars"] == 4 * 40)
+check("sizes: edits beyond the first, for a file edited four times", ev["churn_chars"] == 3 * 30)
+check("sizes: large outputs in measured tokens", ev["large_output_tokens"] == 9000)
+check("sizes: the text of a tool result is never kept", SECRET not in json.dumps(u, default=str))
+
+
 # Token accounting: a pure function over the cube, tested on a cube built by
 # hand so every expected figure is computed here, not read back.
 import datetime  # noqa: E402
