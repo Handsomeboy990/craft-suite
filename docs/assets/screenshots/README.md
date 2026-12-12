@@ -1,7 +1,8 @@
 # Screenshots: the agents at work
 
 Frames of the demo video, 1920x1080, from real Claude Code runs on a fictional
-booking service, recorded on 2026-12-12. See `docs/demo/README.md` for how
+booking service, recorded on 2026-12-12. The English version is here; the
+same frames with French captions are in `fr/`. See `docs/demo/README.md` for how
 they were made and what each scene shows.
 
 | File | What it shows |

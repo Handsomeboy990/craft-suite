@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>replay</title>
+<html lang="en"><head><meta charset="utf-8"><title>replay</title>
 <style>
   html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#111418;color:#e8ebef;font-family:"Noto Sans",sans-serif}
   .top{height:96px;display:flex;align-items:center;gap:20px;padding:0 64px;border-bottom:1px solid #2b313a}
@@ -24,19 +24,20 @@
 <div class="sub" id="subtitle"></div>
 <script>
 const D = __DATA__;
+document.documentElement.lang = D.lang || "fr";
+const L = Object.assign({ badge: "Exécution réelle, accélérée · durée réelle ", refused: "refusé par le garde : ", session: "session" }, D.labels || {});
 document.getElementById("title").textContent = D.title;
 document.getElementById("subtitle").textContent = D.subtitle;
 const m = Math.floor(D.real / 60), s = D.real % 60;
-document.getElementById("badge").textContent = "Exécution réelle, accélérée · durée réelle " + (m ? m + " min " : "") + s + " s";
+document.getElementById("badge").textContent = L.badge + (m ? m + " min " : "") + s + " s";
 const term = document.getElementById("term"), cap = document.getElementById("cap");
-const LABEL = { main: "session", agent: "" };
 function line(ev) {
   const d = document.createElement("div");
   d.className = "ev " + ev.who + " " + ev.kind;
   const w = document.createElement("span"); w.className = "who";
-  w.textContent = ev.who === "agent" ? (D.agent || "agent") : "session";
+  w.textContent = ev.who === "agent" ? (D.agent || "agent") : L.session;
   const t = document.createElement("span"); t.className = "txt";
-  t.textContent = ev.text || (ev.kind === "refused" ? "refusé par le garde : " : "") + (ev.lines || []).join("\n");
+  t.textContent = ev.text || (ev.kind === "refused" ? L.refused : "") + (ev.lines || []).join("\n");
   d.append(w, t); return d;
 }
 let i = 0;
