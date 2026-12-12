@@ -43,7 +43,8 @@ def call(tool, scope=SCOPE, **inp):
     old = sys.stderr
     sys.stderr = err
     try:
-        code = blind_guard.main(io.StringIO(json.dumps({"tool_name": tool, "tool_input": inp, "cwd": str(root)})))
+        code = blind_guard.main(io.StringIO(json.dumps({"tool_name": tool, "tool_input": inp, "cwd": str(root),
+                                                        "agent_type": "test-author"})))
     finally:
         sys.stderr = old
     return code, err.getvalue()
@@ -96,6 +97,11 @@ mine = blind_guard.main(io.StringIO(json.dumps({"tool_name": "Read", "agent_type
                                                 "cwd": str(root)})))
 check("agent_type: another agent is never restricted, test-author is", other == 0 and mine == 2)
 
+main_session = blind_guard.main(io.StringIO(json.dumps({"tool_name": "Bash", "tool_input": {"command": "git status | tail"},
+                                                        "cwd": str(root)})))
+check("main session: no agent_type, never restricted (seen in a live run)", main_session == 0)
+check("test-author may read its own scope file", call("Read", file_path=blind_guard.SCOPE_FILE)[0] == 0)
+
 code, err = call("Read", scope=None, file_path="docs/SPEC.md")
 check("no scope: every read refused, the reason says who must write it", code == 2 and "dispatcher" in err)
 check("no scope: every command refused", call("Bash", scope=None, command="npm test")[0] == 2)
@@ -103,7 +109,7 @@ check("no scope: glob still allowed, names only", call("Glob", scope=None, patte
 
 (root / blind_guard.SCOPE_FILE).write_text("not json")
 code = blind_guard.main(io.StringIO(json.dumps({"tool_name": "Read", "tool_input": {"file_path": "docs/SPEC.md"},
-                                               "cwd": str(root)})))
+                                               "cwd": str(root), "agent_type": "test-author"})))
 check("a broken scope file refuses rather than opens", code == 2)
 check("unreadable hook input refuses", blind_guard.main(io.StringIO("{")) == 2)
 
