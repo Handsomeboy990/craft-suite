@@ -4,7 +4,7 @@ description: Makes tests written by the agent that wrote the code hard to game. 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.5.0
+  version: 1.6.0
   depends_on: [engineering-core, testing-quality]
   outputs: [criteria-test-map, red-run, scenario-matrix, mutation-survivors, tamper-report, limitations-register]
 ---
@@ -85,6 +85,11 @@ the test names and failure reasons.
 - A test that fails for the wrong reason does not count: an import error, a
   missing fixture, a typo. Fix the harness until it fails on the missing
   behaviour.
+- When the module under test does not exist yet, whoever dispatches the test
+  author first creates a stub that exports the interface and throws "not
+  implemented", so the run fails on the behaviour and not on loading. The test
+  author cannot create it, since implementation files are outside its write
+  scope; a first live run of the demo failed for exactly this reason.
 - A green count is not a green run. Read the exit status and the summary line.
   A runner can print `9 passed` while a whole file failed to compile, and a
   piped command returns the status of the last command in the pipe: run the
