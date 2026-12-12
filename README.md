@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/lockup-dark.png">
+    <img src="docs/assets/logo/lockup-light.png" alt="Craft Suite" width="360">
+  </picture>
+</p>
+
 # Craft Suite
 
 **Craft, encoded.** 191 skills and 45 agents that hold an agent to a
