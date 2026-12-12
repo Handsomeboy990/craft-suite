@@ -61,9 +61,11 @@ def decide(call, root, scope):
     """None to allow, or the reason to refuse."""
     tool = call.get("tool_name", "")
     inp = call.get("tool_input") or {}
-    agent = call.get("agent_type")
-    if agent and agent != "test-author":
-        return None  # wired more widely than intended: never restrict another agent
+    # Claude Code names the subagent a hook fires in, and names nothing for the
+    # main session, as a live run showed. Only test-author is ever restricted,
+    # so the hook can be wired in settings without touching anyone else.
+    if call.get("agent_type") != "test-author":
+        return None
     if scope is None:
         if tool == "Glob":
             return None
@@ -72,6 +74,8 @@ def decide(call, root, scope):
         return None
     if tool in READ_TOOLS:
         rel = relative(inp.get("file_path") or inp.get("notebook_path") or "", root)
+        if rel == SCOPE_FILE:
+            return None  # its own scope is never a secret from it
         return None if matches(rel, scope.get("read", [])) else f"{rel or 'that path'} is outside the read scope"
     if tool == "Grep":
         if not inp.get("path"):
