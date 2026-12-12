@@ -134,6 +134,7 @@ def at(rule):
 
 captions = [{"at": at(c), "text": c["text"]} for c in meta["captions"]]
 data = {"title": meta["title"], "subtitle": meta["subtitle"], "captions": captions, "agent": meta.get("agent"),
+        "labels": meta.get("labels", {}), "lang": meta.get("lang", "fr"),
         "events": events, "real": real, "pace": meta.get("pace_ms", 900), "hold": meta.get("hold_ms", 2500)}
 page = open(meta["template"]).read().replace("__DATA__", json.dumps(data))
 open(out, "w").write(page)
