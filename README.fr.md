@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/lockup-dark.png">
+    <img src="docs/assets/logo/lockup-light.png" alt="Craft Suite" width="360">
+  </picture>
+</p>
+
 # Craft Suite
 
 **Le métier, encodé.** 191 skills et 45 agents qui tiennent un agent à un
