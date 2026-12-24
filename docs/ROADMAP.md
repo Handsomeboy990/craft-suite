@@ -498,9 +498,9 @@ same, ours replaces Forge's at that point.
 - [x] **`project-pricing` skill** (M). 3.58.0 (#159). Viability first, a scoped first
   version, effort per module, then the price from the owner's rates, read
   from the configuration and never written in a skill.
-- [ ] **Owner conventions** (S). The owner's stack conventions as a file the
+- [x] **Owner conventions** (S). 3.59.0 (#164). The owner's stack conventions as a file the
   configuration points at, read by `engineering-core`, never hardcoded.
-- [ ] **Smaller items** (S each). A mandatory break attempt in
+- [x] **Smaller items** (S each). 3.59.0 (#165, #166, #167). A mandatory break attempt in
   `final-verifier`'s verdict; a pitfalls register per repository; the checks
   tests do not see (local formats, demo data that gives every screen
   meaning); session economy in `token-optimization`; an installer that never
