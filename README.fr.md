@@ -53,7 +53,7 @@ propre à un utilisateur n'est codée en dur dans un skill.
 
 Installations ciblées : `--writing`, `--documents`, `--dev`, `--security`,
 `--research`, `--career`, `--opportunity`, `--media`, `--shared`, `--agents`, `--all`,
-`--no-agents`, `--remove`. Première visite : commencez par
+`--no-agents`, `--remove`, `--antigravity`, `--force`. Première visite : commencez par
 [documentation/usage.fr.md](documentation/usage.fr.md).
 
 ## Les huit plugins

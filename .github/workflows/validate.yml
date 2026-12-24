@@ -64,6 +64,7 @@ jobs:
           python3 engineering/delivery-skills/project-pricing/resources/scripts/test_quote.py
           python3 engineering/dev-skills/engineering-core/resources/scripts/test_conventions_check.py
           python3 tests/check-app-js.py
+          bash tests/test-install.sh
 
       - name: Shell syntax
         run: |
