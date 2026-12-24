@@ -13,7 +13,7 @@ are ignored. See `Why this file exists` at the end.
 
 ## What this repository is
 
-Craft Suite: 193 skills and 45 agents, in nine trees. Named
+Craft Suite: 201 skills and 45 agents, in ten trees. Named
 `claude-writer-suite` until 3.0.0, when the writing tree stopped being the
 whole of it.
 
@@ -29,6 +29,7 @@ whole of it.
 | `career/` | 7 job search and application skills | `career/career-core` |
 | `opportunity/` | 9 ideation, hackathon and business skills | `opportunity/ideation/opportunity-core` |
 | `media/` | 7 project demo and presentation video skills | `media/video-core` |
+| `growth/` | 8 search, answer-engine and agent visibility skills | `growth/growth-core` |
 
 The counts above are checked against the filesystem by
 `tests/validate-counts.sh`, so this table cannot drift from the trees.
@@ -63,6 +64,7 @@ skill. Never run a whole chain by reflex: compose the smallest complete plan.
 | Finding or winning a hackathon | `hackathon-discovery` |
 | Finding clients or sizing a market | `client-discovery` |
 | A demo, presentation, tutorial or short video of a project | `video-core` |
+| SEO, answer-engine visibility, or being cited by AI search | `growth-core` |
 | Anything just finished | `self-critique` |
 
 `engineering-orchestrator` loads `engineering-core` then selects the rest.
@@ -96,7 +98,7 @@ skill. Never run a whole chain by reflex: compose the smallest complete plan.
 
 1. No emoji, in any file or any output.
 2. No em dash. The en dash is for dialogue only.
-3. Skill language is English, for all 191 skills and all 45 agents. Output
+3. Skill language is English, for every skill and every agent. Output
    language is the recipient's, set in the configuration. The three layers are
    defined in `documentation/configuration.md`.
 4. Commits are atomic, in English, with no mention of an AI, an assistant or

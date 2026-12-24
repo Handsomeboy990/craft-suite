@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 191 skills. One line each: what it does, and when to open it.
+Directory of the 201 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -53,6 +53,7 @@ contracts.
 | Money moves | `payment-engineering` |
 | We are launching in a second language | `internationalization` |
 | The public pages must be found | `seo-engineering` |
+| A live site is not found, or not cited by AI answers | `growth-core` |
 | Every screen looks slightly different | `design-system` |
 | We have no brand yet, or I need a charter or a moodboard | `brand-identity` |
 | We need an editorial line, a tone of voice or a content charter | `editorial-line` |
@@ -184,9 +185,9 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 94 skills
+## engineering, 96 skills
 
-### dev-skills, 66
+### dev-skills, 67
 
 | Skill | What it does |
 |---|---|
@@ -258,7 +259,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `reliability-testing` | what happens when a dependency fails |
 | `test-reporting` | findings, severity, evidence, lifecycle, one verdict |
 
-### delivery-skills, 11
+### delivery-skills, 12
 
 | Skill | What it does |
 |---|---|
@@ -444,6 +445,32 @@ uses and restates none of them.
   under speech, a measured mix, captions from the transcript, one render.
 - `video-delivery`: exports from each destination's current specification, shorts
   rebuilt at 9:16, every file probed, the gate run, handed over unpublished.
+
+## growth, 8 skills
+
+- `growth-core`: constitution. The reader first, every figure measured and
+  dated or withheld, no tactic a search engine penalises, no ranking promised.
+  Depends on nothing.
+- `seo-technical`: a live site diagnosed from a real crawl and the search
+  console, defects ranked by the visibility they cap, the dominant one fixed
+  first and proven by a dated before and after. The code goes to
+  `seo-engineering`.
+- `generative-engine-optimization`: content an AI answer engine can extract,
+  verify and cite, sources and expertise it can trust, measured by whether the
+  page is actually cited.
+- `structured-data`: the type follows what the page is, every marked-up fact
+  visible, feature eligibility read from current dated documentation, validated
+  on rendered pages, no self-serving reviews.
+- `local-search`: one true profile per real location, identical details
+  everywhere, location pages that differ, reviews earned and never bought;
+  profile edits handed to the owner.
+- `commerce-search`: product pages worth indexing, one price and stock across
+  page, markup and feed, a written facet rule, a stock lifecycle.
+- `international-search`: a recorded structure, reciprocal alternates and
+  self-canonicals, no forced redirect, translations reviewed by a fluent reader.
+- `agent-readiness`: a crawler access decision per purpose taken by the owner
+  from dated vendor documentation, content readable without scripts, an
+  interface operable through the accessibility tree, no hidden text for AI.
 
 ## Skills that work alone
 

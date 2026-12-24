@@ -10,11 +10,12 @@ one does not override it.
 
 ### State
 
-Manifests 3.59.0, 193 skills, 45 agents. Since this handover was first
+Manifests 3.61.0, 201 skills, 45 agents, in ten trees. Since this handover was first
 written: `session-learning` (#157), project profiles (#158),
 `project-pricing` (#159), owner conventions (#164), the smaller items
-(#165), the installer that never replaces what it did not install (#166) and
-planted faults in the six validators (#167). #141 to #155 are on `dev`, and
+(#165), the installer that never replaces what it did not install (#166),
+planted faults in the six validators (#167), and the growth tree, eight
+skills (#171, #172). #141 to #155 are on `dev`, and
 `main` was promoted to 3.54.0 by #146. The Control Center redesign, phase 13,
 is complete. Phase 14 has `test-integrity`, `test-author` with its enforced
 blindness, `living-docs` and `schema-evolution`, each challenged by an
@@ -34,8 +35,11 @@ in a local folder the owner holds.
    restoring them is the owner's call. The owner's first session-learning
    review, the `pricing` section and `engineering.conventions_file` of their
    configuration are theirs to start.
-2. Phase 12: chantier D, the `growth/` tree, uncommitted in the worktree
-   `~/Importants/craft-wt/growth`, to rebase onto `dev`; then E and F.
+2. Phase 12: E (`support-bot-engineering`, `knowledge-base-design`), then F
+   (fallback chains, tool-result compression, a local gateway and key
+   registry, `sandboxed-execution`). D is done; its old worktree
+   `~/Importants/craft-wt/growth` (branch `wip/growth-tree`) is superseded
+   and can be removed by the owner.
 3. The owner: the demo's music and licence, viewing both versions, and a
    reinstall (`bash install.sh --all`) so the installed suite matches the
    repository; the Control Center showed 21 installed items differing, 15 of

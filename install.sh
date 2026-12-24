@@ -14,6 +14,7 @@
 #   bash install.sh --career       job search and applications, 7 skills
 #   bash install.sh --opportunity  ideation, hackathons, business, 9 skills
 #   bash install.sh --media        project demo and presentation videos, 7 skills and 2 agents
+#   bash install.sh --growth       search, answer-engine and agent visibility, 8 skills
 #   bash install.sh --shared       the 2 cross domain skills only
 #   bash install.sh --all          everything, all skills and 44 agents
 #   bash install.sh --group a,b    only these categories
@@ -101,6 +102,7 @@ RESEARCH_GROUPS="research"
 CAREER_GROUPS="career"
 OPPORTUNITY_GROUPS="opportunity/ideation opportunity/hackathons opportunity/business"
 MEDIA_GROUPS="media"
+GROWTH_GROUPS="growth"
 SHARED_GROUPS="shared"
 
 MODE="install"
@@ -112,6 +114,7 @@ WANT_RESEARCH="no"
 WANT_CAREER="no"
 WANT_OPPORTUNITY="no"
 WANT_MEDIA="no"
+WANT_GROWTH="no"
 WANT_SHARED_ONLY="no"
 SELECTED_SKILLS=""
 SELECTED_GROUPS=""
@@ -152,11 +155,12 @@ while [ $# -gt 0 ]; do
     --career)      WANT_CAREER="yes";      SCOPE_GIVEN="yes" ;;
     --opportunity) WANT_OPPORTUNITY="yes"; SCOPE_GIVEN="yes" ;;
     --media)       WANT_MEDIA="yes";       SCOPE_GIVEN="yes" ;;
+    --growth)      WANT_GROWTH="yes";      SCOPE_GIVEN="yes" ;;
     --shared)      WANT_SHARED_ONLY="yes"; SCOPE_GIVEN="yes" ;;
     --all)
       WANT_WRITING="yes"; WANT_DOCUMENTS="yes"; WANT_ENGINEERING="yes"
       WANT_SECURITY="yes"; WANT_RESEARCH="yes"; WANT_CAREER="yes"
-      WANT_OPPORTUNITY="yes"; WANT_MEDIA="yes"
+      WANT_OPPORTUNITY="yes"; WANT_MEDIA="yes"; WANT_GROWTH="yes"
       SCOPE_GIVEN="yes"
       ;;
     --group=*|--groups=*|--category=*)
@@ -323,10 +327,10 @@ See the full list with: bash install.sh --list"
 }
 
 all_groups() {
-  printf '%s %s %s %s %s %s %s %s %s' \
+  printf '%s %s %s %s %s %s %s %s %s %s' \
     "$WRITING_GROUPS" "$DOCUMENT_GROUPS" "$ENGINEERING_GROUPS" \
     "$SECURITY_GROUPS" "$RESEARCH_GROUPS" "$CAREER_GROUPS" \
-    "$OPPORTUNITY_GROUPS" "$MEDIA_GROUPS" "$SHARED_GROUPS"
+    "$OPPORTUNITY_GROUPS" "$MEDIA_GROUPS" "$GROWTH_GROUPS" "$SHARED_GROUPS"
 }
 
 # Absolute path of a skill, whatever tree holds it.
@@ -384,6 +388,7 @@ active_groups() {
   [ "$WANT_CAREER" = "yes" ]      && groups="$groups $CAREER_GROUPS"
   [ "$WANT_OPPORTUNITY" = "yes" ] && groups="$groups $OPPORTUNITY_GROUPS"
   [ "$WANT_MEDIA" = "yes" ]       && groups="$groups $MEDIA_GROUPS"
+  [ "$WANT_GROWTH" = "yes" ]      && groups="$groups $GROWTH_GROUPS"
   # The cross domain pair belongs to every scope: every tree calls it.
   [ -n "$groups" ] && groups="$groups $SHARED_GROUPS"
   # deduplicate, since --group shared --writing would list it twice
@@ -445,7 +450,8 @@ removing_everything() {
   [ "$WANT_WRITING" = "yes" ] && [ "$WANT_DOCUMENTS" = "yes" ] \
     && [ "$WANT_ENGINEERING" = "yes" ] && [ "$WANT_SECURITY" = "yes" ] \
     && [ "$WANT_RESEARCH" = "yes" ] && [ "$WANT_CAREER" = "yes" ] \
-    && [ "$WANT_OPPORTUNITY" = "yes" ] && [ "$WANT_MEDIA" = "yes" ] && return 0
+    && [ "$WANT_OPPORTUNITY" = "yes" ] && [ "$WANT_MEDIA" = "yes" ] \
+    && [ "$WANT_GROWTH" = "yes" ] && return 0
   [ "$WANT_SHARED_ONLY" = "yes" ] && return 0
   return 1
 }
@@ -629,7 +635,7 @@ Pass a scope instead:
 }
 
 interactive_select() {
-  local writing documents engineering security research career opportunity media
+  local writing documents engineering security research career opportunity media growth
   local total answer picked
 
   open_tty || no_terminal
@@ -642,8 +648,9 @@ interactive_select() {
   career="$(count_in "$CAREER_GROUPS")"
   opportunity="$(count_in "$OPPORTUNITY_GROUPS")"
   media="$(count_in "$MEDIA_GROUPS")"
+  growth="$(count_in "$GROWTH_GROUPS")"
   total=$((writing + documents + engineering + security + research \
-    + career + opportunity + media + $(count_in "$SHARED_GROUPS")))
+    + career + opportunity + media + growth + $(count_in "$SHARED_GROUPS")))
 
   {
     printf '\nCraft Suite\n\n'
@@ -656,9 +663,10 @@ interactive_select() {
     printf '   6) Career                  %2s skills   job search, CV, interviews\n' "$career"
     printf '   7) Opportunity             %2s skills   ideation, hackathons, business\n' "$opportunity"
     printf '   8) Media                   %2s skills   project demo and presentation videos\n' "$media"
-    printf '   9) Everything             %3s skills   plus %s agents\n' "$total" "$(count_agents_in all)"
-    printf '  10) Individual skills, chosen by name\n'
-    printf '  11) One or more categories, for example genres only\n\n'
+    printf '   9) Growth                  %2s skills   search, answer-engine and agent visibility\n' "$growth"
+    printf '  10) Everything             %3s skills   plus %s agents\n' "$total" "$(count_agents_in all)"
+    printf '  11) Individual skills, chosen by name\n'
+    printf '  12) One or more categories, for example genres only\n\n'
     printf 'Every choice also installs the 2 cross domain skills, self-critique and\n'
     printf 'project-brief, because every tree calls them.\n\n'
     printf 'Several numbers may be given, separated by spaces. For example: 1 2\n'
@@ -677,11 +685,12 @@ interactive_select() {
       6) WANT_CAREER="yes" ;;
       7) WANT_OPPORTUNITY="yes" ;;
       8) WANT_MEDIA="yes" ;;
-      9) WANT_WRITING="yes"; WANT_DOCUMENTS="yes"; WANT_ENGINEERING="yes"
+      9) WANT_GROWTH="yes" ;;
+      10) WANT_WRITING="yes"; WANT_DOCUMENTS="yes"; WANT_ENGINEERING="yes"
          WANT_SECURITY="yes"; WANT_RESEARCH="yes"; WANT_CAREER="yes"
-         WANT_OPPORTUNITY="yes"; WANT_MEDIA="yes" ;;
-      10) select_individual_skills ;;
-      11) select_categories ;;
+         WANT_OPPORTUNITY="yes"; WANT_MEDIA="yes"; WANT_GROWTH="yes" ;;
+      11) select_individual_skills ;;
+      12) select_categories ;;
       *) die "Not one of the offered choices: $picked" ;;
     esac
   done
@@ -690,6 +699,7 @@ interactive_select() {
      && [ "$WANT_ENGINEERING" = "no" ] && [ "$WANT_SECURITY" = "no" ] \
      && [ "$WANT_RESEARCH" = "no" ] && [ "$WANT_CAREER" = "no" ] \
      && [ "$WANT_OPPORTUNITY" = "no" ] && [ "$WANT_MEDIA" = "no" ] \
+     && [ "$WANT_GROWTH" = "no" ] \
      && [ "$WANT_SHARED_ONLY" = "no" ] \
      && [ -z "${SELECTED_SKILLS// /}" ] && [ -z "${SELECTED_GROUPS// /}" ]; then
     die "Nothing selected. Nothing installed."

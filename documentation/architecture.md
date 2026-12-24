@@ -2,8 +2,8 @@
 
 ## Overview
 
-The Craft Suite is a library of 191 skills in nineteen groups across
-nine trees, plus forty-five agents, shared resources, the configuration contract,
+The Craft Suite is a library of 201 skills in twenty groups across
+ten trees, plus forty-five agents, shared resources, the configuration contract,
 an optional local dashboard, per-domain plugins, documentation, a demonstration
 project and validation scripts. The repository was called
 `claude-writer-suite` until 3.0.0.
@@ -55,6 +55,7 @@ craft-suite/
 │   ├── hackathons/         3
 │   └── business/           3
 ├── media/                  7 skills
+├── growth/                 3 skills
 ├── config/                configuration template and field reference
 ├── control-center/        optional local dashboard, zero dependency
 ├── plugins/               per-domain plugin bundles, generated from the trees
@@ -63,7 +64,7 @@ craft-suite/
 └── tests/
 ```
 
-The nine trees do not depend on each other. `shared/` is the exception by
+The ten trees do not depend on each other. `shared/` is the exception by
 design: it depends on nothing and is called by all the others, which is verified
 by `tests/validate-orchestration.sh` check 13. Each of the other trees has one
 constitution that depends on nothing, so any tree can be installed and used on
@@ -148,7 +149,7 @@ Three layers, kept apart.
 
 | Layer | Value |
 |---|---|
-| Skill language | English, all 191 skills and all 45 agents |
+| Skill language | English, every skill and every agent |
 | System language | English: paths, identifiers, config keys, commits, technical documentation |
 | Output language | the recipient's, set per project in the configuration |
 

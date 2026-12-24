@@ -424,13 +424,11 @@ restriction.
 - [x] **A.3. `pentest-attacker` and `pentest-verifier`** (S). #131.
 - [x] **G. Tavily as an optional research provider** (S). #132, the
   `research_provider` field.
-- [ ] **D. The `growth/` tree** (L). Started, not committed: `growth-core`,
-  `seo-technical` and `generative-engine-optimization`, with the tree wired in
-  the installer, the bundles and the validators, sit in the worktree
-  `~/Importants/craft-wt/growth` on branch `wip/growth-tree`, based on
-  `0230170`; it must be rebased onto `dev` before anything else. Still to
-  write: structured data, local and e-commerce and international search, and
-  agent readiness.
+- [x] **D. The `growth/` tree** (L). 3.60.0 (#171) and 3.61.0 (#172):
+  `growth-core`, `seo-technical`, `generative-engine-optimization`,
+  `structured-data`, `local-search`, `commerce-search`,
+  `international-search` and `agent-readiness`, wired in the installer,
+  the `craft-growth` plugin and the validators.
 - [ ] **E. `support-bot-engineering` and `knowledge-base-design`** (M each),
   in `engineering/dev-skills`.
 - [ ] **F. Model routing and token economy** (M). Fallback chains in
