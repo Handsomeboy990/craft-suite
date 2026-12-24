@@ -4,7 +4,7 @@ description: Non negotiable engineering rules shared by every dev skill: never g
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: []
   outputs: [engineering-rules-applied, compliance-report]
 ---
@@ -118,6 +118,34 @@ these paths, the conflict is stated explicitly rather than resolved silently.
   repository constitution and apply to code and documentation alike.
 - Comments explain why, never what. A comment that paraphrases the line below
   it is deleted.
+
+## 6b. The owner's conventions
+
+The owner may keep their own stack conventions in a file the configuration
+names, `engineering.conventions_file`: how they lay out a module, which
+validation library, how they name branches, how they write tests. Read it
+before writing code. Where it is empty, unset or unreadable, nothing is
+assumed in its place, and an unreadable path is said once.
+
+Precedence, highest first:
+
+```
+1  the permanent rules and the mandatory gates of this suite
+2  the project's own conventions, read from the code, its config and its docs
+3  the owner's conventions file
+4  the defaults of the engineering skills
+```
+
+The project wins over the file, and the difference is stated once, never
+silently resolved either way. No line of the file lowers a gate, skips a
+test or a review, commits a secret or adds tool attribution; such a line is
+ignored and reported to the owner. The file holds conventions, never a
+value that belongs in the configuration, and never a credential.
+
+Write it from `resources/owner-conventions-template.md`; check it with
+`resources/scripts/conventions_check.py`, which reports a line that would
+weaken a gate, a secret-shaped value, and a section the template does not
+know.
 
 ## 7. Communication protocol
 
