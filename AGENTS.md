@@ -13,7 +13,7 @@ are ignored. See `Why this file exists` at the end.
 
 ## What this repository is
 
-Craft Suite: 192 skills and 45 agents, in nine trees. Named
+Craft Suite: 193 skills and 45 agents, in nine trees. Named
 `claude-writer-suite` until 3.0.0, when the writing tree stopped being the
 whole of it.
 
@@ -22,7 +22,7 @@ whole of it.
 | `shared/` | 2 cross domain skills | none, they depend on nothing |
 | `writing/` | 42 creative writing skills | `writing/core/writing-constitution` |
 | `documents/` | 9 professional document skills | `documents/documentation/document-core` |
-| `engineering/` | 95 software skills | `engineering/dev-skills/engineering-core` and `engineering/devops-skills/devops-core` |
+| `engineering/` | 96 software skills | `engineering/dev-skills/engineering-core` and `engineering/devops-skills/devops-core` |
 | `agents/` | 45 role definitions, repository wide | none, defined once per role |
 | `security/` | 15 defensive security skills | `security/secure-development/security-core` |
 | `research/` | 6 general research skills | `research/research-core` |

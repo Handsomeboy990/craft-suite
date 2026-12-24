@@ -62,11 +62,14 @@ Hard stop. No production code before this gate returns an approval.
 
 phase: 06
 name: delivery-planning
-skills: delivery-planning
+skills: delivery-planning, project-pricing
 gate: none
 
 Work breakdown into atomic tasks with dependencies, affected modules,
-validation requirements and tests.
+validation requirements and tests. For a client, the modules of the plan
+are the modules of the quote, priced by `project-pricing` from the owner's
+configured rates; a quote asked for before the project starts runs the same
+skill on the scoped first version alone.
 
 ## Phase 07
 
