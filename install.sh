@@ -1405,7 +1405,11 @@ if [ "$MODE" = "remove" ]; then
   exit 0
 fi
 
-bash "$ROOT/tests/validate-structure.sh" >/dev/null 2>&1 || {
+# CRAFT_SKIP_STRUCTURE_CHECK=1 is for the repository's own test scripts, which
+# validate the structure once and then install many times; never set it
+# otherwise.
+[ "${CRAFT_SKIP_STRUCTURE_CHECK:-}" = "1" ] \
+  || bash "$ROOT/tests/validate-structure.sh" >/dev/null 2>&1 || {
   printf 'Structure invalid, installation stopped. Run tests/validate-structure.sh for the detail.\n'
   exit 1
 }
