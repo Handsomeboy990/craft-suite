@@ -59,16 +59,18 @@ here means shape, not a smaller number reached by cutting a corner.
 ## What the Control Center already provides, and what it does not
 
 Real today, per `docs/control-center-evolution.md`: four token components
-(fresh input, cache read, cache creation, output), a deterministic
-optimization score, and evidence-based findings across the seven patterns
-above, all read from actual transcripts, nothing invented.
+(fresh input, cache read, cache creation, output), token accounting by
+period, and evidence-based findings across the patterns above, each ranked by
+the tokens at stake with its measure and basis, all read from actual
+transcripts, nothing invented. The 0 to 100 score this document first named
+was retired in the 2026-12 redesign.
 
 Agent-level usage is collected as of the phase that followed this document's
 first draft: `reader.py` counts agent dispatches by agent and by requested
 model, plus the sidechain records that are the evidence dispatched work
 actually produced messages. `collect()` exposes it, and the text report shows
-it; the browser dashboard does not render it yet, so it is reachable through
-`--json`, `/api/data` and `install.sh --report` only.
+it, and since the redesign the page renders it on the Models screen, with
+the model each dispatch really ran on and tier conformance.
 
 **A correction worth keeping, because the mistake is instructive.** This
 document first stated that the transcripts held "zero `Task` or `Agent` tool
@@ -85,11 +87,12 @@ the other is the fabricated statistic this suite's rules forbid. The
 collector now scans both locations; this document no longer states a figure
 it did not actually measure.
 
-Still not built, and named as such: the browser dashboard panel, and an
-`advisor.py` detection function for agent-level waste (an agent invoked where
-a lighter skill would have done, a model tier stronger than the
-classification justified). Both are now buildable, because the data behind
-them exists.
+Built since: the dashboard panel, on the Models screen, and two agent-level
+detections in `advisor.py`, an agent dispatched many times in one session and
+an agent dispatched for a light session, both stated as correlations. Still
+not built, and named as such: a judgement that a model tier was stronger than
+the slice justified, which the transcripts cannot support because they do
+not carry the slice's classification.
 
 ## The seam, stated once
 
@@ -100,10 +103,10 @@ during the work        token-optimization is followed
 
 after the work          advisor.py reads the transcript
                         a clean session with no qualifying signal produces
-                        no findings and a full score, which is the intended
+                        no findings, which is the intended
                         outcome of following the discipline, not a gap in
                         the advisor's coverage
 ```
 
-A perfect Optimization tab score is not evidence the advisor missed
-something. It is evidence the discipline worked.
+An empty findings table is not evidence the advisor missed something. It is
+evidence the discipline worked.

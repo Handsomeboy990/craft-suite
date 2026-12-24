@@ -24,17 +24,20 @@ Configuration file (no secrets)
         |
         v
 reader.py  (parse and aggregate, standard library only)
-        |     produces: totals, overview, per-session, per-project, per-day,
-        |     tools, skills, models, and per-session evidence for the advisor
+        |     produces: totals, per-session, per-project, per-day, tools,
+        |     skills, models, the usage cube with subagent consumption, token
+        |     accounting by period, the inventory against the repository,
+        |     tier conformance, and per-session evidence with pattern sizes
         v
 advisor.py (pure, deterministic analysis of the evidence)
-        |     produces: optimization score, findings, patterns, opportunities
+        |     produces: findings with tokens at stake, measure, basis and
+        |     action; patterns and opportunities ranked by basis then tokens
         v
 server.py  (loopback HTTP; GET /api/data merges reader + advisor)
         |
         v
-app.html   (single page: dashboard, sessions, analytics, optimization, usage,
-            projects, skills, health, privacy; i18n EN/FR; exports)
+app.html   (single page: Consumption, Models, Suite, Projects, Sources and
+            privacy; a period header; i18n EN/FR; Markdown and JSON export)
 ```
 
 The command line uses the same `reader.py` and `advisor.py`: `install.sh
@@ -75,30 +78,43 @@ deterministic: same input, same output, no I/O, no randomness.
 | large-output | >= 3 outputs above the large-output threshold | informational |
 | broad-scope | one session with many messages, tool types and files together | medium |
 | missing-project-context | a project explored from scratch in >= 3 sessions | medium (aggregate) |
+| agent-fan-out | one agent dispatched >= 4 times in a session | low, medium at >= 8 |
+| agent-on-light-session | an agent dispatched in a session under 15,000 work tokens | low |
+| dispatch-without-recorded-work | dispatches with no subagent record on disk | informational |
 
 Each threshold is a floor: below it, no finding is raised, because the evidence
-is insufficient. A session with no qualifying signal produces no findings and a
-perfect score. The advisor never invents a finding, and it never asserts that a
+is insufficient. A session with no qualifying signal produces no findings. The advisor never invents a finding, and it never asserts that a
 pattern caused waste; it states what happened and what could reduce repetition.
 
-### Scoring, stated exactly
+### What is at stake, stated exactly
 
-Every analysed session starts at 100. Each finding subtracts its severity
-penalty: critical 25, high 15, medium 8, low 4, informational 1. The session
-score is floored at 0. The overall optimization score is the integer mean of the
-session scores. With no analysable sessions the score is null, not 100, because
-absence of data is not evidence of efficiency.
+There is no score. Until #143 every session started at 100 and lost a fixed
+penalty per finding; the number said how many patterns a session showed, not
+where its tokens went, and it was retired in the redesign.
 
-The scoring, thresholds and method string are returned in the data and shown in
-the Optimization tab's Methodology panel, so the number is explainable and
-reproducible.
+Each finding now carries the tokens of the thing it concerns, the name of the
+measure, and its basis:
+
+| Measure | Basis | For |
+|---|---|---|
+| `large-output-tokens`, the output tokens of the large generations | measured | large outputs |
+| `cache-written`, the tokens written to the cache | measured | low context reuse |
+| `agent-output`, the output tokens of the session's subagents | measured | dispatch patterns |
+| `reread-estimate`, `repeated-output-estimate`, `edit-input-estimate`, characters beyond the first occurrence divided by four | estimated | repeated exploration, repeated commands, edit churn |
+| `session-work`, `sessions-work`, the work tokens of the session or sessions | upper bound | broad scope, a project re-explored, older data with no sizes |
+
+Findings and patterns are ranked by basis first, then by tokens: an upper
+bound says where a pattern happened, not what it cost, so it never outranks a
+cost that was measured or estimated. Each finding also names its action and
+the skill that holds the method. The reader records the size of a tool
+result, never its text, and a test pins that boundary.
 
 ## Localization
 
 Strings live in one place: the `I18N` dictionary in `app.html`, with English and
-French, English as the fallback. Advisor findings are localized through the
-`FINDINGS_I18N` templates, which interpolate the real evidence values the advisor
-returns. The advisor itself holds no user-facing prose, so a new language is a
+French, English as the fallback. Advisor findings and their actions are localized
+through the `cat_` and `act_` keys of the same dictionary, and the figures they
+show come from the advisor's data. The advisor itself holds no user-facing prose, so a new language is a
 dictionary addition with no change to the analysis. Language is switched live and
 persisted in `localStorage`.
 
@@ -111,15 +127,13 @@ colours are variables too, so both themes are complete.
 
 ## Reporting and export
 
-Reports are generated client-side from the loaded data, so no new server-side
-file writing is introduced. Formats: JSON (the report object), CSV (the session
-table), HTML (a standalone styled document), and PDF through the browser's own
-print dialog on a print-styled report. The PDF path is a genuine PDF produced by
-the browser, not a renamed HTML file, and it needs no external dependency. Every
-value interpolated into the HTML report is escaped.
-
-Each report states its period, generation time, data sources, the metrics used,
-the data limitations and a privacy note, so it is explainable and reproducible.
+Exports are generated in the browser from the loaded data, with no server-side
+file writing. Two formats since the redesign: a Markdown report of the chosen
+period (consumption by kind, the findings ranked by tokens at stake with their
+action, tier conformance, the installation against the repository) and the
+full data as JSON. The HTML, CSV and print-to-PDF reports of the previous page
+went with it. A report states its period and generation time, and holds
+aggregate figures only, never transcript content.
 
 ## Privacy and security
 
@@ -169,10 +183,11 @@ found by review rather than by writing it:
   ran on, the agent type read from its meta file (two keys only), and the
   session's own message count kept apart; the tests pin the new boundary.
 
-The browser dashboard renders this data in the Agents tab: the dispatch total,
-the dispatched-work records, and the breakdowns by agent and by model, with a
-measured-zero empty state when the layer was not exercised. It is also reachable
-through `--json`, `/api/data` and `install.sh --report`.
+The page renders this data on the Models screen: dispatches by agent with the
+models they really ran on and the models requested, tier conformance, and the
+same agent's work per dispatch on each model; the Consumption screen gives each
+agent's share of the work. It is also reachable through `--json`, `/api/data`
+and `install.sh --report`.
 
 ## What is deliberately not built
 
@@ -197,7 +212,7 @@ reader.py evidence collection
         |
         v
 advisor.py     (add a detection function per new signal)
-app.html       (add a tab or panel and its i18n keys)
+app.html       (add a screen or a panel and its i18n keys, both languages)
 ```
 
 Adding a new telemetry source is a new collector in `reader.py`, an optional new
@@ -209,10 +224,31 @@ of it requires changing the existing pipeline.
 - `control-center/test_advisor.py`: deterministic fixtures covering empty data,
   clean sessions, every finding category, the below-threshold no-invention case,
   the scoring formula, the floor at 0, cross-session logic and determinism.
-- The CI parses `reader.py`, `server.py` and `advisor.py`, runs the advisor
-  tests, extracts the `app.html` script and checks its syntax, and runs the
-  reader and advisor CLIs.
-- Browser verification with Playwright covers every tab, the session detail
-  modal, the export dialog, the theme and language toggles, light and dark,
-  desktop, tablet and mobile widths, with no console errors and no horizontal
-  overflow.
+- The CI parses `reader.py`, `server.py` and `advisor.py`, runs the reader and
+  advisor tests, extracts the `app.html` script and checks its syntax, and runs
+  the reader and advisor CLIs.
+- The redesigned page was checked with Playwright in Chromium on every screen,
+  at 1440, 1024 and 1920 pixels, light and dark, in French: no console error,
+  no horizontal overflow, every control reached by keyboard; the screenshots
+  were read by eye, which found five defects the counts did not.
+
+## The 2026-12 redesign
+
+Agreed with the owner on 2026-10-22 (`docs/control-center-redesign-brief.md`,
+`docs/control-center-redesign-spec.md`), amended on 2026-12-11 to report
+tokens only. Built in five steps, each its own pull request:
+
+| Step | What changed | Pull request |
+|---|---|---|
+| 1 | the reader counts subagent consumption by token kind with the model each dispatch really ran on, and compares the installation with the repository | #126 |
+| 2 | token accounting by period, every breakdown summing to the totals; no price table | #135 |
+| 3 | the advisor ranks findings by tokens at stake, with measure, basis and action; the score is removed; the reader records pattern sizes, never text | #143 |
+| 4a | the inventory of every installed skill and agent, with origin and state against the repository, and tier conformance against `agent-tiers.md` | #149 |
+| 4b | the page rebuilt around the four decisions of the brief: five screens instead of ten tabs, 663 lines instead of 1447, checked in Chromium at three widths and both themes | #150 |
+| 5 | this record, the user documentation in English and French | this change |
+
+What the redesign found on the owner's machine, the first time it ran: the
+subagents did about 83 % of the work over 30 days; 21 installed items
+differed from the repository, 15 of them skills linked to another tool's
+September copy of this suite; and no checkable dispatch had run below its
+tier floor.

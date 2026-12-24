@@ -141,18 +141,12 @@ in `--report`.
 
 ## Reports and export
 
-The Export button generates a report from the loaded data, in the browser, with
-no server-side file writing:
-
-- HTML, a standalone styled document
-- JSON, the full report object
-- CSV, the session table
-- PDF, through your browser's print dialog on a print-styled report; choose Save
-  as PDF. This is a genuine PDF with no external dependency, not a renamed HTML.
-
-Each report states its period, generation time, data sources, the metrics used,
-the data limitations and a privacy note. It contains aggregate statistics and
-finding summaries, never raw transcript content.
+Two exports, generated in the browser from the loaded data, with no
+server-side file writing: **Export report** writes a Markdown report of the
+chosen period (consumption by kind, the findings ranked by tokens at stake
+with their action, tier conformance, the installation against the
+repository), and **Export data** writes the full data as JSON. Both hold
+aggregate figures only, never transcript content.
 
 ## Language and theme
 
