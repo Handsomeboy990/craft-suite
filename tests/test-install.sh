@@ -9,6 +9,9 @@
 
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+bash "$ROOT/tests/validate-structure.sh" >/dev/null 2>&1 \
+  || { printf 'structure invalid, run tests/validate-structure.sh\n'; exit 1; }
+export CRAFT_SKIP_STRUCTURE_CHECK=1
 WORK="$(mktemp -d)"
 MANI=".craft-suite-installed"
 PASS=0 FAIL=0

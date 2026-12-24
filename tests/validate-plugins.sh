@@ -60,6 +60,14 @@ for p in d['plugins']:
 fi
 
 printf 'Check 3: plugin bundles are in sync with the trees\n'
+# install.sh validates the structure before every run; validated once here,
+# the many installs below skip it, which takes this script from minutes to
+# seconds. A broken structure is still an error, reported once.
+if bash "$ROOT/tests/validate-structure.sh" >/dev/null 2>&1; then
+  export CRAFT_SKIP_STRUCTURE_CHECK=1
+else
+  fail "structure invalid, bundles cannot be compared. Run: bash tests/validate-structure.sh"
+fi
 SANDBOX="$(mktemp -d)"
 trap 'rm -rf "$SANDBOX"' EXIT
 printf '%s\n' "$DOMAINS" | while IFS=: read -r dir scope; do
