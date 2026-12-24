@@ -18,7 +18,7 @@ craft-suite/
 ├── shared/           2 cross domain skills, called by every tree
 ├── writing/         42 creative writing skills
 ├── documents/        9 professional document skills
-├── engineering/     95 software skills
+├── engineering/     96 software skills
 ├── agents/          45 role definitions, repository wide
 ├── security/        15 defensive security skills
 ├── research/         6 general research skills
@@ -116,7 +116,7 @@ verified in production.
 | Category | Skills | Question it answers |
 |---|---|---|
 | [dev-skills](../engineering/dev-skills/) | 67 | how a change is made correctly |
-| [delivery-skills](../engineering/delivery-skills/) | 11 | what to build, in what order, with what approval |
+| [delivery-skills](../engineering/delivery-skills/) | 12 | what to build, in what order, with what approval |
 | [devops-skills](../engineering/devops-skills/) | 17 | how the system runs, deploys and restores |
 
 Stack and platform agnostic: the system reads the project it is given rather
