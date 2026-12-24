@@ -18,7 +18,35 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.54.0.
+Nothing since 3.56.0.
+
+## 3.56.0 the Control Center redesigned, a logo, a real demo
+
+- The Control Center redesign is complete. The reader adds the inventory of
+  every installed skill and agent, with origin and state against the
+  repository, and tier conformance against `agent-tiers.md` (#149); the page
+  is rebuilt around four decisions, five screens instead of ten tabs, tokens
+  only, keyboard-sortable tables and charts with table twins, checked in
+  Chromium at three widths and both themes (#150); the user documentation
+  exists in English and French and the redesign is recorded, with a false
+  claim about HTML, CSV and PDF exports corrected (#155).
+- The suite's logo, a carpenter's square closed into a C, with its usage note
+  and every colour pair measured, shown in both readmes (#151).
+- A demo of the agents at work, recorded from real Claude Code runs on a
+  fictional project, in English and French, with ten screenshots and the
+  sources and one command that re-render it (#153, #154).
+- `blind_guard` restricts `test-author` only; a live run showed it had also
+  blocked the main session. `test-integrity` 1.6.0 tells the dispatcher to
+  create a throwing stub before the test author writes against a module that
+  does not exist yet (#152).
+
+## 3.55.0 test-author's blindness enforced
+
+- `blind_guard.py` (test-integrity), a PreToolUse hook declared in
+  `test-author`'s frontmatter and active only while it runs: reads, searches,
+  writes and commands outside the scope the dispatcher writes are refused, and
+  everything is refused without a scope (#148). The owner's decision, from the
+  devils-advocate finding that the read log was only self-reported.
 
 ## 3.54.0 the advisor in tokens, and the phase 14 tools challenged
 
