@@ -211,8 +211,26 @@ bash install.sh --report            the same data as text
 ```
 
 Both read your local session data and report measured patterns. Neither
-asserts that any work was wasted; see `control-center/README.md` for what it
-refuses to claim.
+asserts that any work was wasted; see `documentation/control-center.md` for
+what it refuses to claim.
+
+**Teaching the suite from your own sessions.** Run
+`python3 control-center/learning.py scan` from the repository, then ask for a
+session-learning review. The suite reads your corrections, interruptions and
+tool errors, proposes the smallest edit to the skill or agent in charge with
+its evidence, and changes nothing before you say yes. Each rule you accept is
+measured four weeks later.
+
+**Pricing a client project.** Fill the `pricing` section of the
+configuration once, your currency and day rate at least, then ask for a
+quote. `project-pricing` answers a vision with a viability analysis first,
+prices only a scoped first version, and hands you the quote; it never sends
+it.
+
+**The project profile.** On a new project, the orchestrator proposes a
+profile, landing, front-end application, full stack or API, from the
+manifests, and asks you to confirm it. It decides which steps have no
+purchase on the project, never which gates are kept.
 
 ## 9. Checking it works
 
