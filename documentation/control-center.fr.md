@@ -59,7 +59,7 @@ python3 control-center/reader.py --json   # toutes les données en JSON
 |---|---|
 | Consommation | réduire la consommation : tokens par type, part des subagents, travail par jour, par projet et par agent, constats classés par tokens en jeu avec leur action, sessions les plus lourdes |
 | Modèles | choisir les modèles : modèles réels par session et par agent, conformité des tiers selon `agent-tiers.md`, travail par dispatch d'un même agent sur chaque modèle |
-| Suite | nettoyer la suite : installation comparée au repository, inventaire avec provenance, état et usage, ce qui n'a pas servi depuis 90 jours |
+| Suite | nettoyer la suite : installation comparée au repository, inventaire avec provenance, état et usage, ce qui n'a pas servi depuis 90 jours, et les comptes de l'apprentissage des sessions : incidents non revus, qui était aux commandes, mesures par semaine, règles à revoir |
 | Projets | suivre les projets : dernier travail, sessions, jours actifs, travail, part des agents, jours et constats d'un projet |
 | Sources et confidentialité | d'où vient chaque chiffre, les mesures, et la déclaration de confidentialité |
 
@@ -151,6 +151,7 @@ d'extension : `docs/control-center-evolution.md`, en anglais.
 | le fichier de configuration | les champs non secrets, pour affichage, et `model_routing.strongest` pour la conformité des tiers | les clés qui ressemblent à des identifiants sont écartées par précaution, même si le fichier ne contient aucun secret par contrat |
 | `agent-tiers.md` de `model-routing` | la règle de tier de chaque agent, pour la conformité des tiers | lu dans le repository, ou dans la copie installée ; seules les règles plancher sont jugées |
 | résultats d'outils dans les transcripts | la taille de ce qu'un fichier relu ou une commande répétée a renvoyé | la longueur seule, jamais le texte |
+| le résumé de l'apprentissage des sessions, `summary.json` | incidents non revus par type et par responsable, mesures par semaine, règles à revoir | des comptes seulement, chaque clé vérifiée ; les incidents, qui citent ce qui a été tapé, ne sont jamais lus |
 
 Les comptes de tokens incluent les lectures et les écritures du cache quand le
 runtime les a enregistrées, étiquetées comme telles. Les appels de skills ne
@@ -177,9 +178,11 @@ control-center/
                    repository et la configuration ; compte des tokens,
                    inventaire, conformité des tiers ; rapport en terminal
   advisor.py       analyse pure : constats avec leurs tokens en jeu
+  learning.py      apprentissage des sessions : incidents tirés des transcripts, sans modèle
   app.html         la page unique et autonome, CSS et SVG intégrés
   test_reader.py   tests du lecteur, assertions simples
   test_advisor.py  tests du conseiller, assertions simples
+  test_learning.py tests de l'apprentissage, assertions simples
   README.md        usage, options, confidentialité
 ```
 

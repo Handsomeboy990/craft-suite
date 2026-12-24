@@ -142,6 +142,12 @@ const I18N = {
     search: "Search", all_kinds: "All kinds", kind_skill: "skill", kind_agent: "agent", all_states: "All states",
     state_current: "current", state_differs: "differs", state_none: "not in the repository", name: "Name", kind: "Kind", origin: "Origin", state: "State",
     uses: "Uses", last_used: "Last used", description: "Description", never_used: "Not used in 90 days",
+    learn_title: "Session learning", learn_note: "Counts from the last scan of the transcripts, without a model. The incidents themselves, which quote what was typed, stay in the learning folder and are never read here.",
+    learn_pending: "Not reviewed", learn_last: "Last scan", learn_rules: "Active rules", learn_due: "Rules due for review", learn_none: "No scan yet. Run it from the repository:",
+    learn_review: "Then review the digest in a session with the session-learning skill:", learn_kind: "Incident", learn_count: "Count", learn_charge: "In charge when it happened",
+    learn_weeks: "Weekly metrics", week: "Week", m_corr: "Corrections /100 turns", m_int: "Interruptions /100 turns", m_err: "Tool errors /session", m_mis: "Misuse /session",
+    lk_correction: "correction typed", lk_interruption: "interruption", lk_tool_misuse: "tool misused", lk_tool_error: "tool error", lk_rewrite: "whole-file rewrite",
+    lk_big_output: "oversized output", lk_denied: "refused by a permission or hook", lk_nonzero_exit: "non-zero exit, often intended",
     never_used_note: "Counts explicit Skill calls and agent dispatches only; a skill used implicitly is not counted. A candidate to uninstall from this machine, never deleted from here.",
     reinstall: "To bring this machine level with the repository:", projects: "Projects", last_worked: "Last worked", active_days: "Active days",
     agents_share: "Agents", trend: "Trend", select_project: "Select a project to see its days and findings.", project_days: "{p}: work per day",
@@ -192,6 +198,12 @@ const I18N = {
     search: "Rechercher", all_kinds: "Tous les types", kind_skill: "skill", kind_agent: "agent", all_states: "Tous les états",
     state_current: "à jour", state_differs: "différent", state_none: "hors repository", name: "Nom", kind: "Type", origin: "Provenance", state: "État",
     uses: "Usages", last_used: "Dernier usage", description: "Description", never_used: "Inutilisés depuis 90 jours",
+    learn_title: "Apprentissage des sessions", learn_note: "Comptes du dernier passage sur les transcripts, sans modèle. Les incidents eux-mêmes, qui citent ce qui a été tapé, restent dans le dossier d'apprentissage et ne sont jamais lus ici.",
+    learn_pending: "Non revus", learn_last: "Dernier passage", learn_rules: "Règles actives", learn_due: "Règles à revoir", learn_none: "Aucun passage encore. À lancer depuis le repository :",
+    learn_review: "Puis revoir le digest dans une session avec le skill session-learning :", learn_kind: "Incident", learn_count: "Nombre", learn_charge: "Aux commandes à ce moment",
+    learn_weeks: "Mesures par semaine", week: "Semaine", m_corr: "Corrections /100 tours", m_int: "Interruptions /100 tours", m_err: "Erreurs d'outil /session", m_mis: "Mauvais usages /session",
+    lk_correction: "correction tapée", lk_interruption: "interruption", lk_tool_misuse: "outil mal utilisé", lk_tool_error: "erreur d'outil", lk_rewrite: "fichier réécrit en entier",
+    lk_big_output: "sortie démesurée", lk_denied: "refusé par une permission ou un hook", lk_nonzero_exit: "code de sortie non nul, souvent voulu",
     never_used_note: "Ne compte que les appels explicites au Skill et les dispatches d'agents ; un skill utilisé implicitement n'est pas compté. Candidat à la désinstallation sur cette machine, jamais supprimé d'ici.",
     reinstall: "Pour aligner cette machine sur le repository :", projects: "Projets", last_worked: "Dernier travail", active_days: "Jours actifs",
     agents_share: "Agents", trend: "Tendance", select_project: "Choisissez un projet pour voir ses jours et ses constats.", project_days: "{p} : travail par jour",
@@ -522,6 +534,36 @@ function renderSuite(root) {
   const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
   const idle = inv.items.filter(i => !i.last_used || String(i.last_used).slice(0, 10) < cutoff);
   root.appendChild(panel("s12", t("never_used"), t("never_used_note"), el("p", { class: "muted", text: idle.map(i => i.name).join(", ") || "-" })));
+  renderLearning(root);
+}
+
+function renderLearning(root) {
+  const lr = STATE.data.learning || {};
+  const scanCmd = "python3 control-center/learning.py scan";
+  if (!lr.found) {
+    root.appendChild(panel("s12", t("learn_title"), t("learn_note"), [el("p", { text: t("learn_none") }), el("p", null, el("code", { class: "code", text: scanCmd }))]));
+    return;
+  }
+  const kinds = Object.keys(lr.pending_by_kind || {}).map(k => ({ key: k, count: lr.pending_by_kind[k] })).filter(r => r.count);
+  const rate = v => v == null ? "-" : num(v, 1);
+  root.appendChild(panel("s12", t("learn_title"), t("learn_note"), [
+    el("div", { class: "figs", role: "group", "aria-label": t("learn_title") }, [
+      fig(t("learn_pending"), num(lr.pending, 0)), fig(t("learn_last"), day(lr.last_scan)),
+      fig(t("learn_rules"), num(lr.rules_active, 0)), fig(t("learn_due"), (lr.rules_due || []).join(", ") || "-"),
+    ]),
+    el("div", { class: "grid", style: "margin-top:14px" }, [
+      el("div", { class: "s6" }, table([{ key: "key", label: t("learn_kind"), fmt: r => t("lk_" + r.key) }, { key: "count", label: t("learn_count"), num: true, fmt: r => num(r.count, 0) }], kinds, { sort: "count" })),
+      el("div", { class: "s6" }, table([{ key: "name", label: t("learn_charge"), fmt: r => el("code", { class: "name", text: r.name }) }, { key: "count", label: t("learn_count"), num: true, fmt: r => num(r.count, 0) }], lr.pending_by_charge || [], { sort: "count" })),
+    ]),
+    el("h3", { text: t("learn_weeks") }),
+    table([{ key: "week", label: t("week") }, { key: "sessions", label: t("sessions"), num: true, fmt: r => num(r.sessions, 0) },
+      { key: "corrections_per_100_turns", label: t("m_corr"), num: true, fmt: r => rate(r.corrections_per_100_turns) },
+      { key: "interruptions_per_100_turns", label: t("m_int"), num: true, fmt: r => rate(r.interruptions_per_100_turns) },
+      { key: "tool_errors_per_session", label: t("m_err"), num: true, fmt: r => rate(r.tool_errors_per_session) },
+      { key: "tool_misuse_per_session", label: t("m_mis"), num: true, fmt: r => rate(r.tool_misuse_per_session) }], lr.weeks || [], { sort: "week", dir: "desc" }),
+    el("p", { class: "note", text: t("learn_review") }),
+    el("p", null, el("code", { class: "code", text: "python3 control-center/learning.py digest" })),
+  ]));
 }
 
 function renderProjects(root) {

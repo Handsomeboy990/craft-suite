@@ -57,7 +57,7 @@ python3 control-center/reader.py --json   # the full data as JSON
 |---|---|
 | Consumption | reduce consumption: tokens by kind, the subagents' share, work per day, by project and agent, findings ranked by tokens at stake with their action, the heaviest sessions |
 | Models | choose models: real models per session and agent, tier conformance against `agent-tiers.md`, the same agent's work per dispatch on each model |
-| Suite | clean the suite: the installation against the repository, the inventory with origin, state and use, what was not used in 90 days |
+| Suite | clean the suite: the installation against the repository, the inventory with origin, state and use, what was not used in 90 days, and the session learning counts: incidents not reviewed, who was in charge, weekly metrics, rules due |
 | Projects | follow projects: last work, sessions, active days, work, agents' share, a project's days and findings |
 | Sources and privacy | what each figure is read from, the measures, and the privacy statement |
 
@@ -143,6 +143,7 @@ future telemetry: `docs/control-center-evolution.md`.
 | the configuration file | the non-secret fields, for display, and `model_routing.strongest` for tier conformance | credential-shaped keys are dropped as defence in depth, though the file holds no secret by contract |
 | `model-routing`'s `agent-tiers.md` | each agent's tier rule, for tier conformance | read from the repository, or the installed copy; only floor rules are judged |
 | tool results in the transcripts | the size of what a re-read file or a repeated command returned | the length only, never the text |
+| the session learning summary, `summary.json` | incidents not reviewed by kind and by who was in charge, weekly metrics, rules due | counts only, each key type-checked; the incidents, which quote what was typed, are never read |
 
 Token counts include cache reads and cache creation where the runtime recorded
 them, labelled as such. Skill-invocation counts are explicit `Skill`-tool calls
@@ -168,9 +169,11 @@ control-center/
                    repository and the configuration; token accounting,
                    inventory, tier conformance; the terminal report
   advisor.py       pure analysis: findings with tokens at stake
+  learning.py      session learning: incidents from the transcripts, no model
   app.html         the single self-contained page, inline CSS and SVG
   test_reader.py   reader tests, plain assertions
   test_advisor.py  advisor tests, plain assertions
+  test_learning.py session learning tests, plain assertions
   README.md        usage, options, privacy
 ```
 

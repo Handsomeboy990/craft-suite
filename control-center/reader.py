@@ -23,6 +23,7 @@ import json
 import os
 import sys
 import glob
+import re
 import datetime
 from collections import Counter, defaultdict
 
@@ -1246,6 +1247,68 @@ def accounting_by_period(usage, today=None):
             for p in ACCOUNTING_PERIODS}
 
 
+LEARNING_HOME = os.environ.get(
+    "CRAFT_LEARNING_HOME", os.path.join(HOME, ".claude", "craft-learning")
+)
+LEARNING_KINDS = ("correction", "interruption", "tool_misuse", "tool_error",
+                  "rewrite", "big_output", "denied", "nonzero_exit")
+LEARNING_METRICS = ("corrections_per_100_turns", "interruptions_per_100_turns",
+                    "tool_errors_per_session", "tool_misuse_per_session",
+                    "rewrites_per_session", "big_outputs_per_session")
+
+
+def _count(value):
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else 0
+
+
+def _rate(value):
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def read_learning():
+    """The session-learning summary, counts only.
+
+    learning.py writes summary.json beside the incidents it keeps; the incidents
+    quote what the owner typed, so they are never read here. Only the summary
+    is, and only its known keys, each type-checked, so a hand-edited or foreign
+    file cannot carry text into the page or the report.
+    """
+    path = os.path.join(LEARNING_HOME, "summary.json")
+    try:
+        with open(path, "r", errors="replace") as fh:
+            raw = json.load(fh)
+    except (OSError, ValueError):
+        return {"found": False}
+    if not isinstance(raw, dict):
+        return {"found": False}
+    by_kind = raw.get("pending_by_kind") if isinstance(raw.get("pending_by_kind"), dict) else {}
+    charge = []
+    for item in raw.get("pending_by_charge") or []:
+        if isinstance(item, list) and len(item) == 2:
+            label = _safe_label(item[0])
+            if label:
+                charge.append({"name": label, "count": _count(item[1])})
+    weeks = []
+    for w in raw.get("weeks") or []:
+        if isinstance(w, dict) and isinstance(w.get("week"), str) and re.fullmatch(r"\d{4}-W\d{2}", w["week"]):
+            row = {"week": w["week"], "sessions": _count(w.get("sessions"))}
+            row.update({m: _rate(w.get(m)) for m in LEARNING_METRICS})
+            weeks.append(row)
+    due = [r for r in raw.get("rules_due") or [] if isinstance(r, str) and re.fullmatch(r"R\d{1,4}", r)]
+    last = raw.get("last_scan")
+    return {
+        "found": True,
+        "last_scan": last if isinstance(last, str) and len(last) <= 32 else None,
+        "incidents_total": _count(raw.get("incidents_total")),
+        "pending": _count(raw.get("pending")),
+        "pending_by_kind": {k: _count(by_kind.get(k)) for k in LEARNING_KINDS},
+        "pending_by_charge": charge[:10],
+        "weeks": weeks[-8:],
+        "rules_active": _count(raw.get("rules_active")),
+        "rules_due": due,
+    }
+
+
 def collect():
     """The full data object the server serves and the report prints."""
     installed = read_installed()
@@ -1264,6 +1327,7 @@ def collect():
         "tier_conformance": dict(tier_conformance(usage.get("agent_usage") or [], rules,
                                                   config.get("fields")), rules_file=rules_path),
         "config": config,
+        "learning": read_learning(),
         "notes": {
             "token_source": "real usage figures recorded in local transcripts",
             "privacy": "all data is local; nothing is sent anywhere",
@@ -1388,6 +1452,13 @@ def print_report():
         print(f"Tier conformance      {tc['below_floor']} of {tc['checkable_dispatches']} checkable dispatches"
               f" below the strongest tier ({tc['strongest']}, {tc['strongest_source']});"
               f" {tc['not_checkable_dispatches']} not checkable")
+    lr = data.get("learning") or {}
+    if lr.get("found"):
+        due = ", ".join(lr["rules_due"]) or "none"
+        print(f"Session learning      {lr['pending']} incidents not reviewed,"
+              f" {lr['rules_active']} active rules, due for review: {due}")
+    else:
+        print("Session learning      no scan yet (python3 control-center/learning.py scan)")
     print(line)
     print(f"Installed skills      {inst['skill_count']}  in {inst['skills_dir']}")
     print(f"Installed agents      {inst['agent_count']}  in {inst['agents_dir']}")
