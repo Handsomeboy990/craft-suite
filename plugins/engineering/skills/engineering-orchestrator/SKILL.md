@@ -4,7 +4,7 @@ description: Central routing layer for engineering work: classifies the request,
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.11.0
+  version: 1.12.0
   depends_on: [engineering-core, project-exploration]
   outputs: [task-classification, execution-plan, team-plan, verification-gates, completion-verdict]
 ---
@@ -128,6 +128,14 @@ Adaptation rules:
 
 Composition for multi category requests: merge the plans, deduplicate, and
 keep the earliest position of each step.
+
+The project's profile, `landing`, `frontend-app`, `fullstack` or `api`, is
+read before adapting: it drops the steps that have no purchase on that kind
+of project, with the profile as the stated reason, and never a gate of
+section 4. A change that brings a surface the profile lacks brings that
+surface's steps back. The profiles, what each keeps and drops, and how one is
+suggested from the manifests and confirmed by the owner:
+`resources/project-profiles.md`.
 
 ## 4. Mandatory gates
 

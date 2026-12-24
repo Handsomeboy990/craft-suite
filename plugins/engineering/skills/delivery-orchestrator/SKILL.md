@@ -4,7 +4,7 @@ description: The chief orchestrator, above every agent. Owns a project from spec
 license: MIT
 metadata:
   category: delivery-skills
-  version: 1.8.0
+  version: 1.9.0
   depends_on: [engineering-core, engineering-orchestrator]
   outputs: [phase-plan, team-plan, dispatch-records, delivery-checklist, gate-decisions, delivery-verdict]
 ---
@@ -73,6 +73,12 @@ Depth adapts, presence does not. A phase is never skipped; it is sized.
 
 A small project still passes the validation gate. The proposal is one page,
 and it is still approved before code is written.
+
+The project profile, confirmed by the owner in phase 1 and recorded in the
+brief, drops the steps that have no purchase on that kind of project inside
+the phases, as `engineering-orchestrator`'s `resources/project-profiles.md`
+sets out: a landing has no schema phase work and an API no interface review.
+It drops steps, never a phase and never a gate.
 
 ## 4. Gates
 

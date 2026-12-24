@@ -4,7 +4,7 @@ description: Classifies a task's complexity into one of five tiers, from eleven 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.2.0
+  version: 1.3.0
   depends_on: [engineering-core]
   outputs: [complexity-classification, classification-rationale]
 ---
@@ -174,6 +174,12 @@ slice     once per dispatch, when the slice is cut; a slice carrying the
 | `model-routing` | select a model tier and an effort level |
 | `token-optimization` | set a proportional context budget |
 | verification depth, generally | a CRITICAL task requires an independent verification pass; a TRIVIAL one does not |
+
+The project profile of `engineering-orchestrator`'s
+`resources/project-profiles.md` is not a signal. It removes the steps that
+have no purchase on a kind of project; it never lowers a tier. A landing
+whose change stores what visitors type is sized on that change's signals,
+data integrity and security among them, like any other.
 
 None of these re-derive the tier from the eleven signals. They read the
 classification this skill produced and act on it. A consumer that disagrees
