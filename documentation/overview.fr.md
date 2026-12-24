@@ -19,7 +19,7 @@ craft-suite/
 ├── shared/           2 skills transversaux, appelés par tous les arbres
 ├── writing/         42 skills d'écriture créative
 ├── documents/        9 skills de document professionnel
-├── engineering/     94 skills d'ingénierie
+├── engineering/     96 skills d'ingénierie
 ├── agents/          45 définitions de rôle, transversales au dépôt
 ├── security/        15 skills de sécurité défensive
 ├── research/         6 skills de recherche générale
@@ -119,8 +119,8 @@ en production.
 
 | Catégorie | Skills | Question à laquelle elle répond |
 |---|---|---|
-| [dev-skills](../engineering/dev-skills/) | 66 | comment une modification est faite correctement |
-| [delivery-skills](../engineering/delivery-skills/) | 11 | quoi construire, dans quel ordre, avec quelle approbation |
+| [dev-skills](../engineering/dev-skills/) | 67 | comment une modification est faite correctement |
+| [delivery-skills](../engineering/delivery-skills/) | 12 | quoi construire, dans quel ordre, avec quelle approbation |
 | [devops-skills](../engineering/devops-skills/) | 17 | comment le système tourne, se déploie et se restaure |
 
 Agnostique de la pile et de la plateforme : le système lit le projet qu'on lui
@@ -389,8 +389,16 @@ Les plugins, ce que chaque bundle emporte et la commande du marketplace :
 ## Control Center
 
 Un tableau de bord local optionnel, sans dépendance, qui lit les données de
-session, les skills et la configuration déjà présents sur la machine et montre
-l'usage, les tokens, les modèles, les outils, les projets et l'état du système.
+session, les skills et la configuration déjà présents sur la machine et répond
+à quatre questions sur cinq écrans : où sont allés les tokens, quels modèles
+ont servi le travail, comment l'installation se compare au repository, et ce
+que chaque projet a coûté. Le tout en tokens, jamais en monnaie.
+
+Son écran Suite montre aussi les comptes de l'apprentissage des sessions : les
+incidents que `control-center/learning.py` tire des transcripts sans modèle,
+les corrections tapées, les interruptions, les erreurs d'outil, quel agent ou
+quel skill était aux commandes, et les règles à revoir. La revue elle-même est
+le skill `session-learning`, qui ne change rien avant votre accord.
 
 ```bash
 bash install.sh --control-center     # démarre un serveur local, ouvre le navigateur
@@ -401,6 +409,7 @@ Il est optionnel : chaque skill fonctionne sans lui. Il n'écoute que sur
 `127.0.0.1`, lit des fichiers locaux et ne garde rien en propre. Chaque chiffre
 est lu depuis les données locales réelles ; une mesure qui ne peut être établie
 est affichée comme indisponible, jamais inventée. Détail :
+[control-center.fr.md](control-center.fr.md),
 [control-center/README.md](../control-center/README.md).
 
 ## Validation

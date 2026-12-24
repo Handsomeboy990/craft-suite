@@ -1,8 +1,12 @@
 # Control Center
 
+[Version française](control-center.fr.md)
+
 An optional local dashboard for the suite. It reads the session data, installed
 skills, agents and configuration that already exist on the machine, and shows
-them: usage, tokens, models, tools, skills, projects and system health.
+them around four decisions: where the tokens went, which models served the
+work, how the installation compares with the repository, and what each
+project took.
 
 It is optional. Every skill works without it, and nothing about installing,
 configuring or using a skill depends on it.
@@ -47,20 +51,15 @@ bash install.sh --report                  # a text summary
 python3 control-center/reader.py --json   # the full data as JSON
 ```
 
-## Sections
+## Screens
 
-| Tab | Purpose |
+| Screen | Purpose |
 |---|---|
-| Dashboard | the four token components, sessions, cache reuse |
-| Sessions | a filterable, searchable table; a row opens a detail view with per-session evidence and optimization findings |
-| Analytics | fresh input, output and messages per day, with a date range |
-| Optimization | the Token Optimization Advisor: findings ranked by tokens at stake, recurring patterns, per-session findings and the methodology |
-| Usage | tool calls and explicit skill invocations |
-| Projects | work tokens grouped by project |
-| Skills | installed skills by category, and the agents |
-| Agents | agent-dispatch telemetry: how often a subagent was dispatched and under which model, from the transcripts, with a measured zero when the layer was not exercised |
-| System health | what the Control Center can see on this machine |
-| Privacy | what is read, and what the tool keeps (nothing of its own) |
+| Consumption | reduce consumption: tokens by kind, the subagents' share, work per day, by project and agent, findings ranked by tokens at stake with their action, the heaviest sessions |
+| Models | choose models: real models per session and agent, tier conformance against `agent-tiers.md`, the same agent's work per dispatch on each model |
+| Suite | clean the suite: the installation against the repository, the inventory with origin, state and use, what was not used in 90 days, and the session learning counts: incidents not reviewed, who was in charge, weekly metrics, rules due |
+| Projects | follow projects: last work, sessions, active days, work, agents' share, a project's days and findings |
+| Sources and privacy | what each figure is read from, the measures, and the privacy statement |
 
 ## Token accounting
 
@@ -86,8 +85,9 @@ opportunities to reduce token consumption. It is a separate, pure module
 
 It never invents a finding. Every finding is backed by counts that appear in the
 transcripts, each detection has a documented threshold below which nothing is
-raised, and a session with no qualifying signal produces no findings. Findings describe what was observed and what could reduce
-repetition; they never assert that a pattern caused waste.
+raised, and a session with no qualifying signal produces no findings. Findings
+describe what was observed and what could reduce repetition; they never assert
+that a pattern caused waste.
 
 There is no score any more: a number out of 100 hid where the tokens went.
 Each finding carries what is at stake, in tokens, with its measure and its
@@ -109,18 +109,18 @@ skill that holds the method, such as `token-optimization`, `task-complexity`,
 `model-routing` or `codebase-mapping`. The command line prints the patterns
 in `--report`.
 
-The current page still has a place for the score, which now reads as not
-available; the page that replaces it is step 4 of the redesign, phase 13 of
-`docs/ROADMAP.md`.
+Every screen reads the period chosen in the header, 7, 30 or 90 days or all
+recorded time, except where a panel says it covers all time. The page is in
+English and French, light and dark, and every chart has a table twin.
 
 ## Reports and export
 
-Reports are generated in the browser from the loaded data, with no server-side
-file writing. HTML, JSON, CSV and PDF are supported; PDF uses the browser's own
-print dialog on a print-styled report, so it is a genuine PDF with no external
-dependency. Each report states its period, sources, metrics, limitations and a
-privacy note, and contains aggregate statistics only, never raw transcript
-content.
+Two exports, generated in the browser from the loaded data, with no
+server-side file writing: **Export report** writes a Markdown report of the
+chosen period (consumption by kind, the findings ranked by tokens at stake
+with their action, tier conformance, the installation against the
+repository), and **Export data** writes the full data as JSON. Both hold
+aggregate figures only, never transcript content.
 
 ## Language and theme
 
@@ -140,7 +140,10 @@ future telemetry: `docs/control-center-evolution.md`.
 | the suite's repository, when found | the skills and agents the suite holds, compared with the installation | read from the repository's own trees; absent, no comparison is shown |
 | the skills directory | installed skills by category | a directory listing, not an assumption |
 | the agents directory | installed agents | the same |
-| the configuration file | the non-secret fields, for display | credential-shaped keys are dropped as defence in depth, though the file holds no secret by contract |
+| the configuration file | the non-secret fields, for display, and `model_routing.strongest` for tier conformance | credential-shaped keys are dropped as defence in depth, though the file holds no secret by contract |
+| `model-routing`'s `agent-tiers.md` | each agent's tier rule, for tier conformance | read from the repository, or the installed copy; only floor rules are judged |
+| tool results in the transcripts | the size of what a re-read file or a repeated command returned | the length only, never the text |
+| the session learning summary, `summary.json` | incidents not reviewed by kind and by who was in charge, weekly metrics, rules due | counts only, each key type-checked; the incidents, which quote what was typed, are never read |
 
 Token counts include cache reads and cache creation where the runtime recorded
 them, labelled as such. Skill-invocation counts are explicit `Skill`-tool calls
@@ -151,19 +154,27 @@ guessing at it.
 
 - The server binds to loopback and never to a public interface.
 - It reads the transcripts and configuration and keeps no separate store of its
-  own, so there is nothing of its own to leak or to clear. The Privacy tab states
-  this and, when asked to clear analytics, explains that it holds none and points
-  at the transcript files the user can delete themselves.
+  own, so there is nothing of its own to leak or to clear. The Sources and
+  privacy screen states this and, when asked to clear derived data, explains
+  that it holds none and names the transcript folder the user can clear
+  themselves.
 - The configuration reader never emits a credential.
 
 ## Files
 
 ```
 control-center/
-  server.py    stdlib HTTP server, loopback only, free-port detection
-  reader.py    reads transcripts, installed skills and agents, configuration
-  app.html     the single self-contained page, inline CSS and hand-authored SVG
-  README.md    usage, options, privacy
+  server.py        stdlib HTTP server, loopback only, free-port detection
+  reader.py        reads transcripts, installed skills and agents, the
+                   repository and the configuration; token accounting,
+                   inventory, tier conformance; the terminal report
+  advisor.py       pure analysis: findings with tokens at stake
+  learning.py      session learning: incidents from the transcripts, no model
+  app.html         the single self-contained page, inline CSS and SVG
+  test_reader.py   reader tests, plain assertions
+  test_advisor.py  advisor tests, plain assertions
+  test_learning.py session learning tests, plain assertions
+  README.md        usage, options, privacy
 ```
 
 ## Requirements

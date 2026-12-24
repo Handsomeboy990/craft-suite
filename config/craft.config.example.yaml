@@ -115,6 +115,28 @@ career:
   # Optional. Stated by the candidate or left empty; never guessed.
   salary_floor: ""
 
+# Read by project-pricing. The owner's own rates: a quote stops, naming the
+# field, when currency or day_rate is empty. Never guessed, never written in a
+# skill. Personal business data: never commit real values.
+pricing:
+  currency: ""               # ISO 4217 code: EUR, XOF, USD...
+  day_rate: ""               # the standard day rate, in that currency
+  friend_day_rate: ""        # optional; a friend price needs a floor
+  floor_day_rate: ""         # optional; else computed from the three below
+  monthly_min_income: ""
+  monthly_costs: ""
+  billable_days_per_month: ""
+  rounding: ""               # optional; a friend price is rounded down to it
+  milestones: [40, 30, 30]   # percentages: signature first, delivery last
+  warranty_days: ""
+  maintenance_monthly: ""    # optional, a range: [low, high]
+  code_speedup: 1            # measured on past projects; shortens the calendar, never the price
+  calendar_buffer_weeks: 1
+  days_per_week: 5
+  uncertainty_margins: [0, 15, 30]   # extra days, in percent: low, medium, high
+  international_day_rate: ""  # optional, for a client billed outside the local zone
+  international_currency: ""
+
 # Read by the media/ skills. Every field has a default, so this section may be
 # absent. Never put a voice service key here.
 media:

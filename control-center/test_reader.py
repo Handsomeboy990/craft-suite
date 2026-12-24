@@ -904,6 +904,100 @@ check("report: billions are shown as B", "3.0B" in report)
 check("report: no currency in the report", "$" not in report and "USD" not in report)
 
 
+# Tier conformance and the inventory.
+with tempfile.TemporaryDirectory() as repo:
+    tiers = os.path.join(repo, reader.TIERS_FILE)
+    os.makedirs(os.path.dirname(tiers))
+    with open(tiers, "w") as fh:
+        fh.write("| Agent | Tier rule |\n|---|---|\n"
+                 "| `pr-reviewer` | `independent-verifier-floor`, every dispatch |\n"
+                 "| `security-engineer` | `security-driving-signal`, every dispatch |\n"
+                 "| `frontend-engineer` | table; `security-driving-signal` on any auth |\n"
+                 "| `principal-engineer` | lead |\n"
+                 "| `ui-ux-engineer` | table |\n")
+    rules, path = reader.read_tier_rules(repo)
+check("tiers: each rule kind read", {k: v[0] for k, v in rules.items()} == {
+    "pr-reviewer": "floor", "security-engineer": "floor", "frontend-engineer": "conditional",
+    "principal-engineer": "lead", "ui-ux-engineer": "table"})
+usage_agents = [
+    {"agent": "pr-reviewer", "dispatch_models": [["claude-opus-5-5", 9], ["claude-sonnet-5-5", 2]]},
+    {"agent": "frontend-engineer", "dispatch_models": [["claude-sonnet-5-5", 4]]},
+    {"agent": "mystery", "dispatch_models": [[None, 1]]},
+]
+tc = reader.tier_conformance(usage_agents, rules)
+pr = [r for r in tc["agents"] if r["agent"] == "pr-reviewer"][0]
+check("tiers: a floor agent below the strongest tier is counted, by the default mapping",
+      pr["below_floor"] == 2 and pr["expected"] == "opus" and tc["strongest_source"] == "default mapping")
+check("tiers: a conditional rule is shown, never judged",
+      [r for r in tc["agents"] if r["agent"] == "frontend-engineer"][0]["checkable"] is False)
+check("tiers: totals split checkable and not", tc["checkable_dispatches"] == 11 and tc["not_checkable_dispatches"] == 5
+      and tc["below_floor"] == 2)
+check("tiers: the floor agents with breaches come first", tc["agents"][0]["agent"] == "pr-reviewer")
+tc2 = reader.tier_conformance(usage_agents, rules, {"model_routing": {"strongest": "sonnet"}})
+check("tiers: the configured strongest model is the one expected",
+      tc2["strongest"] == "sonnet" and tc2["strongest_source"] == "configuration"
+      and [r for r in tc2["agents"] if r["agent"] == "pr-reviewer"][0]["below_floor"] == 9)
+_orig_skills = reader.SKILLS_DIR
+with tempfile.TemporaryDirectory() as empty_skills:
+    reader.SKILLS_DIR = empty_skills
+    try:
+        none_rules = reader.read_tier_rules(None)
+    finally:
+        reader.SKILLS_DIR = _orig_skills
+check("tiers: no rules file anywhere, nothing invented", none_rules == ({}, None))
+
+with tempfile.TemporaryDirectory() as base:
+    repo = os.path.join(base, "repo")
+    other = os.path.join(base, "other", "skills", "code-review-protocol")
+    for d in (os.path.join(repo, "engineering", "dev-skills", "api-design"),
+              os.path.join(repo, "engineering", "dev-skills", "code-review-protocol"),
+              os.path.join(repo, "engineering", "dev-skills", "living-docs"), other,
+              os.path.join(base, "installed")):
+        os.makedirs(d, exist_ok=True)
+    for d in ("api-design", "code-review-protocol", "living-docs"):
+        with open(os.path.join(repo, "engineering", "dev-skills", d, "SKILL.md"), "w") as fh:
+            fh.write("---\nname: %s\n---\nnew\n" % d)
+    with open(os.path.join(other, "SKILL.md"), "w") as fh:
+        fh.write("---\nname: code-review-protocol\n---\nold\n")
+    inst = os.path.join(base, "installed")
+    os.makedirs(os.path.join(inst, "api-design"))
+    with open(os.path.join(inst, "api-design", "SKILL.md"), "w") as fh:
+        fh.write("---\nname: api-design\n---\nnew\n")
+    os.symlink(other, os.path.join(inst, "code-review-protocol"))
+    installed = {"skills": [
+        {"name": "api-design", "path": os.path.join(inst, "api-design"), "link": None},
+        {"name": "code-review-protocol", "path": os.path.join(inst, "code-review-protocol"),
+         "link": os.path.realpath(os.path.join(inst, "code-review-protocol"))}],
+        "agent_details": []}
+    repository = {"found": True, "path": repo, "agents": [], "skills": [
+        {"name": n, "tree": "engineering", "dir": os.path.join(repo, "engineering", "dev-skills", n)}
+        for n in ("api-design", "code-review-protocol", "living-docs")]}
+    inv = reader.inventory(installed, repository, {"skills": [["api-design", 4]],
+                                                  "skill_last_used": {"api-design": "2026-12-10"}})
+    by = {i["name"]: i for i in inv["items"]}
+check("inventory: a copy identical to the repository is current, with its use",
+      by["api-design"]["state"] == "current" and by["api-design"]["origin"] == "repository copy"
+      and by["api-design"]["uses"] == 4)
+check("inventory: a skill linked from another tool names where it comes from, and differs",
+      by["code-review-protocol"]["origin"].startswith("linked from ") and by["code-review-protocol"]["state"] == "differs")
+check("inventory: what the repository has and this machine lacks",
+      inv["missing"] == [{"kind": "skill", "name": "living-docs", "tree": "engineering"}] and inv["differs"] == 1)
+
+
+def build_dispatch_models(root):
+    write_fixture(root, "proj", "s-dm", [_assistant("s-dm", "2026-04-01T09:00:00Z")])
+    write_subagent_fixture(root, "proj", "s-dm", "agent-x1", [
+        _assistant("s-dm", "2026-04-01T09:01:00Z", isSidechain=True, model="claude-opus-5-5"),
+        _assistant("s-dm", "2026-04-01T09:02:00Z", isSidechain=True, model="claude-opus-5-5"),
+        _assistant("s-dm", "2026-04-01T09:03:00Z", isSidechain=True, model="claude-haiku-5-5"),
+    ])
+
+
+u = read_with_fixture(build_dispatch_models)
+dm = [a for a in u["agent_usage"]][0]["dispatch_models"]
+check("dispatch models: one dispatch counted once, on the model most of its messages used",
+      dm == [["claude-opus-5-5", 1]])
+
 if __name__ == "__main__":
     print("%d passed, %d failed" % (PASS, FAIL))
     sys.exit(1 if FAIL else 0)

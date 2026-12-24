@@ -1,7 +1,47 @@
-# Continuity, 2026-12-11
+# Continuity, 2026-12-24
 
 State of the repository for whoever takes it over, human or agent. Written to
 `engineering/dev-skills/project-continuity/resources/continuity-template.md`.
+
+## Handover, 2026-12-24: where the work stopped
+
+Read this section first; the 2026-12-11 handover below stays true where this
+one does not override it.
+
+### State
+
+Manifests 3.58.0, 193 skills, 45 agents. Since this handover was first
+written: `session-learning` (#157), project profiles (#158) and
+`project-pricing` (#159). #141 to #155 are on `dev`, and
+`main` was promoted to 3.54.0 by #146. The Control Center redesign, phase 13,
+is complete. Phase 14 has `test-integrity`, `test-author` with its enforced
+blindness, `living-docs` and `schema-evolution`, each challenged by an
+independent devils-advocate run and fixed (#144). The logo is in
+`docs/assets/logo`; the demo's sources are in `docs/demo`, and its kit, with
+the raw traces that name the recording machine, stays outside the repository
+in a local folder the owner holds.
+
+### What remains, in order
+
+1. Phase 14: owner conventions, the smaller items, then the switch over,
+   where the owner uninstalls Forge locally. The owner's first
+   session-learning review, and the `pricing` section of their
+   configuration, are theirs to start.
+2. Phase 12: chantier D, the `growth/` tree, uncommitted in the worktree
+   `~/Importants/craft-wt/growth`, to rebase onto `dev`; then E and F.
+3. The owner: the demo's music and licence, viewing both versions, and a
+   reinstall (`bash install.sh --all`) so the installed suite matches the
+   repository; the Control Center showed 21 installed items differing, 15 of
+   them craft skills linked to Forge's September copy.
+
+### Constraints learned since
+
+- The first live run of `test-author` showed that a PreToolUse hook gets
+  `agent_type` inside a subagent and nothing in the main session; a guard
+  wired in settings must restrict by that field.
+- An independent challenger found 13 real defects in scripts whose own tests,
+  each checked by planted faults, all passed: planted faults cover only the
+  faults their author imagined. Challenge before release.
 
 ## Handover, 2026-12-11: where the work stopped
 

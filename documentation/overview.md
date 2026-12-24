@@ -18,7 +18,7 @@ craft-suite/
 ├── shared/           2 cross domain skills, called by every tree
 ├── writing/         42 creative writing skills
 ├── documents/        9 professional document skills
-├── engineering/     94 software skills
+├── engineering/     96 software skills
 ├── agents/          45 role definitions, repository wide
 ├── security/        15 defensive security skills
 ├── research/         6 general research skills
@@ -115,8 +115,8 @@ verified in production.
 
 | Category | Skills | Question it answers |
 |---|---|---|
-| [dev-skills](../engineering/dev-skills/) | 66 | how a change is made correctly |
-| [delivery-skills](../engineering/delivery-skills/) | 11 | what to build, in what order, with what approval |
+| [dev-skills](../engineering/dev-skills/) | 67 | how a change is made correctly |
+| [delivery-skills](../engineering/delivery-skills/) | 12 | what to build, in what order, with what approval |
 | [devops-skills](../engineering/devops-skills/) | 17 | how the system runs, deploys and restores |
 
 Stack and platform agnostic: the system reads the project it is given rather
@@ -381,8 +381,16 @@ The plugins, what each bundle carries and the marketplace command:
 ## Control Center
 
 An optional local dashboard, zero dependency, that reads the session data,
-skills and configuration already on the machine and shows usage, tokens, models,
-tools, projects and system health.
+skills and configuration already on the machine and answers four questions on
+five screens: where the tokens went, which models served the work, how the
+installation compares with the repository, and what each project took. All of
+it in tokens, never in a currency.
+
+Its Suite screen also shows the counts of session learning: the incidents
+`control-center/learning.py` reads from the transcripts without a model,
+the corrections you typed, interruptions, tool errors, which agent or skill
+was in charge, and the rules due for review. The review itself is the
+`session-learning` skill, and it changes nothing before you approve.
 
 ```bash
 bash install.sh --control-center     # starts a local server, opens the browser
@@ -392,7 +400,8 @@ bash install.sh --report             # the same figures as a terminal report
 It is optional: every skill works without it. It binds to `127.0.0.1` only,
 reads local files, and keeps nothing of its own. Every figure is read from the
 real local data; a metric that cannot be established is shown as unavailable,
-never invented. Detail: [control-center/README.md](../control-center/README.md).
+never invented. Detail: [control-center.md](control-center.md),
+[control-center/README.md](../control-center/README.md).
 
 ## Validation
 

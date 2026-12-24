@@ -30,9 +30,9 @@ craft-suite/
 │   ├── administrative/     1
 │   ├── publishing/         2
 │   └── communication/      2
-├── engineering/           94 skills
-│   ├── dev-skills/        66
-│   ├── delivery-skills/   11
+├── engineering/           96 skills
+│   ├── dev-skills/        67
+│   ├── delivery-skills/   12
 │   └── devops-skills/     17
 ├── agents/                45 role definitions, repository wide
 │   ├── core/              13

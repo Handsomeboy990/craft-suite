@@ -1372,7 +1372,13 @@ if [ "$WITH_AGENTS" = "yes" ]; then
   while IFS= read -r agent; do
     [ -n "$agent" ] || continue
     mkdir -p "$AGENT_TARGET"
-    cp "$agent" "$AGENT_TARGET/$(basename "$agent")"
+    # An agent's hook names an installed script by the default skills folder;
+    # when the skills went elsewhere, the path follows them.
+    if [ "$TARGET" != "$HOME/.claude/skills" ]; then
+      sed "s#\$HOME/.claude/skills#${TARGET}#g" "$agent" > "$AGENT_TARGET/$(basename "$agent")"
+    else
+      cp "$agent" "$AGENT_TARGET/$(basename "$agent")"
+    fi
     acount=$((acount + 1))
   done < <(agents)
   [ "$acount" -gt 0 ] \

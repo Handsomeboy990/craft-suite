@@ -50,13 +50,18 @@ jobs:
           python3 -c "import ast; ast.parse(open('control-center/reader.py').read())"
           python3 -c "import ast; ast.parse(open('control-center/server.py').read())"
           python3 -c "import ast; ast.parse(open('control-center/advisor.py').read())"
+          python3 -c "import ast; ast.parse(open('control-center/learning.py').read())"
           python3 control-center/reader.py --json > /dev/null
           python3 control-center/advisor.py > /dev/null
           python3 control-center/test_advisor.py
           python3 control-center/test_reader.py
+          python3 control-center/test_learning.py
           python3 engineering/dev-skills/test-integrity/resources/scripts/test_scripts.py
+          python3 engineering/dev-skills/test-integrity/resources/scripts/test_blind_guard.py
           python3 engineering/dev-skills/living-docs/resources/scripts/test_docs_check.py
           python3 engineering/dev-skills/schema-evolution/resources/scripts/test_ledger_check.py
+          python3 engineering/dev-skills/engineering-orchestrator/resources/scripts/test_profile_guess.py
+          python3 engineering/delivery-skills/project-pricing/resources/scripts/test_quote.py
           python3 tests/check-app-js.py
 
       - name: Shell syntax

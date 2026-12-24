@@ -1,6 +1,6 @@
 # delivery-skills
 
-Project delivery system. Eleven skills that take a specification, brief, PRD or
+Project delivery system. Twelve skills that take a specification, brief, PRD or
 client requirement to a delivered, verified, documented system.
 
 Where `dev-skills` answers how a change is made correctly, this category
@@ -42,6 +42,7 @@ constitution still applies to every file: no emoji, no em dash.
 | Skill | Responsibility |
 |---|---|
 | `delivery-planning` | milestones and atomic tasks in dependency order |
+| `project-pricing` | viability first, a scoped first version, effort per module, the price from the owner's configured rates |
 | `implementation-integrity` | no fake functionality on any reachable path |
 | `scope-and-change-control` | no silent scope growth, no silent architecture drift |
 

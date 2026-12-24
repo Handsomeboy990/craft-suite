@@ -214,8 +214,26 @@ bash install.sh --report            les mêmes données en texte
 ```
 
 Les deux lisent vos données de session locales et rapportent des motifs
-mesurés. Aucun n'affirme qu'un travail a été gaspillé ; `control-center/README.md`
-dit ce qu'il refuse de prétendre.
+mesurés. Aucun n'affirme qu'un travail a été gaspillé ;
+`documentation/control-center.fr.md` dit ce qu'il refuse de prétendre.
+
+**Faire apprendre la suite de vos propres sessions.** Lancez
+`python3 control-center/learning.py scan` depuis le repository, puis demandez
+une revue session-learning. La suite lit vos corrections, vos interruptions et
+les erreurs d'outil, propose la plus petite modification au skill ou à l'agent
+qui était aux commandes, avec ses preuves, et ne change rien avant votre
+accord. Chaque règle acceptée est mesurée quatre semaines plus tard.
+
+**Chiffrer un projet client.** Remplissez une fois la section `pricing` de la
+configuration, au moins votre devise et votre tarif journalier, puis demandez
+un devis. `project-pricing` répond d'abord à une vision par une analyse de
+viabilité, ne chiffre qu'une première version cadrée, et vous remet le devis ;
+il ne l'envoie jamais.
+
+**Le profil du projet.** Sur un nouveau projet, l'orchestrateur propose un
+profil, landing, application front, full stack ou API, à partir des
+manifestes, et vous demande de le confirmer. Il décide quelles étapes n'ont
+pas de prise sur le projet, jamais quelles portes sont gardées.
 
 ## 9. Vérifier que ça marche
 
@@ -231,14 +249,14 @@ Ce que chaque portée doit afficher, les deux skills communs déjà comptés :
 |---|---|---|
 | `--writing` | 44 | 0 |
 | `--documents` | 11 | 1 |
-| `--dev` | 96 | 33 |
+| `--dev` | 98 | 33 |
 | `--security` | 21 | 6 |
 | `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 191 | 45 |
+| `--all` | 193 | 45 |
 | `--agents` | 0 | 45 |
 
 `~/.claude/skills` est partagé. Il contient tous vos skills, pas seulement ceux

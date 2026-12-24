@@ -217,11 +217,16 @@ Configuration. Skills with no Configuration section read none.
 | `documents.pdf_engine` | `pdf-production` |
 | `documents.page_size` | `document-design`, `pdf-production` |
 | `documents.date_format` | `administrative-writing`, `report-writing` |
+| `pricing.*` | `project-pricing` and its calculator, `quote.py` |
+| `media.*` | the `media/` tree |
+| `research.research_provider` | `research-core`, `source-research` |
 
-`model_routing` and `career` are the two sections `--configure` never asks
-about: the first is runtime policy that depends on the account, the second is
-personal data the career skills ask for at the moment they need it. Both are
-edited by hand in the file, and `--configure` carries them through untouched.
+`--configure` asks no question about `model_routing`, `career`, `pricing`,
+`media` or `research`: the first is runtime policy that depends on the
+account; `career` and `pricing` are personal data, the candidate's situation
+and the owner's own rates, asked for by their skills at the moment they need
+them and never guessed; the last two have safe defaults. All are edited by
+hand in the file, and `--configure` carries them through untouched.
 
 For the last three engineering fields, empty is the recommended value. Empty
 means detect it from the project, which is what the engineering tree does

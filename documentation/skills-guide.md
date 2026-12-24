@@ -19,6 +19,8 @@ contracts.
 | My suite is green and I do not trust it | `test-integrity` |
 | Someone else must audit this code without me | `living-docs` |
 | My schema no longer fits what I built | `schema-evolution` |
+| The suite keeps making the same mistake in my sessions | `session-learning` |
+| A client asks how much the project will cost | `project-pricing` |
 | Someone asked whether it is accessible | `accessibility-testing` |
 | I have an accessibility audit full of findings to fix | `accessibility-remediation` |
 | I am authorised to test the security of a running system | `security-testing` |
@@ -218,6 +220,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `technical-documentation` | documentation living in the codebase |
 | `schema-evolution` | review the schema after each feature, change it freely before production, expand and contract after, with a checked ledger |
 | `living-docs` | package map, class and flow diagrams, known issues, checked against the code |
+| `session-learning` | incidents from the real sessions, read without a model, turned into evidenced edits the owner approves, each measured four weeks later |
 | `project-continuity` | leaves the project resumable by someone else |
 | `git-workflow` | identity, atomic commits, delegation boundaries, pull requests |
 | `release-readiness` | nine gates, then a go or no go verdict |
@@ -270,6 +273,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `scope-and-change-control` | protects an approved scope from silent drift |
 | `launch-readiness` | the completeness gate for a user-facing web product before launch |
 | `client-handover` | the delivery package another team can take over |
+| `project-pricing` | viability first, a scoped first version, effort per module, the price computed from the owner's configured rates |
 
 ### devops-skills, 17
 

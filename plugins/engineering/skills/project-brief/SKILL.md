@@ -4,7 +4,7 @@ description: Frames a piece of work before it starts: establishes what is being 
 license: MIT
 metadata:
   category: shared
-  version: 1.0.0
+  version: 1.1.0
   depends_on: []
   outputs: [working-agreement, question-batch, assumption-register, change-record]
 ---
@@ -138,6 +138,8 @@ Design and responsive        Security
 Performance targets          Testing expectations
 Deployment                   Documentation
 Acceptance criteria          Priority order
+Project profile              landing, frontend-app, fullstack or api,
+                             confirmed by the owner, with its evidence
 ```
 
 ### For a document deliverable, when relevant
@@ -175,6 +177,9 @@ What must change             the actual request
 What must not change         the part where a change is a regression
 Current architecture         as built, not as documented
 Current stack and versions   from manifests and lockfiles
+Project profile              suggested from the manifests, confirmed by the
+                             owner; `engineering-orchestrator`'s
+                             `resources/project-profiles.md`
 Current deployment           where it runs, how it gets there
 Known technical debt         theirs, named by them
 Priorities                   theirs, ordered

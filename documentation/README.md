@@ -36,7 +36,7 @@ Written in English, the system language.
 | File | Covers |
 |---|---|
 | `plugins.md` | the per-domain Claude Code plugins, the marketplace, how the bundles are generated |
-| `control-center.md` | the optional local dashboard: what it reads, how it runs, its privacy model |
+| `control-center.md`, `control-center.fr.md` | the optional local dashboard: its five screens, what it reads, how it runs, its privacy model |
 
 The security, research, career and opportunity trees carry their design in their
 own `README.md` at the tree and category level, next to the skills.

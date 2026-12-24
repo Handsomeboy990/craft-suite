@@ -396,8 +396,11 @@ voice by default. Each item landed alone, in order.
 - [x] **`video-producer` and `motion-designer` agents** (S each). 3.47.0 and
   3.48.0 (#120, #121).
 - [ ] **A first real video** (M). One project, with its owner's permission,
-  taken through the whole pipeline and the gate, on a machine where ffmpeg,
-  Remotion and a local voice engine are installed.
+  taken through the whole pipeline and the gate. Recorded on 2026-12-12: the
+  suite's own demo, in English and French, from real runs, with Playwright and
+  ffmpeg instead of Remotion and captions instead of a voice (#153, #154).
+  Open: the owner's music and its licence, the loudness measurement, and the
+  owner's end to end viewing, gate lines 9 and 12.
 
 ## Phase 12: repository expansion
 
@@ -451,10 +454,9 @@ price table is read or kept.
   to the totals (#135).
 - [x] **3. Advisor** (M). Findings with the tokens at stake, their measure
   and basis, and the action; the score removed (#143).
-- [ ] **4. The new page** (L). The four screens, sources and privacy, the
-  terminal report, and an inventory of every installed skill and agent, its
-  location and what it does, compared with the repository.
-- [ ] **5. Documentation** (S). Both languages, and the redesign record.
+- [x] **4. The new page** (L). The inventory and tier conformance (#149), the
+  page rebuilt on five screens with the terminal report (#150).
+- [x] **5. Documentation** (S). Both languages, and the redesign record (#155).
 
 ## Phase 14: a verification machine of our own
 
@@ -484,16 +486,16 @@ same, ours replaces Forge's at that point.
 - [x] **`schema-evolution` skill** (M). 3.53.0 (#142); challenged and fixed (#144). The schema as a draft revised after
   each feature before production, expand and contract only after, and a
   schema ledger either way; it hands to `database-operations` in production.
-- [ ] **`session-learning`, in the Control Center** (M). Incidents read from
+- [x] **`session-learning`, in the Control Center** (M). 3.57.0 (#157). Incidents read from
   the transcripts without a model: corrections the owner typed,
   interruptions, tool errors, whole-file rewrites, oversized outputs; edits
   proposed with their evidence, applied only once approved, each rule kept
   with the metric it should move and reviewed four weeks later. After phase
   13 step 4.
-- [ ] **Project profiles** (S). Landing, front-end application, full stack
+- [x] **Project profiles** (S). #158. Landing, front-end application, full stack
   and API, each with the gates it keeps and drops, in
   `engineering-orchestrator` and `task-complexity`.
-- [ ] **`project-pricing` skill** (M). Viability first, a scoped first
+- [x] **`project-pricing` skill** (M). 3.58.0 (#159). Viability first, a scoped first
   version, effort per module, then the price from the owner's rates, read
   from the configuration and never written in a skill.
 - [ ] **Owner conventions** (S). The owner's stack conventions as a file the

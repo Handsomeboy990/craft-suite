@@ -54,17 +54,13 @@ python3 control-center/reader.py --json   # the full data as JSON
 
 ## What it shows
 
-| Section | Source | Notes |
+| Screen | Source | What it answers |
 |---|---|---|
-| Dashboard | transcripts | sessions, the four token components, cache reuse |
-| Sessions | transcripts | per session, filterable and searchable; select a row for full detail |
-| Analytics | transcripts | fresh input, output and messages per day, with a date range |
-| Optimization | transcripts | the Token Optimization Advisor: findings ranked by tokens at stake, patterns |
-| Usage | transcripts | tool calls and explicit skill invocations |
-| Projects | transcripts | work tokens grouped by the project each session ran in |
-| Skills | skills directory | what is installed, by category |
-| System health | all sources | what the Control Center can see on this machine |
-| Privacy | n/a | what is read, and what the tool keeps (nothing of its own) |
+| Consumption | transcripts | where the tokens went in the period: work, fresh input, output and cache, the subagents' share, work per day, by project and agent, the findings ranked by tokens at stake with their action, the heaviest sessions |
+| Models | transcripts, `agent-tiers.md` | which model served each session and agent, dispatches by agent with their real and requested models, tier conformance, the same agent's work per dispatch on each model |
+| Suite | skills and agents directories, the repository | the installation against the repository, the inventory of every skill and agent with its origin, state and use, and what was not used in 90 days |
+| Projects | transcripts | each project's last work, sessions, active days, work and agents' share, and a selected project's days and findings |
+| Sources and privacy | all sources | what each figure is read from, the measures, and what the tool keeps: nothing of its own |
 
 Tokens are shown as four real components: fresh input, cache read, cache creation
 and output. Cache reads are the same context re-read cheaply on every turn and
@@ -92,6 +88,23 @@ such messages is reported.
 
 The terminal report, `python3 control-center/reader.py --report`, prints the
 last 30 days of it.
+
+## Inventory and tier conformance
+
+The reader lists every installed skill and agent with its path, its
+description, its use and last use, and where it comes from: a copy of the
+repository, a link to the repository, or a link to somewhere else, named. Each
+is compared with the repository byte for byte, `current` or `differs`, and
+what the repository has that this machine lacks is listed. A skill linked from
+another tool's copy of this suite shows as such, with its own content.
+
+Tier conformance reads `model-routing`'s `agent-tiers.md`. An agent whose rule
+is a floor, `independent-verifier-floor` or `security-driving-signal` on every
+dispatch, must run on the strongest tier, resolved by the configuration's
+`model_routing.strongest` or the documented default mapping; each dispatch is
+judged on the model most of its messages used. A rule that depends on the
+slice, `table`, `lead` or conditional, is shown and never judged, because
+transcripts do not carry the slice's classification.
 
 ## The Token Optimization Advisor
 
@@ -128,18 +141,12 @@ in `--report`.
 
 ## Reports and export
 
-The Export button generates a report from the loaded data, in the browser, with
-no server-side file writing:
-
-- HTML, a standalone styled document
-- JSON, the full report object
-- CSV, the session table
-- PDF, through your browser's print dialog on a print-styled report; choose Save
-  as PDF. This is a genuine PDF with no external dependency, not a renamed HTML.
-
-Each report states its period, generation time, data sources, the metrics used,
-the data limitations and a privacy note. It contains aggregate statistics and
-finding summaries, never raw transcript content.
+Two exports, generated in the browser from the loaded data, with no
+server-side file writing: **Export report** writes a Markdown report of the
+chosen period (consumption by kind, the findings ranked by tokens at stake
+with their action, tier conformance, the installation against the
+repository), and **Export data** writes the full data as JSON. Both hold
+aggregate figures only, never transcript content.
 
 ## Language and theme
 
@@ -158,6 +165,26 @@ remembered. Both are stored only in your browser and never sent anywhere.
 - To remove session history, delete the transcript files under your projects
   directory yourself. The Control Center only reads them.
 
+## Session learning
+
+`learning.py` reads the same transcripts for another purpose: the incidents
+the suite can learn from, the corrections typed, interruptions, tool errors
+and misuses, whole-file rewrites and oversized outputs, each with the agent
+or skill in charge. It calls no model.
+
+```bash
+python3 control-center/learning.py scan            # read what is new
+python3 control-center/learning.py digest          # what is not reviewed yet
+python3 control-center/learning.py rules           # each rule, before and after
+python3 control-center/learning.py mark-reviewed
+```
+
+The incidents quote what was typed, so they are kept outside the repository,
+in `$CRAFT_LEARNING_HOME` (default `~/.claude/craft-learning`), and the page
+never reads them. The scan also writes `summary.json` there, counts only; the
+Suite screen shows it, and the terminal report prints one line from it. The
+review that turns a digest into edits is the `session-learning` skill.
+
 ## Files
 
 ```
@@ -165,10 +192,12 @@ control-center/
   server.py       stdlib HTTP server, loopback only, free-port detection
   reader.py       reads transcripts, installed skills/agents, configuration
   advisor.py      the Token Optimization Advisor, pure and deterministic
+  learning.py     session learning: incidents from the transcripts, no model
   test_advisor.py deterministic advisor tests, no test-framework dependency
   test_reader.py  deterministic reader tests, same convention
+  test_learning.py session learning tests, same convention
   app.html        the single self-contained page, inline CSS and SVG charts
-  README.md    this file
+  README.md       this file
 ```
 
 ## Requirements

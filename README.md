@@ -1,6 +1,13 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/lockup-dark.png">
+    <img src="docs/assets/logo/lockup-light.png" alt="Craft Suite" width="360">
+  </picture>
+</p>
+
 # Craft Suite
 
-**Craft, encoded.** 191 skills and 45 agents that hold an agent to a
+**Craft, encoded.** 193 skills and 45 agents that hold an agent to a
 professional standard: write, produce documents, build software, secure it,
 research, run a job search, evaluate opportunities, and review its own work.
 
@@ -58,7 +65,7 @@ tree dependency those skills declare.
 |---|---|---|---|
 | `craft-writing` | novelist, screenwriter, editor, critic, proofreader | 42 | 44 |
 | `craft-documents` | technical writer, report author, PDF producer, editorial lead, community manager | 9 | 11 and 1 agent |
-| `craft-engineering` | a delivery team, from specification to production | 94 | 96 and 33 agents |
+| `craft-engineering` | a delivery team, from specification to production | 96 | 98 and 33 agents |
 | `craft-security` | defensive engineer, and auditor under written authorization | 15 | 21 and 6 agents |
 | `craft-research` | researcher who cites only what was actually read | 6 | 8 and 4 agents |
 | `craft-career` | job search that never invents a listing | 7 | 9 |
@@ -89,6 +96,7 @@ and ships with `craft-documents`.
 | Draft this chapter | pass the self critique protocol, then at least one revision skill, before the text is called finished |
 | Find me a job | trace every listing to a live source or withhold it, and claim nothing the candidate cannot support |
 | Ship this | nine readiness gates, and no release announced before production has been exercised |
+| Quote this project | say first whether it can work and what to build first, then price that scope from your own configured rates, never under your floor |
 
 Two skills belong to no domain and are called by all of them.
 [project-brief](shared/project-brief/) runs before the work and produces the
@@ -109,6 +117,8 @@ running a destructive statement without counting the rows first
 declaring a deployment successful without exercising a journey
 delivering a PDF whose pages were never rendered and looked at
 attributing a commit to a tool
+pricing a vision, or quoting from a rate nobody configured
+changing a skill from your sessions before you approve it
 ```
 
 Two prohibitions apply to every file in the repository, including this one: no
@@ -125,7 +135,8 @@ emoji, no em dash. Both are enforced by `tests/validate-rules.sh` in CI.
 | Plugins, and how the bundles are built | [documentation/plugins.md](documentation/plugins.md) |
 | The 45 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture of the repository | [documentation/architecture.md](documentation/architecture.md) |
-| Local usage dashboard, in tokens | [control-center/README.md](control-center/README.md) |
+| Local usage dashboard, in tokens, and session learning | [documentation/control-center.md](documentation/control-center.md) |
+| The demo video's sources and the screenshots | [docs/demo/README.md](docs/demo/README.md), [docs/assets/screenshots](docs/assets/screenshots) |
 | What comes next | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Where the work stands | [CONTINUITY.md](CONTINUITY.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
