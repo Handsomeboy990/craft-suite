@@ -1,8 +1,12 @@
 # Control Center
 
+[Version française](control-center.fr.md)
+
 An optional local dashboard for the suite. It reads the session data, installed
 skills, agents and configuration that already exist on the machine, and shows
-them: usage, tokens, models, tools, skills, projects and system health.
+them around four decisions: where the tokens went, which models served the
+work, how the installation compares with the repository, and what each
+project took.
 
 It is optional. Every skill works without it, and nothing about installing,
 configuring or using a skill depends on it.
@@ -47,7 +51,7 @@ bash install.sh --report                  # a text summary
 python3 control-center/reader.py --json   # the full data as JSON
 ```
 
-## Sections
+## Screens
 
 | Screen | Purpose |
 |---|---|
@@ -81,8 +85,9 @@ opportunities to reduce token consumption. It is a separate, pure module
 
 It never invents a finding. Every finding is backed by counts that appear in the
 transcripts, each detection has a documented threshold below which nothing is
-raised, and a session with no qualifying signal produces no findings. Findings describe what was observed and what could reduce
-repetition; they never assert that a pattern caused waste.
+raised, and a session with no qualifying signal produces no findings. Findings
+describe what was observed and what could reduce repetition; they never assert
+that a pattern caused waste.
 
 There is no score any more: a number out of 100 hid where the tokens went.
 Each finding carries what is at stake, in tokens, with its measure and its
@@ -110,12 +115,12 @@ English and French, light and dark, and every chart has a table twin.
 
 ## Reports and export
 
-Reports are generated in the browser from the loaded data, with no server-side
-file writing. HTML, JSON, CSV and PDF are supported; PDF uses the browser's own
-print dialog on a print-styled report, so it is a genuine PDF with no external
-dependency. Each report states its period, sources, metrics, limitations and a
-privacy note, and contains aggregate statistics only, never raw transcript
-content.
+Two exports, generated in the browser from the loaded data, with no
+server-side file writing: **Export report** writes a Markdown report of the
+chosen period (consumption by kind, the findings ranked by tokens at stake
+with their action, tier conformance, the installation against the
+repository), and **Export data** writes the full data as JSON. Both hold
+aggregate figures only, never transcript content.
 
 ## Language and theme
 
@@ -135,7 +140,9 @@ future telemetry: `docs/control-center-evolution.md`.
 | the suite's repository, when found | the skills and agents the suite holds, compared with the installation | read from the repository's own trees; absent, no comparison is shown |
 | the skills directory | installed skills by category | a directory listing, not an assumption |
 | the agents directory | installed agents | the same |
-| the configuration file | the non-secret fields, for display | credential-shaped keys are dropped as defence in depth, though the file holds no secret by contract |
+| the configuration file | the non-secret fields, for display, and `model_routing.strongest` for tier conformance | credential-shaped keys are dropped as defence in depth, though the file holds no secret by contract |
+| `model-routing`'s `agent-tiers.md` | each agent's tier rule, for tier conformance | read from the repository, or the installed copy; only floor rules are judged |
+| tool results in the transcripts | the size of what a re-read file or a repeated command returned | the length only, never the text |
 
 Token counts include cache reads and cache creation where the runtime recorded
 them, labelled as such. Skill-invocation counts are explicit `Skill`-tool calls
@@ -146,19 +153,25 @@ guessing at it.
 
 - The server binds to loopback and never to a public interface.
 - It reads the transcripts and configuration and keeps no separate store of its
-  own, so there is nothing of its own to leak or to clear. The Privacy tab states
-  this and, when asked to clear analytics, explains that it holds none and points
-  at the transcript files the user can delete themselves.
+  own, so there is nothing of its own to leak or to clear. The Sources and
+  privacy screen states this and, when asked to clear derived data, explains
+  that it holds none and names the transcript folder the user can clear
+  themselves.
 - The configuration reader never emits a credential.
 
 ## Files
 
 ```
 control-center/
-  server.py    stdlib HTTP server, loopback only, free-port detection
-  reader.py    reads transcripts, installed skills and agents, configuration
-  app.html     the single self-contained page, inline CSS and hand-authored SVG
-  README.md    usage, options, privacy
+  server.py        stdlib HTTP server, loopback only, free-port detection
+  reader.py        reads transcripts, installed skills and agents, the
+                   repository and the configuration; token accounting,
+                   inventory, tier conformance; the terminal report
+  advisor.py       pure analysis: findings with tokens at stake
+  app.html         the single self-contained page, inline CSS and SVG
+  test_reader.py   reader tests, plain assertions
+  test_advisor.py  advisor tests, plain assertions
+  README.md        usage, options, privacy
 ```
 
 ## Requirements
