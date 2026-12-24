@@ -14,7 +14,7 @@
 #   bash install.sh --career       job search and applications, 7 skills
 #   bash install.sh --opportunity  ideation, hackathons, business, 9 skills
 #   bash install.sh --media        project demo and presentation videos, 7 skills and 2 agents
-#   bash install.sh --growth       technical SEO and answer-engine visibility, 3 skills
+#   bash install.sh --growth       search, answer-engine and agent visibility, 8 skills
 #   bash install.sh --shared       the 2 cross domain skills only
 #   bash install.sh --all          everything, all skills and 44 agents
 #   bash install.sh --group a,b    only these categories
@@ -663,7 +663,7 @@ interactive_select() {
     printf '   6) Career                  %2s skills   job search, CV, interviews\n' "$career"
     printf '   7) Opportunity             %2s skills   ideation, hackathons, business\n' "$opportunity"
     printf '   8) Media                   %2s skills   project demo and presentation videos\n' "$media"
-    printf '   9) Growth                  %2s skills   technical SEO and answer-engine visibility\n' "$growth"
+    printf '   9) Growth                  %2s skills   search, answer-engine and agent visibility\n' "$growth"
     printf '  10) Everything             %3s skills   plus %s agents\n' "$total" "$(count_agents_in all)"
     printf '  11) Individual skills, chosen by name\n'
     printf '  12) One or more categories, for example genres only\n\n'

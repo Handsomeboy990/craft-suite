@@ -45,8 +45,8 @@ bash install.sh
    6) Career                   7 skills   recherche d'emploi, CV, entretiens
    7) Opportunity              9 skills   idéation, hackathons, prospection
    8) Media                    7 skills   vidéos de démo et de présentation de projet
-   9) Growth                   3 skills   SEO technique et visibilité answer-engine
-  10) Everything             196 skills   plus 45 agents
+   9) Growth                   8 skills   visibilité search, answer-engine et agents
+  10) Everything             201 skills   plus 45 agents
   11) Individual skills, chosen by name
   12) One or more categories, for example genres only
 
@@ -71,7 +71,7 @@ bash install.sh --research      6 skills de recherche générale et 4 agents
 bash install.sh --career        les 7 skills de recherche d'emploi et de candidature
 bash install.sh --opportunity   les 9 skills d'idéation, de hackathon et de prospection
 bash install.sh --media         7 skills vidéo, démos et présentations de projet, et 2 agents
-bash install.sh --growth        3 skills de visibilité search et answer-engine
+bash install.sh --growth        8 skills de visibilité search, answer-engine et agents
 bash install.sh --all          tout
 bash install.sh --shared        les 2 skills transversaux seulement
 bash install.sh --agents        les 45 agents seulement
@@ -390,9 +390,9 @@ comptés :
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
-| `--growth` | 5 | 0 |
+| `--growth` | 10 | 0 |
 | `--shared` | 2 | 0 |
-| `--all` | 196 | 45 |
+| `--all` | 201 | 45 |
 | `--agents` | 0 | 45 |
 
 `~/.claude/skills` est partagé. Il contient tous vos skills, pas seulement ceux

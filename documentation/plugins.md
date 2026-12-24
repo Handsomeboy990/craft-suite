@@ -30,7 +30,7 @@ dependency the tree's skills declare.
 | `craft-career` | the career tree | 7 | 9 |
 | `craft-opportunity` | the opportunity tree | 9 | 11 |
 | `craft-media` | the media tree and its agents | 7 | 9 plus 2 agents |
-| `craft-growth` | the growth tree | 3 | 5 |
+| `craft-growth` | the growth tree | 8 | 10 |
 
 Install one:
 

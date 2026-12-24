@@ -8,7 +8,7 @@ Des systèmes d'expertise pour un agent, dans un seul dépôt : **écrire**,
 Le dépôt s'appelait `claude-writer-suite` jusqu'à la version 3.0.0, quand
 l'arbre d'écriture a cessé d'en être la totalité.
 
-196 skills et 45 agents. Pas des prompts : des protocoles numérotés, des
+201 skills et 45 agents. Pas des prompts : des protocoles numérotés, des
 critères de décision, des grilles d'évaluation et des procédures de révision,
 chacun avec un seuil chiffré de ce qui compte comme terminé.
 
@@ -26,7 +26,7 @@ craft-suite/
 ├── career/           7 skills de recherche d'emploi et de candidature
 ├── opportunity/      9 skills d'idéation, de hackathon et de prospection
 ├── media/            7 skills de vidéos de démo et de présentation de projet
-├── growth/           3 skills de visibilité search et answer-engine
+├── growth/           8 skills de visibilité search, answer-engine et agents
 ├── config/           valeurs propres à l'utilisateur, rien n'est codé en dur
 ├── control-center/   tableau de bord local optionnel, sans dépendance
 ├── plugins/          bundles de plugins par domaine, générés depuis les arbres
