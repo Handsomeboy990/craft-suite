@@ -10,7 +10,9 @@ one does not override it.
 
 ### State
 
-Manifests 3.56.0, 191 skills, 45 agents. #141 to #155 are on `dev`, and
+Manifests 3.58.0, 193 skills, 45 agents. Since this handover was first
+written: `session-learning` (#157), project profiles (#158) and
+`project-pricing` (#159). #141 to #155 are on `dev`, and
 `main` was promoted to 3.54.0 by #146. The Control Center redesign, phase 13,
 is complete. Phase 14 has `test-integrity`, `test-author` with its enforced
 blindness, `living-docs` and `schema-evolution`, each challenged by an
@@ -21,9 +23,10 @@ in a local folder the owner holds.
 
 ### What remains, in order
 
-1. Phase 14: `session-learning` in the Control Center, project profiles,
-   `project-pricing`, owner conventions, the smaller items, then the switch
-   over, where the owner uninstalls Forge locally.
+1. Phase 14: owner conventions, the smaller items, then the switch over,
+   where the owner uninstalls Forge locally. The owner's first
+   session-learning review, and the `pricing` section of their
+   configuration, are theirs to start.
 2. Phase 12: chantier D, the `growth/` tree, uncommitted in the worktree
    `~/Importants/craft-wt/growth`, to rebase onto `dev`; then E and F.
 3. The owner: the demo's music and licence, viewing both versions, and a
