@@ -7,7 +7,7 @@ search**, **find and evaluate opportunities**, and **review your own work**.
 Called `claude-writer-suite` until 3.0.0, when the writing tree stopped being
 the whole of it.
 
-191 skills and 45 agents. Not prompts: numbered protocols, decision criteria,
+196 skills and 45 agents. Not prompts: numbered protocols, decision criteria,
 scoring grids and review procedures, each with a stated threshold for what
 counts as finished.
 
@@ -25,6 +25,7 @@ craft-suite/
 ├── career/           7 job search and application skills
 ├── opportunity/      9 ideation, hackathon and business skills
 ├── media/            7 project demo and presentation video skills
+├── growth/           3 search and answer-engine visibility skills
 ├── config/           user specific values, nothing hardcoded
 ├── control-center/   optional local dashboard, zero dependency
 ├── plugins/          per-domain plugin bundles, generated from the trees
@@ -48,7 +49,7 @@ The repository separates three languages that are routinely confused.
 
 | Layer | What it is | Value |
 |---|---|---|
-| Skill language | the instructions themselves | English, all 191 skills |
+| Skill language | the instructions themselves | English, every skill |
 | System language | paths, identifiers, config keys, commits | English |
 | Output language | what the reader receives | theirs, set per project |
 
@@ -406,7 +407,7 @@ never invented. Detail: [control-center.md](control-center.md),
 ## Validation
 
 ```bash
-bash tests/validate-structure.sh      structure and metadata of 191 skills
+bash tests/validate-structure.sh      structure and metadata of every skill
 bash tests/validate-rules.sh          emoji, em dash, secrets, hardcoded identity
 bash tests/validate-orchestration.sh  plans, phases, agents, cross references
 bash tests/validate-plugins.sh        plugin bundles in sync with the trees
@@ -422,7 +423,7 @@ All six must pass before any commit. Detail in
 | File | Contents |
 |---|---|
 | [documentation/architecture.md](architecture.md) | organisation, skill isolation, metadata |
-| [documentation/skills-guide.md](skills-guide.md) | directory of the 191 skills |
+| [documentation/skills-guide.md](skills-guide.md) | directory of every skill |
 | [documentation/installation.md](installation.md) | full and per-skill installation |
 | [documentation/configuration.md](configuration.md) | the configuration contract |
 | [documentation/agents.md](agents.md) | skill, agent, orchestration |

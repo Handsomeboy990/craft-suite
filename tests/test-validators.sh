@@ -144,8 +144,10 @@ PY
 fault model-routing "a fixture disagrees with the tier table" "expected model tier" m_fixture_tier
 
 # counts
-m_count() { replace_once README.md "193 skills and 45 agents" "194 skills and 45 agents"; }
-fault counts "a documented count drifts" "expected 193" m_count
+# The real total, read from the trees, so this fault survives a new skill.
+TOTAL_NOW=$(find "$ROOT" -path "$ROOT/plugins" -prune -o -name SKILL.md -print | wc -l | tr -d ' ')
+m_count() { replace_once README.md "$TOTAL_NOW skills and" "$((TOTAL_NOW + 1)) skills and"; }
+fault counts "a documented count drifts" "expected $TOTAL_NOW" m_count
 
 printf '%s passed, %s failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]
