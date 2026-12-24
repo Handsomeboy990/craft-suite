@@ -723,7 +723,7 @@ git:commit_convention git:branch_convention git:default_branch
 git:protected_branches
 language:documentation language:creative_output language:document_output
 engineering:package_manager engineering:deployment_platform
-engineering:database
+engineering:database engineering:conventions_file
 documents:pdf_engine documents:page_size documents:date_format
 "
 
@@ -952,6 +952,7 @@ configure() {
     ask engineering package_manager     "Preferred package manager"   no ""
     ask engineering deployment_platform "Preferred deployment target" no ""
     ask engineering database            "Preferred database"          no ""
+    ask engineering conventions_file    "Your stack conventions file, a path, empty for none" no ""
 
     choose language documentation "Language of the technical documentation the agent writes" 1 \
       "English|english" "French|french" "Spanish|spanish" \
@@ -1019,6 +1020,7 @@ configure() {
     printf '  package_manager: "%s"\n'     "$(value_of engineering package_manager)"
     printf '  deployment_platform: "%s"\n' "$(value_of engineering deployment_platform)"
     printf '  database: "%s"\n'            "$(value_of engineering database)"
+    printf '  conventions_file: "%s"\n'    "$(value_of engineering conventions_file)"
     printf '\ndocuments:\n'
     printf '  pdf_engine: "%s"\n' "$(value_of documents pdf_engine)"
     printf '  page_size: %s\n'    "$(value_of documents page_size)"
