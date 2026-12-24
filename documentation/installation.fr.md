@@ -27,7 +27,7 @@ entendre qu'ils sont passés.
 ## Choisir ce qu'on installe
 
 L'installeur ne décide jamais à votre place. Sans argument, il demande, et il
-n'installe que ce que vous choisissez. C'est délibéré : les neuf arbres servent
+n'installe que ce que vous choisissez. C'est délibéré : les dix arbres servent
 des gens différents, et un développeur n'a que faire d'un skill de prosodie.
 
 ```bash
@@ -45,9 +45,10 @@ bash install.sh
    6) Career                   7 skills   recherche d'emploi, CV, entretiens
    7) Opportunity              9 skills   idéation, hackathons, prospection
    8) Media                    7 skills   vidéos de démo et de présentation de projet
-   9) Everything             193 skills   plus 45 agents
-  10) Individual skills, chosen by name
-  11) One or more categories, for example genres only
+   9) Growth                   3 skills   SEO technique et visibilité answer-engine
+  10) Everything             196 skills   plus 45 agents
+  11) Individual skills, chosen by name
+  12) One or more categories, for example genres only
 
 Choice [1]:
 ```
@@ -70,6 +71,7 @@ bash install.sh --research      6 skills de recherche générale et 4 agents
 bash install.sh --career        les 7 skills de recherche d'emploi et de candidature
 bash install.sh --opportunity   les 9 skills d'idéation, de hackathon et de prospection
 bash install.sh --media         7 skills vidéo, démos et présentations de projet, et 2 agents
+bash install.sh --growth        3 skills de visibilité search et answer-engine
 bash install.sh --all          tout
 bash install.sh --shared        les 2 skills transversaux seulement
 bash install.sh --agents        les 45 agents seulement
@@ -388,8 +390,9 @@ comptés :
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
+| `--growth` | 5 | 0 |
 | `--shared` | 2 | 0 |
-| `--all` | 193 | 45 |
+| `--all` | 196 | 45 |
 | `--agents` | 0 | 45 |
 
 `~/.claude/skills` est partagé. Il contient tous vos skills, pas seulement ceux

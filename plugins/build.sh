@@ -27,7 +27,8 @@ security:--security
 research:--research
 career:--career
 opportunity:--opportunity
-media:--media"
+media:--media
+growth:--growth"
 
 built=0
 printf '%s\n' "$DOMAINS" | while IFS=: read -r dir scope; do

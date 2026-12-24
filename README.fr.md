@@ -7,7 +7,7 @@
 
 # Craft Suite
 
-**Le métier, encodé.** 193 skills et 45 agents qui tiennent un agent à un
+**Le métier, encodé.** 196 skills et 45 agents qui tiennent un agent à un
 standard professionnel : écrire, produire des documents, construire un
 logiciel, le sécuriser, chercher, mener une recherche d'emploi, évaluer des
 opportunités, et relire son propre travail.
@@ -43,7 +43,7 @@ en plus `python3`.
 git clone https://github.com/Handsomeboy990/craft-suite.git
 cd craft-suite
 bash install.sh              # un menu, choisissez vos arbres
-bash install.sh --all        # ou prenez les 191 et les 45 agents
+bash install.sh --all        # ou prenez tout, skills et agents
 bash install.sh --configure
 ```
 
@@ -52,7 +52,7 @@ quelles étapes l'agent peut exécuter seul plutôt que vous rendre. Aucune vale
 propre à un utilisateur n'est codée en dur dans un skill.
 
 Installations ciblées : `--writing`, `--documents`, `--dev`, `--security`,
-`--research`, `--career`, `--opportunity`, `--media`, `--shared`, `--agents`, `--all`,
+`--research`, `--career`, `--opportunity`, `--media`, `--growth`, `--shared`, `--agents`, `--all`,
 `--no-agents`, `--remove`, `--antigravity`, `--force`. Première visite : commencez par
 [documentation/usage.fr.md](documentation/usage.fr.md).
 
@@ -73,6 +73,7 @@ inter-arbres déclarée par ces skills.
 | `craft-career` | recherche d'emploi qui n'invente jamais une offre | 7 | 9 |
 | `craft-opportunity` | idées, hackathons, clients, marchés | 9 | 11 |
 | `craft-media` | vidéos de démo et de présentation d'un projet, avec voix off et animations | 7 | 9 et 2 agents |
+| `craft-growth` | visibilité search et answer-engine, gagnée sur preuves | 3 | 5 |
 
 Chaque plugin est autonome, et c'est pourquoi la seconde colonne est plus
 grande. Le bundle security est le seul qui va aujourd'hui chercher dans un autre

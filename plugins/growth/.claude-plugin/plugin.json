@@ -1,0 +1,11 @@
+{
+  "name": "craft-growth",
+  "version": "3.60.0",
+  "description": "Search and answer-engine visibility on evidence, never tricks: technical SEO legibility and generative-engine optimization that earns citations from AI answer engines. No fabricated metric, no penalised tactic, no promised ranking.",
+  "author": {
+    "name": "Lauret Chacha"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Handsomeboy990/craft-suite",
+  "keywords": ["seo","geo","aeo","answer-engine","search","claude-skill"]
+}

@@ -7,7 +7,7 @@
 
 # Craft Suite
 
-**Craft, encoded.** 193 skills and 45 agents that hold an agent to a
+**Craft, encoded.** 196 skills and 45 agents that hold an agent to a
 professional standard: write, produce documents, build software, secure it,
 research, run a job search, evaluate opportunities, and review its own work.
 
@@ -50,7 +50,7 @@ steps the agent may perform on its own rather than hand back to you. Nothing
 user specific is ever hardcoded in a skill.
 
 Scoped installs: `--writing`, `--documents`, `--dev`, `--security`,
-`--research`, `--career`, `--opportunity`, `--media`, `--shared`, `--agents`, `--all`,
+`--research`, `--career`, `--opportunity`, `--media`, `--growth`, `--shared`, `--agents`, `--all`,
 `--no-agents`, `--remove`, `--antigravity`, `--force`. New here: start with
 [documentation/usage.md](documentation/usage.md).
 
@@ -71,6 +71,7 @@ tree dependency those skills declare.
 | `craft-career` | job search that never invents a listing | 7 | 9 |
 | `craft-opportunity` | ideas, hackathons, clients, markets | 9 | 11 |
 | `craft-media` | demo and presentation videos of a project, with voice-over and animation | 7 | 9 and 2 agents |
+| `craft-growth` | search and answer-engine visibility, earned on evidence | 3 | 5 |
 
 Each plugin is self contained, which is why the second column is larger. The
 security bundle is the one that currently reaches into another tree: its

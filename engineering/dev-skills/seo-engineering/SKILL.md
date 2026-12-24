@@ -4,7 +4,7 @@ description: Makes a public site discoverable and correctly represented: crawlab
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, frontend-engineering]
   outputs: [url-strategy, metadata-plan, structured-data, crawl-directives, redirect-map]
 ---
@@ -181,7 +181,10 @@ traffic, is an automatic failure.
   `architecture-design` for the rendering strategy.
 - Lateral: `frontend-engineering` for the templates, `internationalization`
   for alternate language links, `accessibility-testing` for the shared
-  semantics, `performance-engineering` for the measured signals.
+  semantics, `performance-engineering` for the measured signals, and
+  `seo-technical` in the growth tree, which diagnoses a live site from a real
+  crawl and its search console and decides what to fix; this skill builds the
+  fix in the code, and builds new surfaces right from the start.
 - Downstream: `deployment-engineering` for staging exclusion,
   `migration-engineering` for URL changes, `observability` for crawl and
   error monitoring.
