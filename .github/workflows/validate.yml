@@ -61,6 +61,7 @@ jobs:
           python3 engineering/dev-skills/living-docs/resources/scripts/test_docs_check.py
           python3 engineering/dev-skills/schema-evolution/resources/scripts/test_ledger_check.py
           python3 engineering/dev-skills/engineering-orchestrator/resources/scripts/test_profile_guess.py
+          python3 engineering/delivery-skills/project-pricing/resources/scripts/test_quote.py
           python3 tests/check-app-js.py
 
       - name: Shell syntax
