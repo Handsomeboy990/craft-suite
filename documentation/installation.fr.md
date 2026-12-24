@@ -75,6 +75,8 @@ bash install.sh --shared        les 2 skills transversaux seulement
 bash install.sh --agents        les 45 agents seulement
 bash install.sh --no-agents     les skills sans les agents
 bash install.sh --remove        désinstalle la portée au lieu de l'installer
+bash install.sh --antigravity   installe les skills pour Antigravity à la place
+bash install.sh --force         remplace aussi une entrée homonyme qu'il n'a pas installée
 ```
 
 Ce sont les comptes des arbres. Le nombre que l'installeur affiche à la fin est
@@ -266,6 +268,7 @@ vous choisissez. `dist/` n'est pas suivi par le contrôle de version.
 | `CLAUDE_SKILLS_DIR` | `~/.claude/skills` | un répertoire par skill |
 | `CLAUDE_AGENTS_DIR` | `~/.claude/agents` | un fichier par agent |
 | `CLAUDE_CONFIG_FILE` | `~/.claude/craft.config.yaml` | la configuration utilisateur |
+| `CRAFT_ANTIGRAVITY_SKILLS_DIR` | `~/.gemini/config/skills` | les skills, avec `--antigravity` |
 
 ```bash
 CLAUDE_SKILLS_DIR=/opt/skills bash install.sh --dev
@@ -274,6 +277,29 @@ CLAUDE_SKILLS_DIR=/opt/skills bash install.sh --dev
 Les skills sont installés à plat, un répertoire par nom de skill.
 `tests/validate-structure.sh` refuse deux skills qui partagent un nom, si bien
 qu'une cible à plat n'en perd jamais un au profit d'un autre.
+
+### Antigravity
+
+`--antigravity` installe les skills choisis dans le dossier de skills
+d'Antigravity, lu par son éditeur comme par sa ligne de commande, et
+n'installe aucun agent : Antigravity n'en a pas dans ce format. Les skills
+dont les scripts nomment un chemin sous `~/.claude/` y cherchent toujours ;
+lancez ceux-là depuis un clone de ce dépôt.
+
+```bash
+bash install.sh --dev --antigravity
+```
+
+### Ce qui lui appartient
+
+Chaque dossier cible contient `.craft-suite-installed`, la liste de ce que cet
+installateur y a mis. Tout autre élément du même nom, skill d'une autre
+suite, lien vers un autre dépôt, copie personnelle, est laissé en place et
+nommé dans la sortie ; `--force` le remplace, et même alors un lien est
+supprimé puis remplacé, jamais écrit à travers jusqu'au fichier qu'il
+désigne. Une copie faite par un installateur antérieur à la liste est
+reconnue à son nom et à sa description, et reprise. La désinstallation ne
+retire que ce que la liste contient.
 
 ## S'en servir sans installer
 
@@ -297,8 +323,8 @@ bash install.sh --writing        la portée que vous aviez installée
 `main` porte la version publiée. `dev` est la branche d'intégration et peut être
 en avance sur la documentation que vous lisez.
 
-L'installation écrase chaque répertoire de skill qu'elle gère et laisse les
-autres intacts, donc relancer une portée met à jour exactement ce que vous
+L'installation écrase chaque répertoire de skill qu'elle gère, selon sa liste
+`.craft-suite-installed`, et laisse les autres intacts, donc relancer une portée met à jour exactement ce que vous
 avez. Elle ne touche jamais au fichier de configuration.
 
 ## Désinstaller
@@ -320,7 +346,8 @@ Une désinstallation nominative ne retire que ce qui a été nommé. Ses
 dépendances restent : elles sont partagées, et retirer `writing-constitution`
 parce que quelqu'un a abandonné `haiku` casserait le reste de l'arbre.
 
-Désinstaller n'efface jamais le fichier de configuration. Son chemin est
+Désinstaller ne retire que ce que l'installateur a mis en place, et n'efface
+jamais le fichier de configuration. Son chemin est
 affiché pour qu'il puisse être supprimé délibérément.
 
 ## Configurer

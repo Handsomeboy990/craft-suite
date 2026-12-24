@@ -51,7 +51,7 @@ user specific is ever hardcoded in a skill.
 
 Scoped installs: `--writing`, `--documents`, `--dev`, `--security`,
 `--research`, `--career`, `--opportunity`, `--media`, `--shared`, `--agents`, `--all`,
-`--no-agents`, `--remove`. New here: start with
+`--no-agents`, `--remove`, `--antigravity`, `--force`. New here: start with
 [documentation/usage.md](documentation/usage.md).
 
 ## The eight plugins
