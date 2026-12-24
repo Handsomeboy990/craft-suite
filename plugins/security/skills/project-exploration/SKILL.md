@@ -4,7 +4,7 @@ description: Maps an unfamiliar codebase before any change: stack detection from
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.1.0
+  version: 1.2.0
   depends_on: [engineering-core]
   outputs: [project-map, stack-report, convention-report, flow-traces]
 ---
@@ -42,6 +42,11 @@ Declare the chosen level before starting. Escalate when a finding contradicts
 the level assumption.
 
 ## 3. Protocol
+
+Before step 1, read the repository's pitfalls register when it has one,
+`docs/PITFALLS.md` or the file the project uses, kept by
+`project-continuity` section 4b: the mistakes this repository already
+punished, read before any of them can be made again.
 
 ### Step 1, stack detection
 

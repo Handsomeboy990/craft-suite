@@ -4,7 +4,7 @@ description: Uses the application the way a real person would, under a written c
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, quality-engineering]
   outputs: [charters, session-notes, findings, reproduction-steps, usability-observations]
 ---
@@ -81,6 +81,34 @@ empty states that explain nothing
 error messages that name a technology instead of a problem
 features that exist in the interface and not in the system
 flows that require knowledge the interface never gave the user
+```
+
+## 4b. What tests do not see
+
+A suite that is green and an audit that passes describe a product people can
+still reject. Before a human-facing feature is called done, one session runs
+this charter, whatever tours were chosen. Detail and questions:
+`resources/what-tests-do-not-see.md`.
+
+```
+local formats   phone numbers, currency and its symbol, decimal and
+                thousands separators, dates, time zone, names and
+                addresses, as the product's market writes them; each rule
+                read from a current official source with its date, never
+                from memory, and entered by a real person, not pasted
+demo data       every screen means something with the demo data: no empty
+                list, no zero dashboard, no chart of one point; the data is
+                fictional, labelled as demo where it could pass for real,
+                and covers the long name, the empty optional field and the
+                second currency the market really has
+entry points    each kind of user from where they really arrive: a first
+                account, a forgotten password or code, the first empty
+                screen, an invitation link opened on another device
+who is told     who is notified of what, by which channel, and how the other
+                party is reached back
+after the day   offline, a slow network, the first visit after an update
+the real place  the deployed product opened on a phone-sized screen, its
+                main journey run end to end
 ```
 
 ## 5. Usability is a finding, not an opinion

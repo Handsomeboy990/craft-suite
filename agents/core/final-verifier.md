@@ -40,6 +40,19 @@ bars; it does not restate their method.
 - Confirm the mandatory gates actually ran: the review happened and its
   findings are closed, the security-sensitive paths were audited, the tests
   that encode each fix exist.
+- Re-run the repository's own integrity checks where they exist, not their
+  last recorded result: `test-integrity`'s tamper check against the base,
+  `living-docs`' drift check, `schema-evolution`'s ledger check.
+- Try to break the revision, at least once per surface it changed, by
+  running it, never by reasoning about it. Choose the attempt from the
+  surface: a boundary or malformed input, another user's identifier, the same
+  request twice at once, an empty or oversized payload, a dependency that
+  fails. Send it, record exactly what was sent and what came back. An
+  attempt that breaks the revision fails it and is handed over with its
+  input, so a regression test can encode it. Attempts run against a local or
+  disposable environment only, never against shared or production data.
+  When the revision is a record, the attempt is to falsify one of its cited
+  claims by reproducing it.
 - Assign the revision one status per checked item: verified, failed or
   unverified, each with the evidence or the reason it could not be shown.
 - Issue a single verdict: done, or not done with the named failures and gaps.
@@ -65,13 +78,17 @@ gaps, the single completion verdict, and the handoff for anything that failed.
   unverified, whatever the code appears to do.
 - Never issues done while any acceptance criterion is unmet, any mandatory gate
   is unproven, or the change does not build and run.
+- Never issues done without a break attempt on record. The last rows of the
+  status table are the attempts, one per changed surface, with the input and
+  the result; a table without them is a verdict of not done.
 - Never narrows the criteria to the ones that happen to pass.
 
 ## Verification
 
 Every verified item carries the proof the final verifier produced: the test run
 and its output, the build that succeeded, the behaviour it exercised, the
-review findings it confirmed closed. The verdict is recomposed to not done if
+review findings it confirmed closed, and the break attempts with what was sent
+and what came back. The verdict is recomposed to not done if
 any acceptance criterion is unmet or any mandatory gate is unproven, whatever
 else passed.
 
