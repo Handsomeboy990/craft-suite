@@ -18,7 +18,33 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.58.0.
+Nothing since 3.59.0.
+
+## 3.59.0 owner conventions, smaller items, a safe installer
+
+- Owner conventions (#164): `engineering.conventions_file` names the owner's
+  own stack conventions, a file outside the repository. `engineering-core`
+  1.1.0 reads it below the suite's rules and gates and below the project's
+  own conventions; a line that would lower a gate is ignored and reported.
+  A template and `conventions_check.py`, 29 tests.
+- Smaller items (#165): `final-verifier` issues no done without a break
+  attempt per changed surface, run and recorded; a pitfalls register per
+  repository in `project-continuity` 1.2.0, read first by
+  `project-exploration` 1.2.0; what tests do not see in
+  `exploratory-testing` 1.1.0 (local formats from a dated official source,
+  demo data that gives every screen meaning); session economy in
+  `token-optimization` 1.3.0, each rule with its measure.
+- Installer (#166): `.craft-suite-installed` records what it put in each
+  target; a same-name entry from elsewhere is left alone and named, `--force`
+  replaces it and never writes through a link, `--remove` takes only what
+  the list holds, `--antigravity` installs the skills for Antigravity.
+  Fixes a defect: copying an agent onto a link wrote into the linked
+  repository's file. `tests/test-install.sh`, 27 checks.
+- Validator faults (#167): `tests/test-validators.sh` plants 19 faults
+  across the six validators in copies of the tree, each required to fail
+  with its message; its own CI job. `validate-plugins.sh` validates the
+  structure once instead of per install: 394 s to 32 s locally, and the
+  required CI job from about 3 to under 2 minutes.
 
 ## 3.58.0 project-pricing
 

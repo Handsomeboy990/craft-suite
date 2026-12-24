@@ -4,7 +4,7 @@ description: Leaves the project in a state another engineer or agent can resume:
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.1.0
+  version: 1.2.0
   depends_on: [engineering-core]
   outputs: [continuity-notes, handoff-report, follow-up-list]
 ---
@@ -105,6 +105,28 @@ Do not create a new convention when one exists. Do not create a file for a
 session that finished cleanly and left nothing open, beyond what the commits
 and the documentation already say.
 
+## 4b. The pitfalls register
+
+Beside the note, a repository keeps its pitfalls: the mistakes already made
+on it that cost time, so the next session does not make them again. A
+continuity note says where the work stands; the register says what this
+repository punishes.
+
+```
+where       docs/PITFALLS.md, or the file the project already uses for this
+entry       one row: the pitfall, what happened and when, what to do instead
+added       when a mistake on this repository cost a retry, a revert or a
+            redone step, in the session it happened, with the facts only
+removed     when the cause is gone: the hook fixed, the script corrected;
+            the row says what removed it, in the commit that does
+never       a secret, personal data, or a mistake that belongs to the suite
+            rather than to this repository; that one goes to
+            `session-learning`, which edits the skill
+```
+
+Template: `resources/pitfalls-template.md`. `project-exploration` reads the
+register at its first step, before anything is changed.
+
 ## 5. Length
 
 One screen for a normal session. Two for a large one.
@@ -140,7 +162,9 @@ sections, and merged by these three rules.
    section 5.
 3. Convert every vague statement into a concrete one.
 4. Remove any secret or personal data.
-5. Delete stale entries that this session resolved.
+5. Delete stale entries that this session resolved. Add to the pitfalls
+   register any mistake on this repository that cost time this session,
+   section 4b.
 6. Verify that a reader with no context could resume from it.
 7. Commit as `docs:`, or include it in the pull request description.
 

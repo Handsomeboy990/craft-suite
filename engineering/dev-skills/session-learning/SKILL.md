@@ -4,7 +4,7 @@ description: Improves the suite from the owner's real sessions. A script reads t
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, git-workflow]
   outputs: [learning-digest, edit-proposal, rules-ledger-entry, rule-review]
 ---
@@ -86,7 +86,10 @@ Leave aside:
 - a session that was not software work;
 - the environment's fault: a network failure, a refusal the owner meant;
 - a pattern `rules.md` records as `refused`, unless evidence appeared after
-  the refusal.
+  the refusal;
+- a pattern confined to one repository, whose cause is that repository: a
+  hook, a script, a port. It is proposed as a row of that repository's
+  pitfalls register, `project-continuity` section 4b, not as a skill edit.
 
 Read the corrections first and most carefully. They are the owner saying, in
 their own words, what the suite got wrong.

@@ -4,7 +4,7 @@ description: Reusable discipline for keeping context and token use proportional 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.2.0
+  version: 1.3.0
   depends_on: [engineering-core]
   outputs: [context-budget, decomposition-notes, reuse-notes]
 ---
@@ -76,6 +76,27 @@ Optimization here means proportion, not omission.
 - **One pass per finding.** A rejected finding is not re-litigated in the
   same form, per `engineering-orchestrator` section 6 rule 2. Re-raising it
   costs the same tokens twice for the same answer.
+
+## 3b. Session economy
+
+A session's cost grows with its age, not with the difficulty of the task: a
+two-line answer late in a long session rereads the whole history, which the
+Control Center shows as cache reads per session. Each rule below names where
+its effect is measured.
+
+| Rule | Measured by |
+|---|---|
+| One session per subject and per repository: framing, a feature or a group of features, polish, deployment. A session ends with the `project-continuity` note, and the next starts from it. Suggest a new session when the subject changes or the history is long. | cache reads per session, Control Center |
+| Edit a file; never rewrite one already read. Generate a large file with a script, not through the conversation. | `rewrites_per_session`, `session-learning` |
+| Command output stays in the history for good: pass it through a filter or a quiet flag, and show a test run as its summary and its failures. | `big_outputs_per_session`, `session-learning`; large outputs, the advisor |
+| Read a large file by range after a search, not whole. | repeated exploration, the advisor |
+| Screenshots for checking are thumbnails or one grid; full size only for the final look. | input tokens of the turns that carry them |
+| Run the tests that cover the change while working, the full suite once before a commit or a push, and let continuous integration run the rest. | repeated commands, the advisor |
+| Where agents are in use, heavy reading, a codebase, logs, transcripts, goes to one that writes its findings to a file and returns a few lines. | the subagents' share and the session's work, Control Center |
+| Messages to the user are short; detail goes to a file only when asked. | output tokens per turn |
+
+A rule that its measure says made no difference is a candidate for
+`session-learning`'s four-week review, like any other.
 
 ## 4. Across steps and across agents
 

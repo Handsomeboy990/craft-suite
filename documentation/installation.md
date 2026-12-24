@@ -74,6 +74,8 @@ bash install.sh --shared        the 2 cross domain skills only
 bash install.sh --agents        the 45 agents only
 bash install.sh --no-agents     skills without agents
 bash install.sh --remove        uninstall the scope instead of installing it
+bash install.sh --antigravity   install the skills for Antigravity instead
+bash install.sh --force         also replace a same-name entry it did not install
 ```
 
 Those are tree counts. The number the installer prints when it finishes is
@@ -263,6 +265,7 @@ not tracked in version control.
 | `CLAUDE_SKILLS_DIR` | `~/.claude/skills` | one directory per skill |
 | `CLAUDE_AGENTS_DIR` | `~/.claude/agents` | one file per agent |
 | `CLAUDE_CONFIG_FILE` | `~/.claude/craft.config.yaml` | the user configuration |
+| `CRAFT_ANTIGRAVITY_SKILLS_DIR` | `~/.gemini/config/skills` | the skills, with `--antigravity` |
 
 ```bash
 CLAUDE_SKILLS_DIR=/opt/skills bash install.sh --dev
@@ -271,6 +274,27 @@ CLAUDE_SKILLS_DIR=/opt/skills bash install.sh --dev
 Skills are installed flat, one directory per skill name.
 `tests/validate-structure.sh` refuses two skills sharing a name, so a flat
 target never loses one to another.
+
+### Antigravity
+
+`--antigravity` installs the selected skills in Antigravity's skills folder,
+read by its editor and its command line alike, and installs no agent:
+Antigravity has none in this format. Skills whose scripts name a path under
+`~/.claude/` still look there, so run those from a clone of this repository.
+
+```bash
+bash install.sh --dev --antigravity
+```
+
+### What it owns
+
+Each target folder holds `.craft-suite-installed`, the list of what this
+installer put there. Anything else of the same name, another suite's skill,
+a link into another repository, your own copy, is left alone and named in
+the output; `--force` replaces it, and even then a link is removed and
+replaced, never written through to the file it points at. A copy made by an
+installer older than the list is recognised by its name and description and
+taken over. Uninstalling removes only what the list holds.
 
 ## Using it without installing
 
@@ -294,8 +318,8 @@ bash install.sh --writing        the scope you installed before
 `main` carries the released version. `dev` is the integration branch and can be
 ahead of the documentation you are reading.
 
-Installation overwrites each skill directory it manages and leaves the others
-alone, so re-running a scope updates exactly what you have. It never touches
+Installation overwrites each skill directory it manages, per its
+`.craft-suite-installed` list, and leaves the others alone, so re-running a scope updates exactly what you have. It never touches
 the configuration file.
 
 ## Uninstalling
@@ -315,7 +339,8 @@ A named removal takes only what was named. Its dependencies stay: they are
 shared, and removing `writing-constitution` because someone dropped `haiku`
 would break the rest of the tree.
 
-Uninstalling never deletes the configuration file. Its path is printed so it
+Uninstalling removes only what the installer put there, and never deletes
+the configuration file. Its path is printed so it
 can be removed deliberately.
 
 ## Configuring

@@ -62,7 +62,9 @@ jobs:
           python3 engineering/dev-skills/schema-evolution/resources/scripts/test_ledger_check.py
           python3 engineering/dev-skills/engineering-orchestrator/resources/scripts/test_profile_guess.py
           python3 engineering/delivery-skills/project-pricing/resources/scripts/test_quote.py
+          python3 engineering/dev-skills/engineering-core/resources/scripts/test_conventions_check.py
           python3 tests/check-app-js.py
+          bash tests/test-install.sh
 
       - name: Shell syntax
         run: |
@@ -192,3 +194,14 @@ jobs:
             echo "A commit attributes the work to a tool. Amend it before merging."
             exit 1
           fi
+
+  validator-faults:
+    # Not a required check: it plants a defect per validator check in a copy
+    # of the tree and takes several minutes. A red run means a validator
+    # stopped catching what it claims, which the required job cannot see.
+    name: validators catch planted faults
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Planted faults
+        run: bash tests/test-validators.sh

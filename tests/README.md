@@ -17,7 +17,7 @@ that does not pass it.
 
 ## validate-structure.sh
 
-Verifies the mandatory shape of all 166 skills across the eight trees.
+Verifies the mandatory shape of every skill, in every tree.
 
 Per skill:
 
@@ -86,7 +86,7 @@ Fourteen checks on internal coherence.
 | 13 | `shared/` depends on nothing, so every tree can call it |
 | 14 | the three agent tables list every agent and name no agent that does not exist |
 
-Checks 8 and 9 resolve skill names across all eight trees, which is what allows
+Checks 8 and 9 resolve skill names across every tree, which is what allows
 a documents skill to reference an engineering skill in its `Interfaces`
 section without breaking.
 
@@ -177,6 +177,28 @@ python3 tests/check-app-js.py
 `control-center/test_advisor.py` and `control-center/test_reader.py` are the
 same kind of thing for the Python side: plain assertions, no test framework,
 run with `python3`.
+
+## test-install.sh
+
+The installer's ownership rules, in fresh temporary folders, nothing under
+the real home touched: what `.craft-suite-installed` records, a same-name
+skill or agent from elsewhere left alone, a link never written through even
+with `--force`, an older install taken over, `--remove` limited to what the
+list holds, and `--antigravity`.
+
+## test-validators.sh
+
+Proves each of the six validators still catches the defect it exists for.
+For every planted fault, a fresh copy of the working tree in a temporary
+folder, one defect written into it, and the owning validator run on the
+copy, which must fail with the expected message. A first pass runs all six
+on an untouched copy, which must pass. The repository itself is never
+changed. When a validator gains a check, add its fault here; when a fault
+can no longer be planted, the script stops and names it rather than passing.
+
+Both scripts install many times, so they validate the structure once and set
+`CRAFT_SKIP_STRUCTURE_CHECK=1`, which `install.sh` honours for them; so does
+`validate-plugins.sh`. Never set it otherwise.
 
 ## Adding a skill
 

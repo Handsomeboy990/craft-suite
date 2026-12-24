@@ -121,11 +121,21 @@ the language of the person who receives the document.
 | `package_manager` | no | empty | `dependency-selection`, `ci-cd-pipelines` |
 | `deployment_platform` | no | empty | `deployment-engineering` |
 | `database` | no | empty | `architecture-design`, `technology-selection` |
+| `conventions_file` | no | empty | `engineering-core`, and through it every engineering skill |
 
-Empty is the recommended value for all three. Empty means detect it from the
+Empty is the recommended value for the first three. Empty means detect it from the
 project, which is what the engineering tree does anyway. Fill one only to
 express a preference for greenfield work, and expect the project to override
 it when the project already decided.
+
+`conventions_file` is the path of a Markdown file holding your own stack
+conventions: how you structure a module, which validation library, how you
+name branches, what your tests look like. Write it from
+`engineering/dev-skills/engineering-core/resources/owner-conventions-template.md`
+and keep it outside the repository, since it is yours. `engineering-core`
+reads it before any code is written: the project's own conventions still
+win, and no line in it can lower a gate or a permanent rule. Check it with
+`python3 engineering/dev-skills/engineering-core/resources/scripts/conventions_check.py`.
 
 ### model_routing
 

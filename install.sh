@@ -26,6 +26,9 @@
 #   bash install.sh --report       print a usage report from local session data
 #   bash install.sh --zip          also build one archive per skill in dist/
 #   bash install.sh --remove       uninstall the selected scope
+#   bash install.sh --antigravity  install the skills for Antigravity, not here
+#   bash install.sh --force        also replace a skill of the same name that
+#                                  this installer did not put there
 #   bash install.sh --help         this text
 #
 # Scope options combine, and combine with --zip and --remove:
@@ -48,6 +51,7 @@
 # Targets, all overridable:
 #
 #   CLAUDE_SKILLS_DIR   default ~/.claude/skills
+#   CRAFT_ANTIGRAVITY_SKILLS_DIR  default ~/.gemini/config/skills, with --antigravity
 #   CLAUDE_AGENTS_DIR   default ~/.claude/agents
 #   CLAUDE_CONFIG_FILE  default ~/.claude/craft.config.yaml
 #   CLAUDE_SUITE_REPO   clone source when the script runs on its own
@@ -118,7 +122,7 @@ WANT_ALL_AGENTS="no"
 CC_ARGS=""
 
 usage() {
-  sed -n '2,54p' "$0" | sed 's/^# \{0,1\}//'
+  awk 'NR == 1 { next } !/^#/ { exit } { sub(/^# ?/, ""); print }' "$0"
 }
 
 die() { printf '%s\n' "$1" >&2; exit 1; }
@@ -187,6 +191,8 @@ while [ $# -gt 0 ]; do
       ;;
     --agents)    WITH_SKILLS="no";  WITH_AGENTS="yes"; WANT_ALL_AGENTS="yes"; SCOPE_GIVEN="yes" ;;
     --no-agents) WITH_AGENTS="no" ;;
+    --force)     FORCE="yes" ;;
+    --antigravity) ANTIGRAVITY="yes"; WITH_AGENTS="no" ;;
     *)
       printf 'Unknown option: %s\n\n' "$1"
       usage
@@ -195,6 +201,75 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+
+# Antigravity reads skills from its own folder, in the IDE and in its command
+# line alike, and has no agents in this format: skills only.
+if [ "${ANTIGRAVITY:-no}" = "yes" ]; then
+  TARGET="${CRAFT_ANTIGRAVITY_SKILLS_DIR:-$HOME/.gemini/config/skills}"
+fi
+
+# ---------------------------------------------------------------------------
+# Ownership of what is installed
+# ---------------------------------------------------------------------------
+
+# Each target folder records what this installer put there. Anything else in
+# it belongs to someone else, another suite or the user, and is neither
+# replaced nor removed without --force: a skill of the same name from another
+# source is reported and left alone.
+MANIFEST_NAME=".craft-suite-installed"
+
+# name and the opening of the description, from a skill directory or an
+# agent file: what identifies a copy of one of ours.
+signature() {
+  local file="$1"
+  [ -d "$file" ] && file="$file/SKILL.md"
+  [ -f "$file" ] || return 0
+  awk 'NR == 1 && $0 != "---" { exit }
+       NR > 1 && $0 == "---" { exit }
+       /^name:/ { n = $0 }
+       /^description:/ { d = substr($0, 1, 72) }
+       END { if (n != "") print n "|" d }' "$file"
+}
+
+# Whether the entry may be replaced or removed: absent, recorded in the
+# manifest, or a real copy of the same skill, which is how an install made
+# before the manifest existed is recognised. A link is never adopted: it
+# points into someone else's tree.
+owned() {
+  local dir="$1" name="$2" source="$3" entry="$1/$2" mine
+  [ -e "$entry" ] || [ -L "$entry" ] || return 0
+  grep -qxF -- "$name" "$dir/$MANIFEST_NAME" 2>/dev/null && return 0
+  [ -L "$entry" ] && return 1
+  mine="$(signature "$source")"
+  [ -n "$mine" ] && [ "$mine" = "$(signature "$entry")" ]
+}
+
+record() {
+  printf '%s\n' "$2" >> "$1/$MANIFEST_NAME"
+}
+
+forget() {
+  local manifest="$1/$MANIFEST_NAME"
+  [ -f "$manifest" ] || return 0
+  grep -vxF -- "$2" "$manifest" > "$manifest.tmp" || true
+  mv "$manifest.tmp" "$manifest"
+}
+
+tidy_manifest() {
+  local manifest="$1/$MANIFEST_NAME"
+  [ -f "$manifest" ] || return 0
+  sort -u "$manifest" -o "$manifest"
+}
+
+# One line naming what was left alone, and how to replace it anyway.
+report_foreign() {
+  local what="$1" list="$2" n
+  [ -n "${list// /}" ] || return 0
+  n=$(printf '%s\n' $list | wc -l)
+  printf '%s %s left alone, already present and not installed by Craft Suite:%s\n' \
+    "$n" "$what" "$list"
+  printf 'Replace them with --force, or remove them first.\n'
+}
 
 # ---------------------------------------------------------------------------
 # Locating the skills
@@ -723,7 +798,7 @@ git:commit_convention git:branch_convention git:default_branch
 git:protected_branches
 language:documentation language:creative_output language:document_output
 engineering:package_manager engineering:deployment_platform
-engineering:database
+engineering:database engineering:conventions_file
 documents:pdf_engine documents:page_size documents:date_format
 "
 
@@ -952,6 +1027,7 @@ configure() {
     ask engineering package_manager     "Preferred package manager"   no ""
     ask engineering deployment_platform "Preferred deployment target" no ""
     ask engineering database            "Preferred database"          no ""
+    ask engineering conventions_file    "Your stack conventions file, a path, empty for none" no ""
 
     choose language documentation "Language of the technical documentation the agent writes" 1 \
       "English|english" "French|french" "Spanish|spanish" \
@@ -1019,6 +1095,7 @@ configure() {
     printf '  package_manager: "%s"\n'     "$(value_of engineering package_manager)"
     printf '  deployment_platform: "%s"\n' "$(value_of engineering deployment_platform)"
     printf '  database: "%s"\n'            "$(value_of engineering database)"
+    printf '  conventions_file: "%s"\n'    "$(value_of engineering conventions_file)"
     printf '\ndocuments:\n'
     printf '  pdf_engine: "%s"\n' "$(value_of documents pdf_engine)"
     printf '  page_size: %s\n'    "$(value_of documents page_size)"
@@ -1286,35 +1363,53 @@ resolve_agents
 
 if [ "$MODE" = "remove" ]; then
   count=0
+  foreign=""
   if [ "$WITH_SKILLS" = "yes" ]; then
     while IFS= read -r skill; do
       [ -n "$skill" ] || continue
       name="$(basename "$skill")"
-      if [ -d "$TARGET/$name" ]; then
+      if [ -e "$TARGET/$name" ] || [ -L "$TARGET/$name" ]; then
+        if [ "${FORCE:-no}" != "yes" ] && ! owned "$TARGET" "$name" "$skill"; then
+          foreign="$foreign $name"
+          continue
+        fi
         rm -rf "${TARGET:?}/$name"
         count=$((count + 1))
       fi
+      forget "$TARGET" "$name"
     done < <(removable_skill_dirs)
     printf '%s skills removed from %s\n' "$count" "$TARGET"
+    report_foreign skills "$foreign"
     removing_everything \
       || printf 'Cross domain skills kept: another tree may still use them.\n'
   fi
   if [ "$WITH_AGENTS" = "yes" ]; then
     acount=0
+    foreign=""
     while IFS= read -r agent; do
       name="$(basename "$agent")"
-      if [ -f "$AGENT_TARGET/$name" ]; then
+      if [ -e "$AGENT_TARGET/$name" ] || [ -L "$AGENT_TARGET/$name" ]; then
+        if [ "${FORCE:-no}" != "yes" ] && ! owned "$AGENT_TARGET" "$name" "$agent"; then
+          foreign="$foreign $name"
+          continue
+        fi
         rm -f "${AGENT_TARGET:?}/$name"
         acount=$((acount + 1))
       fi
+      forget "$AGENT_TARGET" "$name"
     done < <(agents)
     printf '%s agents removed from %s\n' "$acount" "$AGENT_TARGET"
+    report_foreign agents "$foreign"
   fi
   printf 'Configuration left untouched: %s\n' "$CONFIG_FILE"
   exit 0
 fi
 
-bash "$ROOT/tests/validate-structure.sh" >/dev/null 2>&1 || {
+# CRAFT_SKIP_STRUCTURE_CHECK=1 is for the repository's own test scripts, which
+# validate the structure once and then install many times; never set it
+# otherwise.
+[ "${CRAFT_SKIP_STRUCTURE_CHECK:-}" = "1" ] \
+  || bash "$ROOT/tests/validate-structure.sh" >/dev/null 2>&1 || {
   printf 'Structure invalid, installation stopped. Run tests/validate-structure.sh for the detail.\n'
   exit 1
 }
@@ -1349,15 +1444,23 @@ if [ "$WITH_SKILLS" = "yes" ]; then
   mkdir -p "$TARGET"
   count=0
   added=""
+  foreign=""
   while IFS= read -r skill; do
     [ -n "$skill" ] || continue
     name="$(basename "$skill")"
+    if [ "${FORCE:-no}" != "yes" ] && ! owned "$TARGET" "$name" "$skill"; then
+      foreign="$foreign $name"
+      continue
+    fi
     rm -rf "${TARGET:?}/$name"
     copy_skill "$skill" "$TARGET/$name"
+    record "$TARGET" "$name"
     count=$((count + 1))
     added="$added $name"
   done < <(selected_skill_dirs)
+  tidy_manifest "$TARGET"
   printf '%s skills installed in %s\n' "$count" "$TARGET"
+  report_foreign skills "$foreign"
   # A named selection is short enough to show, and showing it is how the user
   # learns that dependencies were pulled in.
   if [ -n "${SELECTED_SKILLS// /}" ] && [ -z "${SELECTED_GROUPS// /}" ]; then
@@ -1367,11 +1470,17 @@ fi
 
 if [ "$WITH_AGENTS" = "yes" ]; then
   acount=0
+  foreign=""
   # The directory is created only when there is something to put in it, so a
   # scope that carries no agent leaves no empty directory behind.
   while IFS= read -r agent; do
     [ -n "$agent" ] || continue
+    if [ "${FORCE:-no}" != "yes" ] && ! owned "$AGENT_TARGET" "$(basename "$agent")" "$agent"; then
+      foreign="$foreign $(basename "$agent")"
+      continue
+    fi
     mkdir -p "$AGENT_TARGET"
+    rm -f "${AGENT_TARGET:?}/$(basename "$agent")"
     # An agent's hook names an installed script by the default skills folder;
     # when the skills went elsewhere, the path follows them.
     if [ "$TARGET" != "$HOME/.claude/skills" ]; then
@@ -1379,10 +1488,13 @@ if [ "$WITH_AGENTS" = "yes" ]; then
     else
       cp "$agent" "$AGENT_TARGET/$(basename "$agent")"
     fi
+    record "$AGENT_TARGET" "$(basename "$agent")"
     acount=$((acount + 1))
   done < <(agents)
+  tidy_manifest "$AGENT_TARGET"
   [ "$acount" -gt 0 ] \
     && printf '%s agents installed in %s\n' "$acount" "$AGENT_TARGET"
+  report_foreign agents "$foreign"
 fi
 
 if [ "$MODE" = "zip" ]; then

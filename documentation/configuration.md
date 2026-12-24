@@ -214,6 +214,7 @@ Configuration. Skills with no Configuration section read none.
 | `engineering.package_manager` | `dependency-selection`, `ci-cd-pipelines` |
 | `engineering.deployment_platform` | `deployment-engineering` |
 | `engineering.database` | `architecture-design`, `technology-selection` |
+| `engineering.conventions_file` | `engineering-core`, which applies your conventions below the project's own and never above a gate |
 | `documents.pdf_engine` | `pdf-production` |
 | `documents.page_size` | `document-design`, `pdf-production` |
 | `documents.date_format` | `administrative-writing`, `report-writing` |
@@ -228,7 +229,7 @@ and the owner's own rates, asked for by their skills at the moment they need
 them and never guessed; the last two have safe defaults. All are edited by
 hand in the file, and `--configure` carries them through untouched.
 
-For the last three engineering fields, empty is the recommended value. Empty
+For the engineering fields, empty is the recommended value, `conventions_file` aside, which names your own file if you keep one. Empty
 means detect it from the project, which is what the engineering tree does
 regardless. Fill one only to express a preference for greenfield work, and
 expect the project to win when the project already decided.

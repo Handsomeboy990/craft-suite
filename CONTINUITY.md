@@ -10,9 +10,11 @@ one does not override it.
 
 ### State
 
-Manifests 3.58.0, 193 skills, 45 agents. Since this handover was first
-written: `session-learning` (#157), project profiles (#158) and
-`project-pricing` (#159). #141 to #155 are on `dev`, and
+Manifests 3.59.0, 193 skills, 45 agents. Since this handover was first
+written: `session-learning` (#157), project profiles (#158),
+`project-pricing` (#159), owner conventions (#164), the smaller items
+(#165), the installer that never replaces what it did not install (#166) and
+planted faults in the six validators (#167). #141 to #155 are on `dev`, and
 `main` was promoted to 3.54.0 by #146. The Control Center redesign, phase 13,
 is complete. Phase 14 has `test-integrity`, `test-author` with its enforced
 blindness, `living-docs` and `schema-evolution`, each challenged by an
@@ -23,10 +25,15 @@ in a local folder the owner holds.
 
 ### What remains, in order
 
-1. Phase 14: owner conventions, the smaller items, then the switch over,
-   where the owner uninstalls Forge locally. The owner's first
-   session-learning review, and the `pricing` section of their
-   configuration, are theirs to start.
+1. Phase 14: only the switch over remains, the owner's step: uninstall
+   Forge locally, reinstall these, check one real project end to end. The
+   new installer leaves Forge's links in place and names them, so Forge is
+   uninstalled first, or `--force` is used knowingly. The old installer
+   wrote three of our agents through Forge's links into Forge's
+   `vendor/craft/agents`; that working tree shows them as modified, and
+   restoring them is the owner's call. The owner's first session-learning
+   review, the `pricing` section and `engineering.conventions_file` of their
+   configuration are theirs to start.
 2. Phase 12: chantier D, the `growth/` tree, uncommitted in the worktree
    `~/Importants/craft-wt/growth`, to rebase onto `dev`; then E and F.
 3. The owner: the demo's music and licence, viewing both versions, and a
@@ -39,6 +46,12 @@ in a local folder the owner holds.
 - The first live run of `test-author` showed that a PreToolUse hook gets
   `agent_type` inside a subagent and nothing in the main session; a guard
   wired in settings must restrict by that field.
+- `install.sh` validates the structure before every run, so a script that
+  installs many times sets `CRAFT_SKIP_STRUCTURE_CHECK=1` after one check of
+  its own; nothing else may set it.
+- A mutation in `tests/test-validators.sh` must match exactly once, or the
+  run stops: two of the first mutations matched twice and were caught that
+  way.
 - An independent challenger found 13 real defects in scripts whose own tests,
   each checked by planted faults, all passed: planted faults cover only the
   faults their author imagined. Challenge before release.
