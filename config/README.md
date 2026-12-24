@@ -191,6 +191,35 @@ them an offer. Both are asked or left empty, never assumed.
 This section is personal data. It is used for the task and never committed with
 real values, exactly as the rest of this file never holds a secret.
 
+### pricing
+
+Read by `project-pricing` and its calculator, `quote.py`. The owner's own
+business figures, which no skill holds. Optional to the suite as a whole,
+and required before a quote: an empty `currency` or `day_rate` stops the
+calculator, which names the field; the skill asks once and never fills a rate
+with a plausible value. `install.sh --configure` keeps this section as
+written and asks no question about it.
+
+| Field | Required | Default | Meaning |
+|---|---|---|---|
+| `currency` | before a quote | empty | ISO 4217 code of the local billing currency |
+| `day_rate` | before a quote | empty | the standard day rate |
+| `friend_day_rate` | no | empty, the standard rate | the day rate of a friend price; a friend price needs a floor |
+| `floor_day_rate` | no | empty | the rate under which no quote goes |
+| `monthly_min_income`, `monthly_costs`, `billable_days_per_month` | no | empty | when all are set and `floor_day_rate` is not, the floor is (income + costs) / billable days |
+| `rounding` | no | empty | a friend price is rounded down to a multiple of it |
+| `milestones` | no | `[40, 30, 30]` | payment percentages summing to 100, signature first, delivery last |
+| `warranty_days` | no | empty | days of bug fixes included after delivery |
+| `maintenance_monthly` | no | empty | `[low, high]`, the monthly maintenance range |
+| `code_speedup` | no | `1` | how much faster code days run with agents, measured on past projects; shortens the calendar, never the price |
+| `calendar_buffer_weeks` | no | `1` | added to the target to give the announced calendar |
+| `days_per_week` | no | `5` | working days per week |
+| `uncertainty_margins` | no | `[0, 15, 30]` | extra days, in percent, for a module of low, medium and high uncertainty |
+| `international_day_rate`, `international_currency` | no | empty | the rate for a client billed outside the local currency zone |
+
+A day rate under the floor is refused. This section is personal business
+data: used for the quote, never committed with real values.
+
 ### media
 
 Read by the `media/` skills. Every field has a documented default, so the tree
