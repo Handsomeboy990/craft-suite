@@ -396,8 +396,11 @@ voice by default. Each item landed alone, in order.
 - [x] **`video-producer` and `motion-designer` agents** (S each). 3.47.0 and
   3.48.0 (#120, #121).
 - [ ] **A first real video** (M). One project, with its owner's permission,
-  taken through the whole pipeline and the gate, on a machine where ffmpeg,
-  Remotion and a local voice engine are installed.
+  taken through the whole pipeline and the gate. Recorded on 2026-12-12: the
+  suite's own demo, in English and French, from real runs, with Playwright and
+  ffmpeg instead of Remotion and captions instead of a voice (#153, #154).
+  Open: the owner's music and its licence, the loudness measurement, and the
+  owner's end to end viewing, gate lines 9 and 12.
 
 ## Phase 12: repository expansion
 
@@ -451,10 +454,9 @@ price table is read or kept.
   to the totals (#135).
 - [x] **3. Advisor** (M). Findings with the tokens at stake, their measure
   and basis, and the action; the score removed (#143).
-- [ ] **4. The new page** (L). The four screens, sources and privacy, the
-  terminal report, and an inventory of every installed skill and agent, its
-  location and what it does, compared with the repository.
-- [ ] **5. Documentation** (S). Both languages, and the redesign record.
+- [x] **4. The new page** (L). The inventory and tier conformance (#149), the
+  page rebuilt on five screens with the terminal report (#150).
+- [x] **5. Documentation** (S). Both languages, and the redesign record (#155).
 
 ## Phase 14: a verification machine of our own
 
