@@ -223,6 +223,7 @@ sous Configuration. Les skills sans section Configuration n'en lisent aucun.
 | `engineering.package_manager` | `dependency-selection`, `ci-cd-pipelines` |
 | `engineering.deployment_platform` | `deployment-engineering` |
 | `engineering.database` | `architecture-design`, `technology-selection` |
+| `engineering.conventions_file` | `engineering-core`, qui applique vos conventions sous celles du projet et jamais au-dessus d'une porte |
 | `documents.pdf_engine` | `pdf-production` |
 | `documents.page_size` | `document-design`, `pdf-production` |
 | `documents.date_format` | `administrative-writing`, `report-writing` |
@@ -238,7 +239,7 @@ où ils en ont besoin et jamais devinées ; les deux dernières ont des valeurs
 par défaut sûres. Toutes se modifient à la main dans le fichier, et
 `--configure` les fait traverser intactes.
 
-Pour les trois derniers champs d'ingénierie, vide est la valeur recommandée.
+Pour les champs d'ingénierie, vide est la valeur recommandée, sauf `conventions_file`, qui désigne votre propre fichier si vous en tenez un.
 Vide signifie la détecter dans le projet, ce que l'arbre d'ingénierie fait de
 toute façon. N'en remplissez un que pour exprimer une préférence sur un projet
 neuf, et attendez-vous à ce que le projet l'emporte quand il a déjà tranché.

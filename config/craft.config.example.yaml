@@ -66,6 +66,9 @@ engineering:
   package_manager: ""
   deployment_platform: ""
   database: ""
+  # Your own stack conventions, a Markdown file outside this repository, read
+  # by engineering-core. Empty means none. The project still wins over it.
+  conventions_file: ""
 
 # Read by model-routing before it resolves a tier to a real model. The three
 # tier names are fixed policy; what answers to each name on this account is
