@@ -18,7 +18,31 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.56.0.
+Nothing since 3.58.0.
+
+## 3.58.0 project-pricing
+
+- `project-pricing` (delivery), skill 193 (#159): viability before any
+  number, a scoped first version with an explicit out-of-scope list, modules
+  in human days with their uncertainty, and `quote.py`, which computes the
+  price, the friend discount, the milestones and the calendar from the new
+  `pricing` section of the configuration and stops, naming the field, when a
+  rate is missing. The floor is never crossed and a faster delivery never
+  lowers the price.
+- Project profiles (#158): landing, front-end application, full stack and
+  API, what each keeps and drops in `engineering-orchestrator`, and
+  `profile_guess.py`, which suggests one from the manifests with its
+  evidence, never a landing; read by `task-complexity`,
+  `delivery-orchestrator` and `project-brief`.
+
+## 3.57.0 session-learning
+
+- `session-learning` (engineering), skill 192 (#157), and
+  `control-center/learning.py`: incidents read from the session and subagent
+  transcripts without a model, each with the agent or skill in charge;
+  edits proposed with their evidence and applied only once the owner
+  approves; every rule measured four weeks before and after. The Control
+  Center's Suite screen shows the counts, never an excerpt.
 
 ## 3.56.0 the Control Center redesigned, a logo, a real demo
 

@@ -486,16 +486,16 @@ same, ours replaces Forge's at that point.
 - [x] **`schema-evolution` skill** (M). 3.53.0 (#142); challenged and fixed (#144). The schema as a draft revised after
   each feature before production, expand and contract only after, and a
   schema ledger either way; it hands to `database-operations` in production.
-- [ ] **`session-learning`, in the Control Center** (M). Incidents read from
+- [x] **`session-learning`, in the Control Center** (M). 3.57.0 (#157). Incidents read from
   the transcripts without a model: corrections the owner typed,
   interruptions, tool errors, whole-file rewrites, oversized outputs; edits
   proposed with their evidence, applied only once approved, each rule kept
   with the metric it should move and reviewed four weeks later. After phase
   13 step 4.
-- [ ] **Project profiles** (S). Landing, front-end application, full stack
+- [x] **Project profiles** (S). #158. Landing, front-end application, full stack
   and API, each with the gates it keeps and drops, in
   `engineering-orchestrator` and `task-complexity`.
-- [ ] **`project-pricing` skill** (M). Viability first, a scoped first
+- [x] **`project-pricing` skill** (M). 3.58.0 (#159). Viability first, a scoped first
   version, effort per module, then the price from the owner's rates, read
   from the configuration and never written in a skill.
 - [ ] **Owner conventions** (S). The owner's stack conventions as a file the
