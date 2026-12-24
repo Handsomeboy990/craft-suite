@@ -381,8 +381,16 @@ The plugins, what each bundle carries and the marketplace command:
 ## Control Center
 
 An optional local dashboard, zero dependency, that reads the session data,
-skills and configuration already on the machine and shows usage, tokens, models,
-tools, projects and system health.
+skills and configuration already on the machine and answers four questions on
+five screens: where the tokens went, which models served the work, how the
+installation compares with the repository, and what each project took. All of
+it in tokens, never in a currency.
+
+Its Suite screen also shows the counts of session learning: the incidents
+`control-center/learning.py` reads from the transcripts without a model,
+the corrections you typed, interruptions, tool errors, which agent or skill
+was in charge, and the rules due for review. The review itself is the
+`session-learning` skill, and it changes nothing before you approve.
 
 ```bash
 bash install.sh --control-center     # starts a local server, opens the browser
@@ -392,7 +400,8 @@ bash install.sh --report             # the same figures as a terminal report
 It is optional: every skill works without it. It binds to `127.0.0.1` only,
 reads local files, and keeps nothing of its own. Every figure is read from the
 real local data; a metric that cannot be established is shown as unavailable,
-never invented. Detail: [control-center/README.md](../control-center/README.md).
+never invented. Detail: [control-center.md](control-center.md),
+[control-center/README.md](../control-center/README.md).
 
 ## Validation
 

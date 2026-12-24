@@ -96,6 +96,7 @@ and ships with `craft-documents`.
 | Draft this chapter | pass the self critique protocol, then at least one revision skill, before the text is called finished |
 | Find me a job | trace every listing to a live source or withhold it, and claim nothing the candidate cannot support |
 | Ship this | nine readiness gates, and no release announced before production has been exercised |
+| Quote this project | say first whether it can work and what to build first, then price that scope from your own configured rates, never under your floor |
 
 Two skills belong to no domain and are called by all of them.
 [project-brief](shared/project-brief/) runs before the work and produces the
@@ -116,6 +117,8 @@ running a destructive statement without counting the rows first
 declaring a deployment successful without exercising a journey
 delivering a PDF whose pages were never rendered and looked at
 attributing a commit to a tool
+pricing a vision, or quoting from a rate nobody configured
+changing a skill from your sessions before you approve it
 ```
 
 Two prohibitions apply to every file in the repository, including this one: no
@@ -132,7 +135,8 @@ emoji, no em dash. Both are enforced by `tests/validate-rules.sh` in CI.
 | Plugins, and how the bundles are built | [documentation/plugins.md](documentation/plugins.md) |
 | The 45 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture of the repository | [documentation/architecture.md](documentation/architecture.md) |
-| Local usage dashboard, in tokens | [control-center/README.md](control-center/README.md) |
+| Local usage dashboard, in tokens, and session learning | [documentation/control-center.md](documentation/control-center.md) |
+| The demo video's sources and the screenshots | [docs/demo/README.md](docs/demo/README.md), [docs/assets/screenshots](docs/assets/screenshots) |
 | What comes next | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Where the work stands | [CONTINUITY.md](CONTINUITY.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |

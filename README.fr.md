@@ -99,6 +99,7 @@ et part avec `craft-documents`.
 | Rédige ce chapitre | passer le protocole d'autocritique, puis au moins un skill de révision, avant que le texte soit dit terminé |
 | Trouve-moi un emploi | tracer chaque offre jusqu'à une source vivante ou la retirer, et ne rien affirmer que le candidat ne puisse soutenir |
 | Livre ça | neuf portes de préparation, et aucune mise en production annoncée avant qu'un parcours réel ait été exercé |
+| Chiffre ce projet | dire d'abord s'il peut marcher et quoi construire en premier, puis chiffrer ce périmètre avec vos propres tarifs configurés, jamais sous votre plancher |
 
 Deux skills n'appartiennent à aucun domaine et sont appelés par tous.
 [project-brief](shared/project-brief/) tourne avant le travail et produit
@@ -119,6 +120,8 @@ lancer une instruction destructrice sans compter les lignes d'abord
 déclarer un déploiement réussi sans avoir exercé un parcours
 livrer un PDF dont les pages n'ont jamais été rendues ni regardées
 attribuer un commit à un outil
+chiffrer une vision, ou un devis sur un tarif que personne n'a configuré
+modifier un skill d'après vos sessions avant votre accord
 ```
 
 Deux interdictions valent pour tout fichier du dépôt, celui-ci compris : aucun
@@ -136,7 +139,8 @@ emoji, aucun tiret cadratin. Les deux sont vérifiées par
 | Plugins, et comment les bundles sont générés | [documentation/plugins.md](documentation/plugins.md) |
 | Les 45 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture du dépôt | [documentation/architecture.md](documentation/architecture.md) |
-| Tableau de bord local d'utilisation, en tokens | [control-center/README.md](control-center/README.md) |
+| Tableau de bord local d'utilisation, en tokens, et apprentissage des sessions | [documentation/control-center.fr.md](documentation/control-center.fr.md) |
+| Les sources de la vidéo de démo et les captures d'écran | [docs/demo/README.md](docs/demo/README.md), [docs/assets/screenshots/fr](docs/assets/screenshots/fr) |
 | La suite du travail | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Où en est le travail | [CONTINUITY.md](CONTINUITY.md) |
 | Contribuer | [CONTRIBUTING.md](CONTRIBUTING.md) |

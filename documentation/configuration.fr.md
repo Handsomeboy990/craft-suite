@@ -226,12 +226,17 @@ sous Configuration. Les skills sans section Configuration n'en lisent aucun.
 | `documents.pdf_engine` | `pdf-production` |
 | `documents.page_size` | `document-design`, `pdf-production` |
 | `documents.date_format` | `administrative-writing`, `report-writing` |
+| `pricing.*` | `project-pricing` et son calculateur, `quote.py` |
+| `media.*` | l'arbre `media/` |
+| `research.research_provider` | `research-core`, `source-research` |
 
-`model_routing` et `career` sont les deux sections sur lesquelles `--configure`
-ne pose jamais de question : la première est une politique d'exécution qui
-dépend du compte, la seconde des données personnelles que les skills de carrière
-demandent au moment où ils en ont besoin. Les deux se modifient à la main dans
-le fichier, et `--configure` les fait traverser intactes.
+`--configure` ne pose aucune question sur `model_routing`, `career`, `pricing`,
+`media` ni `research` : la première est une politique d'exécution qui dépend du
+compte ; `career` et `pricing` sont des données personnelles, la situation du
+candidat et les tarifs du propriétaire, demandées par leurs skills au moment
+où ils en ont besoin et jamais devinées ; les deux dernières ont des valeurs
+par défaut sûres. Toutes se modifient à la main dans le fichier, et
+`--configure` les fait traverser intactes.
 
 Pour les trois derniers champs d'ingénierie, vide est la valeur recommandée.
 Vide signifie la détecter dans le projet, ce que l'arbre d'ingénierie fait de
