@@ -19,6 +19,11 @@ orchestrator may put any result or verdict, including its own, through it
 before the result is accepted, and the `devils-advocate` and
 `decision-challenger` agents carry it out under the skill's stop rule.
 
+`session-learning` runs outside every plan, between pieces of work: it reads
+the sessions those plans produced and proposes edits to the skills and agents
+that ran them, so it is never a step of the task it learns from. The routing
+table names when it is suggested.
+
 ## EXPLORATION
 
 category: EXPLORATION

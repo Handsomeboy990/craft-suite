@@ -229,14 +229,14 @@ in:
 |---|---|---|
 | `--writing` | 44 | 0 |
 | `--documents` | 11 | 1 |
-| `--dev` | 96 | 33 |
+| `--dev` | 97 | 33 |
 | `--security` | 21 | 6 |
 | `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
 | `--shared` | 2 | 0 |
-| `--all` | 191 | 45 |
+| `--all` | 192 | 45 |
 | `--agents` | 0 | 45 |
 
 `~/.claude/skills` is shared. It holds every skill you have, not only this
