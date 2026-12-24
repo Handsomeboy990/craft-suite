@@ -18,7 +18,33 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.59.0.
+Nothing since 3.61.0.
+
+## 3.61.0 the growth tree, complete
+
+- Five skills (#172), the growth tree from 3 to 8, skill 201:
+  `structured-data` (type from what the page is, every marked-up fact
+  visible, eligibility read from current dated documentation, no
+  self-serving reviews), `local-search` (one true profile per real
+  location, reviews earned and never bought, profile edits handed to the
+  owner), `commerce-search` (one price and stock across page, markup and
+  feed, a facet rule, a stock lifecycle), `international-search` (a recorded
+  structure, reciprocal alternates, no forced redirect, fluent review) and
+  `agent-readiness` (crawler access per purpose decided by the owner from
+  dated vendor documentation, content readable without scripts, no hidden
+  text for AI, proposals such as `llms.txt` labelled as unproven).
+
+## 3.60.0 the growth tree
+
+- The tenth tree, `growth/` (#171): `growth-core`, its constitution,
+  `seo-technical` (a live site diagnosed from a real crawl, the dominant
+  defect fixed first and proven) and `generative-engine-optimization`.
+  `install.sh --growth`, the `craft-growth` plugin. The boundary with
+  `seo-engineering`, which builds in the code, is written in both.
+- Drift closed: the skills guide's headings were two skills behind and a
+  dozen prose totals were unchecked; prose now carries no number where none
+  is needed, and the remaining totals and every guide heading are checked
+  by `validate-counts.sh`.
 
 ## 3.59.0 owner conventions, smaller items, a safe installer
 
