@@ -19,7 +19,7 @@ craft-suite/
 ├── shared/           2 skills transversaux, appelés par tous les arbres
 ├── writing/         42 skills d'écriture créative
 ├── documents/        9 skills de document professionnel
-├── engineering/     94 skills d'ingénierie
+├── engineering/     95 skills d'ingénierie
 ├── agents/          45 définitions de rôle, transversales au dépôt
 ├── security/        15 skills de sécurité défensive
 ├── research/         6 skills de recherche générale
@@ -119,7 +119,7 @@ en production.
 
 | Catégorie | Skills | Question à laquelle elle répond |
 |---|---|---|
-| [dev-skills](../engineering/dev-skills/) | 66 | comment une modification est faite correctement |
+| [dev-skills](../engineering/dev-skills/) | 67 | comment une modification est faite correctement |
 | [delivery-skills](../engineering/delivery-skills/) | 11 | quoi construire, dans quel ordre, avec quelle approbation |
 | [devops-skills](../engineering/devops-skills/) | 17 | comment le système tourne, se déploie et se restaure |
 

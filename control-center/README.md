@@ -165,6 +165,26 @@ remembered. Both are stored only in your browser and never sent anywhere.
 - To remove session history, delete the transcript files under your projects
   directory yourself. The Control Center only reads them.
 
+## Session learning
+
+`learning.py` reads the same transcripts for another purpose: the incidents
+the suite can learn from, the corrections typed, interruptions, tool errors
+and misuses, whole-file rewrites and oversized outputs, each with the agent
+or skill in charge. It calls no model.
+
+```bash
+python3 control-center/learning.py scan            # read what is new
+python3 control-center/learning.py digest          # what is not reviewed yet
+python3 control-center/learning.py rules           # each rule, before and after
+python3 control-center/learning.py mark-reviewed
+```
+
+The incidents quote what was typed, so they are kept outside the repository,
+in `$CRAFT_LEARNING_HOME` (default `~/.claude/craft-learning`), and the page
+never reads them. The scan also writes `summary.json` there, counts only; the
+Suite screen shows it, and the terminal report prints one line from it. The
+review that turns a digest into edits is the `session-learning` skill.
+
 ## Files
 
 ```
@@ -172,10 +192,12 @@ control-center/
   server.py       stdlib HTTP server, loopback only, free-port detection
   reader.py       reads transcripts, installed skills/agents, configuration
   advisor.py      the Token Optimization Advisor, pure and deterministic
+  learning.py     session learning: incidents from the transcripts, no model
   test_advisor.py deterministic advisor tests, no test-framework dependency
   test_reader.py  deterministic reader tests, same convention
+  test_learning.py session learning tests, same convention
   app.html        the single self-contained page, inline CSS and SVG charts
-  README.md    this file
+  README.md       this file
 ```
 
 ## Requirements

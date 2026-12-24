@@ -98,6 +98,7 @@ category.
 | any behaviour changes | `testing-quality` |
 | the agent that wrote the code also writes its tests, or a green suite is not trusted | `test-integrity` |
 | a public type, a flow or the folder layout changes | `living-docs` |
+| the owner asks the suite to learn from its sessions, or the Control Center shows 30 incidents not reviewed or a rule due | `session-learning` |
 | any file is written by the agent | `code-review-protocol` |
 
 ## Escalation
