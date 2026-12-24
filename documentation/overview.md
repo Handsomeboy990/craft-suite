@@ -7,7 +7,7 @@ search**, **find and evaluate opportunities**, and **review your own work**.
 Called `claude-writer-suite` until 3.0.0, when the writing tree stopped being
 the whole of it.
 
-196 skills and 45 agents. Not prompts: numbered protocols, decision criteria,
+201 skills and 45 agents. Not prompts: numbered protocols, decision criteria,
 scoring grids and review procedures, each with a stated threshold for what
 counts as finished.
 
@@ -25,7 +25,7 @@ craft-suite/
 ├── career/           7 job search and application skills
 ├── opportunity/      9 ideation, hackathon and business skills
 ├── media/            7 project demo and presentation video skills
-├── growth/           3 search and answer-engine visibility skills
+├── growth/           8 search, answer-engine and agent visibility skills
 ├── config/           user specific values, nothing hardcoded
 ├── control-center/   optional local dashboard, zero dependency
 ├── plugins/          per-domain plugin bundles, generated from the trees

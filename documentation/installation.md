@@ -44,8 +44,8 @@ bash install.sh
    6) Career                   7 skills   job search, CV, interviews
    7) Opportunity              9 skills   ideation, hackathons, business
    8) Media                    7 skills   project demo and presentation videos
-   9) Growth                   3 skills   technical SEO and answer-engine visibility
-  10) Everything             196 skills   plus 45 agents
+   9) Growth                   8 skills   search, answer-engine and agent visibility
+  10) Everything             201 skills   plus 45 agents
   11) Individual skills, chosen by name
   12) One or more categories, for example genres only
 
@@ -70,7 +70,7 @@ bash install.sh --research      6 general research skills and 4 agents
 bash install.sh --career        7 job search and application skills
 bash install.sh --opportunity   9 ideation, hackathon and business skills
 bash install.sh --media         7 video skills, project demos and presentations, and 2 agents
-bash install.sh --growth        3 search and answer-engine visibility skills
+bash install.sh --growth        8 search, answer-engine and agent visibility skills
 bash install.sh --all          everything
 bash install.sh --shared        the 2 cross domain skills only
 bash install.sh --agents        the 45 agents only
@@ -382,9 +382,9 @@ counted in:
 | `--career` | 9 | 0 |
 | `--opportunity` | 11 | 0 |
 | `--media` | 9 | 2 |
-| `--growth` | 5 | 0 |
+| `--growth` | 10 | 0 |
 | `--shared` | 2 | 0 |
-| `--all` | 196 | 45 |
+| `--all` | 201 | 45 |
 | `--agents` | 0 | 45 |
 
 `~/.claude/skills` is shared. It holds every skill you have, not only this

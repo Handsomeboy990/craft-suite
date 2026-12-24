@@ -13,7 +13,7 @@ are ignored. See `Why this file exists` at the end.
 
 ## What this repository is
 
-Craft Suite: 196 skills and 45 agents, in ten trees. Named
+Craft Suite: 201 skills and 45 agents, in ten trees. Named
 `claude-writer-suite` until 3.0.0, when the writing tree stopped being the
 whole of it.
 
@@ -29,7 +29,7 @@ whole of it.
 | `career/` | 7 job search and application skills | `career/career-core` |
 | `opportunity/` | 9 ideation, hackathon and business skills | `opportunity/ideation/opportunity-core` |
 | `media/` | 7 project demo and presentation video skills | `media/video-core` |
-| `growth/` | 3 search and answer-engine visibility skills | `growth/growth-core` |
+| `growth/` | 8 search, answer-engine and agent visibility skills | `growth/growth-core` |
 
 The counts above are checked against the filesystem by
 `tests/validate-counts.sh`, so this table cannot drift from the trees.

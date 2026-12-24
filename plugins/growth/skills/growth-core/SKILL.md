@@ -4,7 +4,7 @@ description: Constitution of the growth family: making a site findable by search
 license: MIT
 metadata:
   category: growth
-  version: 1.0.0
+  version: 1.1.0
   depends_on: []
   outputs: [growth-posture, evidence-standard, tactic-boundary]
 ---
@@ -88,8 +88,9 @@ and both are in scope for this tree.
 
 ## 8. Interfaces
 
-- Downstream: the growth skills (`generative-engine-optimization`,
-  `seo-technical`, and the rest of the tree) apply these rules.
+- Downstream: the growth skills apply these rules: `seo-technical`,
+  `generative-engine-optimization`, `structured-data`, `local-search`,
+  `commerce-search`, `international-search` and `agent-readiness`.
 - Lateral: `seo-engineering` in the engineering tree for the implementation of a
   fix in code, `editorial-line` for the content's voice, `analytics-instrumentation`
   for the measurement, `performance-engineering` for Core Web Vitals work.
