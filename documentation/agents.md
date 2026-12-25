@@ -47,6 +47,8 @@ sequence. `tests/validate-counts.sh` fails when the two disagree on the count.
 | Agent | Owns | Runs after | Hands to |
 |---|---|---|---|
 | `delivery-orchestrator` | the project and its gates | the brief | every other agent |
+| `automation-engineer` | what to automate and on which engine, designed to survive production | a process to automate or a tool to choose | `n8n-engineer`, `backend-engineer`, `devops-engineer` |
+| `n8n-engineer` | n8n instances and workflows to production standard | an n8n instance, workflow or upgrade | `devops-engineer`, `security-engineer`, `automation-engineer` |
 | `compliance-verifier` | the launch completeness gate, on evidence | a built or deployed product | the owning agent per failure, then `delivery-orchestrator` |
 | `digital-law-verifier` | the digital law of each country the product reaches, on evidence, never a compliance verdict | a product deployed in or aimed at a country | the owner of each failing page or flow, the human for filings, then `compliance-verifier` |
 | `source-of-truth` | the canonical facts, docs reconciled against the code | documentation and code may have diverged | `documentation-engineer`, then the orchestrator |

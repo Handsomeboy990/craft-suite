@@ -86,12 +86,14 @@ Ten teams plus the independent gates. Thirty-seven agents in all.
 | `web-auditor` | a live site is to be audited from its URL | the owning fixer, the chief at every registration step, `compliance-verifier` |
 | `reverse-engineer` | an owned or authorized compiled or obfuscated artifact must be understood from evidence | `security-engineer` and the fixer for a weakness, the implementing engineer for an original build |
 
-### Operations team, lead `devops-engineer`, four agents
+### Operations team, lead `devops-engineer`, six agents
 
 | Agent | Brought in when | Hands to |
 |---|---|---|
 | `devops-engineer` | lead: environments, secrets, containers, deployment, observability | `security-engineer`, `release-engineer`, `documentation-engineer` |
 | `ci-cd-engineer` | the pipeline is to be created, repaired or gated | `qa-engineer`, `security-engineer`, `release-engineer`, `devops-engineer` |
+| `automation-engineer` | a business process is to be automated, or an automation tool chosen | `n8n-engineer`, `backend-engineer`, `devops-engineer` |
+| `n8n-engineer` | an n8n instance or workflow is built, run or upgraded | `devops-engineer`, `security-engineer`, `automation-engineer` |
 | `release-engineer` | phase 14, or any ship, deploy, release or version request | the chief with the verdict, `documentation-engineer` for notes |
 | `incident-responder` | production is degraded or data is at risk; it leads the response for its duration | `qa-engineer`, `release-engineer`, `principal-engineer` for action items |
 

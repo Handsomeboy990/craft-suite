@@ -1,6 +1,6 @@
 # agents
 
-Forty-six specialised agent definitions for an agent runtime that supports
+Forty-eight specialised agent definitions for an agent runtime that supports
 subagents, such as Claude Code.
 
 An agent here is a role with a narrow responsibility. It is thin by design:
@@ -62,6 +62,8 @@ Every agent below references the skills it uses and never restates them.
 | `pentest-attacker` | the offensive half of the authorized pentest pair; every path found, each driven to a bounded proof | authorized-pentesting, security-testing |
 | `pentest-verifier` | the verifying half; reproduces every claimed proof independently before it is reported | authorized-pentesting, security-core |
 | `ci-cd-engineer` | the integration and delivery pipeline and the gates wired into it | ci-cd-pipelines, workflow-automation, deployment-engineering |
+| `automation-engineer` | what to automate and on which engine, designed to survive production | automation-engineering, workflow-automation |
+| `n8n-engineer` | n8n instances and workflows to production standard, licensed for their use | n8n-engineering, workflow-automation |
 | `design-director` | the whole design result held to one intentional, authentic identity | design-authenticity, design-system, ui-ux-engineering |
 | `delivery-manager` | the schedule and the deadline, pace kept without cutting a gate | delivery-planning, scope-and-change-control, task-complexity |
 | `codebase-cartographer` | the durable, commit-stamped map of the codebase, never trusted stale | codebase-mapping, project-exploration |
@@ -135,6 +137,10 @@ data-collection-engineer -> researcher for the cited synthesis of what it
                           gathered
 codebase-cartographer  -> checkup and source-of-truth, which start from its map
                           and re-read the source wherever a node is stale
+automation-engineer    -> n8n-engineer for n8n builds, backend-engineer for
+                          automation inside the application
+n8n-engineer           -> devops-engineer for the host and backups,
+                          automation-engineer when the design changes
 digital-law-verifier   -> the owner of each failing page or flow, the human for
                           every filing, compliance-verifier for the launch gate
 community-manager      -> the reviewer and approver of the editorial line's

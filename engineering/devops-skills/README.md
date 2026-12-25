@@ -1,6 +1,6 @@
 # devops-skills
 
-Operations system. Seventeen skills covering how a system is provisioned,
+Operations system. Nineteen skills covering how a system is provisioned,
 configured, built, deployed, observed, recovered, released, and repaired when
 it breaks.
 
@@ -47,7 +47,9 @@ constitution applies to every file: no emoji, no em dash.
 
 | Skill | Responsibility |
 |---|---|
+| `automation-engineering` | what to automate and on which engine, from measured value and evidence, designed to survive production |
 | `workflow-automation` | opt-in workflows through an external engine like n8n, no invented connection |
+| `n8n-engineering` | n8n licensed for its use, deployed to survive, workflows as reviewed files, failures heard |
 
 ### Secure the transport
 

@@ -4,7 +4,7 @@ description: Builds automation workflows for a project through an external workf
 license: MIT
 metadata:
   category: devops-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, devops-core]
   outputs: [automation-opt-in-record, connector-requirement, workflow-definitions, workflow-verification]
 ---
@@ -152,7 +152,11 @@ cannot run and the report that says it can is false.
 
 ## 9. Interfaces
 
-- Upstream: `engineering-core`, `devops-core`.
+- Upstream: `engineering-core`, `devops-core`, `automation-engineering`,
+  which decides what is automated and on which engine before this skill builds
+  it.
+- Lateral, for n8n depth: `n8n-engineering` (licence, deployment, workflows as
+  files, error workflows, upgrades).
 - Lateral: `secrets-management` for the credentials the workflow uses,
   `background-jobs` when the automation belongs in the application's own job
   system rather than an external engine, `observability` for the run traces,

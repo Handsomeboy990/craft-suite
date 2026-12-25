@@ -516,10 +516,10 @@ Asked by the owner on 2026-12-25.
   find the digital law of each country a product reaches, read it at its
   official source, and verify the legal pages and flows against it; a first
   profile for Benin.
-- [ ] **Automation** (M). An automation engineer agent, engine-agnostic, and
-  a skill to decide what to automate and on which engine, with a sourced
-  benchmark of the engines and a reproducible scorecard.
-- [ ] **n8n** (M). An n8n engineer agent and an `n8n-engineering` skill:
+- [x] **Automation** (M). 3.65.0 (#190). An automation engineer agent,
+  engine-agnostic, and a skill to decide what to automate and on which
+  engine, with a sourced benchmark of the engines and a reproducible scorecard.
+- [x] **n8n** (M). 3.65.0 (#190). An n8n engineer agent and an `n8n-engineering` skill:
   self-hosting safely, credentials, workflows versioned as files, error
   workflows, testing; the n8n end-to-end item below becomes its live proof.
 - [ ] **Template and library discovery** (M). A deep-search agent that finds

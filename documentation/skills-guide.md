@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 205 skills. One line each: what it does, and when to open it.
+Directory of the 207 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -95,7 +95,9 @@ contracts.
 | Is it safe to ship | `release-readiness` |
 | I have a specification, not a task | `delivery-orchestrator` |
 | Something must be deployed | `devops-core` |
+| I want to know what to automate and which tool to use | `automation-engineering` |
 | I want scheduled jobs or integrations through a workflow tool | `workflow-automation` |
+| I run n8n, or want to | `n8n-engineering` |
 | Is the deployment actually working | `production-verification` |
 | Is the website actually ready to launch | `launch-readiness` |
 | My site looks like every other AI-generated site | `design-authenticity` |
@@ -189,7 +191,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 100 skills
+## engineering, 102 skills
 
 ### dev-skills, 71
 
@@ -284,7 +286,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `client-handover` | the delivery package another team can take over |
 | `project-pricing` | viability first, a scoped first version, effort per module, the price computed from the owner's configured rates |
 
-### devops-skills, 17
+### devops-skills, 19
 
 | Skill | What it does |
 |---|---|
@@ -302,11 +304,13 @@ Depend on nothing. Callable from any tree, usable alone.
 | `self-updating-software` | in-app updates: signed manifest, atomic replace, rollback |
 | `infrastructure-as-code` | infrastructure in code, state, plans, drift |
 | `incident-response` | declaration to postmortem, mitigation before diagnosis |
+| `automation-engineering` | what to automate and on which engine, from measured value and evidence |
 | `workflow-automation` | opt-in workflows through an external engine like n8n, connector never invented |
+| `n8n-engineering` | n8n licensed for its use, deployed to survive, workflows as reviewed files |
 | `tls-certificates` | the TLS certificate over its whole life, key never leaked |
 | `email-deliverability` | mail into the inbox: SPF, DKIM, DMARC aligned, reputation, bounces |
 
-### agents, 46
+### agents, 48
 
 Core, thirteen: `delivery-orchestrator`, `principal-engineer`,
 `requirements-analyst`, `compliance-verifier`, `source-of-truth`, `checkup`,

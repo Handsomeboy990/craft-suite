@@ -1,0 +1,36 @@
+{
+  "decision": "which engine runs a clinic's appointment reminders and intake",
+  "date": "2026-12-25",
+  "constraints": [
+    {"id": "self_hosted", "label": "runs on the clinic's own server, for data residency"},
+    {"id": "licence_internal_use", "label": "the licence permits the clinic's internal use"}
+  ],
+  "criteria": [
+    {"id": "fit", "label": "planned workflows expressed without custom code", "weight": 3},
+    {"id": "reliability", "label": "behaviour in the benchmark run", "weight": 3},
+    {"id": "operations", "label": "what the clinic's one technician must run", "weight": 2},
+    {"id": "versioning", "label": "workflows reviewable as files", "weight": 1}
+  ],
+  "candidates": [
+    {"name": "engine-a",
+     "constraints": {"self_hosted": {"value": true, "source": "vendor hosting docs, read 2026-12-25"},
+                     "licence_internal_use": {"value": true, "source": "licence text, read 2026-12-25"}},
+     "scores": {"fit": {"score": 5, "evidence": "9 of 9 planned workflows built in the trial"},
+                "reliability": {"score": 4, "evidence": "benchmark run: resumed after kill, one duplicate on replay until an idempotency key was added"},
+                "operations": {"score": 3, "evidence": "database, queue and workers; upgrade took 40 minutes in the trial"},
+                "versioning": {"score": 3, "evidence": "export to JSON by command; diff readable"}}},
+    {"name": "engine-b",
+     "constraints": {"self_hosted": {"value": true, "source": "vendor hosting docs, read 2026-12-25"},
+                     "licence_internal_use": {"value": true, "source": "licence text, read 2026-12-25"}},
+     "scores": {"fit": {"score": 3, "evidence": "6 of 9 planned workflows; 3 need custom code"},
+                "reliability": {"score": 4, "evidence": "benchmark run: resumed after kill, no duplicate"},
+                "operations": {"score": 4, "evidence": "single process and a database"},
+                "versioning": {"score": 5, "evidence": "workflows are YAML files in the repository"}}},
+    {"name": "engine-c",
+     "constraints": {"self_hosted": {"value": false, "source": "vendor terms, read 2026-12-25: hosted only"}},
+     "scores": {"fit": {"score": 5, "evidence": "9 of 9 in the vendor's trial"},
+                "reliability": {"score": 4, "evidence": "benchmark run on the trial account"},
+                "operations": {"score": 5, "evidence": "nothing to run"},
+                "versioning": {"score": 1, "evidence": "no file export of workflows"}}}
+  ]
+}

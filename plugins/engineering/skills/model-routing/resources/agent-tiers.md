@@ -92,6 +92,8 @@ gated by a pass classified LOW. An independent gate is held by
 |---|---|
 | `devops-engineer` | table; `security-driving-signal` on a secrets slice |
 | `ci-cd-engineer` | table; `security-driving-signal` when the pipeline handles secrets or deployment credentials |
+| `automation-engineer` | table, on the decision and design slice |
+| `n8n-engineer` | table; `security-driving-signal` when credentials, webhooks or instance exposure are in scope |
 | `release-engineer` | table; production impact (signal 11) usually drives it |
 | `incident-responder` | table, which rates signal 11 CRITICAL during an incident: strongest for the duration of the response |
 

@@ -8,6 +8,7 @@ api-design
 api-testing
 architecture-design
 architecture-proposal
+automation-engineering
 backend-engineering
 background-jobs
 backup-recovery
@@ -58,6 +59,7 @@ llm-gateway-engineering
 llm-integration
 migration-engineering
 model-routing
+n8n-engineering
 observability
 payment-engineering
 performance-engineering
