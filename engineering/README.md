@@ -1,13 +1,13 @@
 # engineering
 
-Software engineering and project delivery. 102 skills in three categories, plus
-48 specialised agents defined at the repository root in `agents/`.
+Software engineering and project delivery. 103 skills in three categories, plus
+49 specialised agents defined at the repository root in `agents/`.
 
 ## Categories
 
 | Category | Skills | Question it answers |
 |---|---|---|
-| [dev-skills](dev-skills/) | 71 | how a change is made correctly |
+| [dev-skills](dev-skills/) | 72 | how a change is made correctly |
 | [delivery-skills](delivery-skills/) | 12 | what to build, in what order, with what approval |
 | [devops-skills](devops-skills/) | 19 | how the system runs, deploys and restores |
 

@@ -24,9 +24,9 @@ dependency the tree's skills declare.
 |---|---|---|---|
 | `craft-writing` | the writing tree | 42 | 44 |
 | `craft-documents` | the documents tree and its agent | 9 | 11 plus 1 agent |
-| `craft-engineering` | the engineering tree and its agents | 102 | 104 plus 36 agents |
+| `craft-engineering` | the engineering tree and its agents | 103 | 105 plus 37 agents |
 | `craft-security` | the security tree and its agents | 15 | 21 plus 6 agents |
-| `craft-research` | the research tree and its agents | 6 | 8 plus 4 agents |
+| `craft-research` | the research tree and its agents | 6 | 8 plus 5 agents |
 | `craft-career` | the career tree | 7 | 9 |
 | `craft-opportunity` | the opportunity tree | 9 | 11 |
 | `craft-media` | the media tree and its agents | 7 | 9 plus 2 agents |

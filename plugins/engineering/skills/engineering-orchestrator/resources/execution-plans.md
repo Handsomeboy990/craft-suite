@@ -138,6 +138,8 @@ produce the baseline, and again at the end to prove the delta.
 category: UI_UX
 plan: project-exploration -> template-selection -> ui-ux-engineering -> design-system -> font-loading -> frontend-engineering -> design-authenticity -> animation -> testing-quality -> test-integrity -> playwright-automation -> accessibility-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
+`library-discovery` runs before `template-selection` or `dependency-selection`
+when candidates must first be found and checked at their sources.
 `template-selection` runs only when the design starts from a template rather
 than a blank page; it shortlists clean, licence-clear candidates for the user
 to choose and hands the chosen one on for customisation. Accessibility and
@@ -186,7 +188,7 @@ A refactor with no covering test is a rewrite in disguise.
 ## DEPENDENCY
 
 category: DEPENDENCY
-plan: project-exploration -> dependency-selection -> security-audit -> testing-quality -> test-integrity -> regression-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> library-discovery -> dependency-selection -> security-audit -> testing-quality -> test-integrity -> regression-testing -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 ## QUALITY_CAMPAIGN
 
@@ -351,7 +353,7 @@ since deleting a branch changes behaviour for whoever was on it.
 ## SITE_TEMPLATE
 
 category: SITE_TEMPLATE
-plan: project-exploration -> template-selection -> brand-identity -> site-template-generation -> design-system -> ui-ux-engineering -> frontend-engineering -> backend-engineering -> admin-console -> authentication-security -> rate-limiting -> input-validation -> file-handling -> data-privacy -> design-authenticity -> animation -> seo-engineering -> security-audit -> accessibility-testing -> testing-quality -> test-integrity -> playwright-automation -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> library-discovery -> template-selection -> brand-identity -> site-template-generation -> design-system -> ui-ux-engineering -> frontend-engineering -> backend-engineering -> admin-console -> authentication-security -> rate-limiting -> input-validation -> file-handling -> data-privacy -> design-authenticity -> animation -> seo-engineering -> security-audit -> accessibility-testing -> testing-quality -> test-integrity -> playwright-automation -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 A site delivered to a client, driven by a content file the client edits from a
 back office. `site-template-generation` fixes the content contract, both token

@@ -7,7 +7,7 @@ hooks:
     - matcher: "Read|Grep|Glob|Bash|Edit|Write|MultiEdit|NotebookEdit|NotebookRead"
       hooks:
         - type: command
-          command: 'python3 "/home/lauret-chacha/Importants/craft-wt/automation/plugins/engineering/skills/test-integrity/resources/scripts/blind_guard.py"'
+          command: 'python3 "/home/lauret-chacha/Importants/craft-wt/discovery/plugins/engineering/skills/test-integrity/resources/scripts/blind_guard.py"'
 ---
 
 # Test Author

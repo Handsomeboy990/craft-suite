@@ -82,6 +82,7 @@ sequence. `tests/validate-counts.sh` fails when the two disagree on the count.
 | `incident-responder` | a degraded production system | an alert or a report | `debugging`, `qa-engineer`, the action items |
 | `researcher` | a research question, and verification of a contested claim | a question, in or out of a delivery | the requester or the orchestrator, `report-writing` for a delivered document |
 | `data-collection-engineer` | lawful, provenanced data collection from external sources | data is needed from the web | `researcher`, then the build agents |
+| `library-scout` | templates and libraries found and checked at their sources | before a template or library is chosen | `template-selection` or `dependency-selection`, then the implementer |
 | `stack-watcher` | the releases and breaking changes of the exact stack in use | project start, then a rhythm the working agreement sets | the implementing engineer, `migration-engineering`, `vulnerability-watcher` for a security release |
 | `vulnerability-watcher` | the advisories that affect the exact versions in use | project start, then a rhythm the working agreement sets | the fixer per applicable advisory, `stack-watcher` when the fix is a version bump |
 | `penetration-tester` | authorized offensive testing driven to bounded proofs | a target and written, in-scope authorization | `security-engineer` per finding, then re-test |

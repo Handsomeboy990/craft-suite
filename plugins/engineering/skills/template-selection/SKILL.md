@@ -4,7 +4,7 @@ description: Finds clean, licence-clear templates that actually fit a project, s
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core]
   outputs: [project-fit-brief, template-shortlist, licence-check, customisation-handoff]
 ---
@@ -149,7 +149,8 @@ project was trying to escape.
 
 ## 10. Interfaces
 
-- Upstream: `engineering-core`.
+- Upstream: `engineering-core`, `library-discovery`, which finds the
+  candidates and checks their facts at the source.
 - Lateral: `design-authenticity` for judging a template's cleanliness,
   `design-system` for turning the template into the project's tokens,
   `ui-ux-engineering` and `frontend-engineering` for the customisation,

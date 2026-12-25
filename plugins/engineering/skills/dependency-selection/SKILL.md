@@ -4,7 +4,7 @@ description: Decides whether to add, replace, upgrade or refuse a library throug
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, project-exploration]
   outputs: [dependency-decision, evaluation-record, migration-plan]
 ---
@@ -139,7 +139,8 @@ cost and no named alternative is not a decision, it is a preference.
 ## 10. Interfaces
 
 - Upstream: `architecture-design`, `project-exploration`,
-  `ui-ux-engineering` for UI libraries.
+  `ui-ux-engineering` for UI libraries, `library-discovery` for the
+  candidates found and checked at their sources.
 - Downstream: `security-audit` for the advisory check,
   `performance-engineering` for the size impact, `testing-quality`,
   `git-workflow` for the isolated commit, `technical-documentation`.
