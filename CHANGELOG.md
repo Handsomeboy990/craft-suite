@@ -18,7 +18,19 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.61.0.
+Nothing since 3.62.0.
+
+## 3.62.0 support assistants and knowledge bases
+
+- `knowledge-base-design` (engineering), skill 202 (#176): one question per
+  article, metadata as data, an owner and a review date on every article, a
+  stale rule that reaches model retrieval, chunking that follows structure,
+  visibility enforced before retrieval, a retrieval evaluation set.
+- `support-bot-engineering` (engineering), skill 203 (#176): grounded and
+  cited answers, an honest "I do not know", disclosure, a person always
+  reachable with context, identity before account data, confirmed and
+  authorized actions, nothing promised beyond policy, measured by verified
+  resolution rather than deflection.
 
 ## 3.61.0 the growth tree, complete
 

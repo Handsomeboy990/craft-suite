@@ -86,7 +86,8 @@ write dispatch, whatever this column says.
 | `api-design` | `backend-engineer`, one writer of the contract file | write |
 | `database-design`, `schema-evolution`, `database-operations` | `database-engineer` | write |
 | `backend-engineering`, `input-validation`, `background-jobs`, `payment-engineering`, `file-handling`, `realtime-systems`, `host-plugin-development`, `data-privacy` | `backend-engineer` | write |
-| `llm-integration`, `llm-gateway-engineering` | `llm-engineer` | write |
+| `llm-integration`, `llm-gateway-engineering`, `support-bot-engineering` | `llm-engineer` | write |
+| `knowledge-base-design` | `documentation-engineer` for the article model and lifecycle; `llm-engineer` for chunking and the retrieval evaluation set | write |
 | `frontend-engineering`, `font-loading`, `animation`, `internationalization`, `seo-engineering` | `frontend-engineer` | write |
 | `accessibility-remediation` | `frontend-engineer`, never the agent that runs the verify loop on the same findings | write; each fix handed back to `accessibility-testing` |
 | `fullstack-engineering` | `principal-engineer`, which splits it into server and client dispatches across the contract | lead |

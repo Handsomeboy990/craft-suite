@@ -57,7 +57,7 @@ run by another agent, which alone closes a finding.
 ## BACKEND
 
 category: BACKEND
-plan: project-exploration -> architecture-design -> backend-engineering -> host-plugin-development -> llm-integration -> llm-gateway-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> architecture-design -> backend-engineering -> host-plugin-development -> knowledge-base-design -> llm-integration -> support-bot-engineering -> llm-gateway-engineering -> input-validation -> security-audit -> testing-quality -> test-integrity -> performance-engineering -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 `architecture-design` is dropped for a change confined to one existing module.
 `security-audit` is never dropped when the endpoint returns user scoped data.
@@ -66,6 +66,10 @@ plan: project-exploration -> architecture-design -> backend-engineering -> host-
 or a fallback chain rather than a feature built on one.
 `host-plugin-development` runs only when the change is a plugin or extension
 loaded by a host the team does not control.
+`knowledge-base-design` runs when a help centre, a searchable wiki or the
+corpus a model retrieves from is created or restructured, and
+`support-bot-engineering` when the feature is an assistant that answers a
+product's customers or users.
 
 ## FULLSTACK
 
