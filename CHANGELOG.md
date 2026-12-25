@@ -18,7 +18,24 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.62.0.
+Nothing since 3.63.0.
+
+## 3.63.0 model routing fallback, a key registry, sandboxed execution
+
+- `model-routing` 1.8.0 (#180): when a tier's model does not run at all,
+  `model_routing.fallback` moves the dispatch one tier stronger (`up`, the
+  default) or stops and reports (`none`); never downward, before work only,
+  triggered only by the availability classes of the gateway's failure
+  vocabulary.
+- `llm-integration` 1.2.0 (#181): keys a user brings live in a registry
+  outside every repository, mode 0600, read from standard input, never shown
+  beyond their last four characters; `key_registry.py`, 30 tests.
+- `sandboxed-execution` (engineering), skill 204 (#182): code supplied at run
+  time isolated for its threat, no network, secrets or host mounts by
+  default, limits on every resource, a fresh sandbox per run, and an escape
+  suite replayed on every change.
+- Tool-result compression, the remaining item of chantier F, was already in
+  `token-optimization` (`7ecb500`).
 
 ## 3.62.0 support assistants and knowledge bases
 
