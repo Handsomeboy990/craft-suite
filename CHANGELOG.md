@@ -18,7 +18,23 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.64.0.
+Nothing since 3.65.0.
+
+## 3.65.0 automation and n8n
+
+- `automation-engineering` and `n8n-engineering` (devops), skills 206 and
+  207, with the `automation-engineer` and `n8n-engineer` agents, 47 and 48
+  (#190).
+- `automation-engineering`: measured value before automating, judgment left
+  with people, an engine chosen from hard constraints and a benchmark run,
+  and `engine_scorecard.py`, which refuses a score without evidence (27
+  tests, in CI); a benchmark of engine licences read on 2026-12-25 with the
+  confidence of each fact.
+- `n8n-engineering`: the licence read for the intended use, a production
+  deployment with a backed-up encryption key, workflows as reviewed files,
+  error workflows proven by an automatic failure, Code and community nodes
+  reviewed, upgrades from the release notes.
+- `workflow-automation` 1.1.0 points to both.
 
 ## 3.64.0 digital law compliance
 
