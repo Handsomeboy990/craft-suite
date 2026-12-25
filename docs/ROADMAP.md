@@ -429,8 +429,8 @@ restriction.
   `structured-data`, `local-search`, `commerce-search`,
   `international-search` and `agent-readiness`, wired in the installer,
   the `craft-growth` plugin and the validators.
-- [ ] **E. `support-bot-engineering` and `knowledge-base-design`** (M each),
-  in `engineering/dev-skills`.
+- [x] **E. `support-bot-engineering` and `knowledge-base-design`** (M each),
+  in `engineering/dev-skills`. 3.62.0 (#176).
 - [ ] **F. Model routing and token economy** (M). Fallback chains in
   `model-routing`; tool-result compression in `token-optimization`; a local
   gateway and a bring-your-own-key registry, file mode 0600, in
