@@ -4,7 +4,7 @@ description: The completeness gate for a user-facing web product before it is an
 license: MIT
 metadata:
   category: delivery-skills
-  version: 1.0.0
+  version: 1.1.0
   depends_on: [engineering-core, implementation-integrity]
   outputs: [launch-checklist-result, launch-blockers, deliverable-gaps]
 ---
@@ -226,7 +226,8 @@ recomposed as `blocked`.
   `session-security`, `security-headers`, `dependency-security`,
   `secrets-management`, `file-handling`, `data-privacy`,
   `analytics-instrumentation`, `deployment-engineering`, `backup-recovery`,
-  `administrative-writing`.
+  `administrative-writing`, `digital-law-compliance` for the legal items of
+  each country the product reaches.
 - Downstream: `client-handover` records the result in the delivery package,
   `release-engineering` at the release phase.
 - Run by: the compliance-verifier agent (an agent, named without backticks

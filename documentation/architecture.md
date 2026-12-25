@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Craft Suite is a library of 204 skills in twenty groups across
+The Craft Suite is a library of 205 skills in twenty groups across
 ten trees, plus forty-five agents, shared resources, the configuration contract,
 an optional local dashboard, per-domain plugins, documentation, a demonstration
 project and validation scripts. The repository was called
@@ -30,11 +30,11 @@ craft-suite/
 │   ├── administrative/     1
 │   ├── publishing/         2
 │   └── communication/      2
-├── engineering/           99 skills
-│   ├── dev-skills/        70
+├── engineering/           100 skills
+│   ├── dev-skills/        71
 │   ├── delivery-skills/   12
 │   └── devops-skills/     17
-├── agents/                45 role definitions, repository wide
+├── agents/                46 role definitions, repository wide
 │   ├── core/              13
 │   ├── development/        7
 │   ├── design/             4

@@ -4,7 +4,7 @@ description: Builds a client website as a template with its own back office: the
 license: MIT
 metadata:
   category: dev-skills
-  version: 2.3.0
+  version: 2.4.0
   depends_on: [engineering-core]
   outputs: [content-contract, token-profile, motion-spec, admin-surface, admin-security-report, legal-fact-sheet, completion-gate-report, dashboard-spec, dashboard-gate-report]
 ---
@@ -450,6 +450,11 @@ that was not given: that is not a placeholder, it is a false legal statement
 published under the client's name. A site with unresolved markers may be
 reviewed and staged; it may not be announced as delivered. Page by page:
 `resources/legal-fact-sheet.md`.
+
+Which mentions a page must carry depends on the countries the site is
+deployed in or aimed at, not on this template's defaults:
+`digital-law-compliance` reads each country's law, lists the mandatory
+mentions with their articles, and verifies the built pages against them.
 
 ## 12. Accessibility, responsive, and the pages nobody designs
 

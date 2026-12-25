@@ -1,6 +1,6 @@
 # agents
 
-Forty-five specialised agent definitions for an agent runtime that supports
+Forty-six specialised agent definitions for an agent runtime that supports
 subagents, such as Claude Code.
 
 An agent here is a role with a narrow responsibility. It is thin by design:
@@ -65,6 +65,7 @@ Every agent below references the skills it uses and never restates them.
 | `design-director` | the whole design result held to one intentional, authentic identity | design-authenticity, design-system, ui-ux-engineering |
 | `delivery-manager` | the schedule and the deadline, pace kept without cutting a gate | delivery-planning, scope-and-change-control, task-complexity |
 | `codebase-cartographer` | the durable, commit-stamped map of the codebase, never trusted stale | codebase-mapping, project-exploration |
+| `digital-law-verifier` | the digital law of each country a product reaches, read at its source, verified on the product, filings prepared, never a compliance verdict | digital-law-compliance, data-privacy |
 | `community-manager` | what a brand says and how it is carried onto its social channels, drafted and handed over, never published | editorial-line, social-content |
 | `video-producer` | a project video from brief to handover, with the owner's permission, never published | video-core, video-scripting, screen-capture, voice-over, video-assembly, video-delivery |
 | `motion-designer` | the animated layer of a project video, true to the project and safe to watch | motion-design, video-core |
@@ -134,6 +135,8 @@ data-collection-engineer -> researcher for the cited synthesis of what it
                           gathered
 codebase-cartographer  -> checkup and source-of-truth, which start from its map
                           and re-read the source wherever a node is stale
+digital-law-verifier   -> the owner of each failing page or flow, the human for
+                          every filing, compliance-verifier for the launch gate
 community-manager      -> the reviewer and approver of the editorial line's
                           review rule, never itself; design-director for every
                           visual question and any conflict with the identity

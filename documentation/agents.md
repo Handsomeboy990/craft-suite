@@ -48,6 +48,7 @@ sequence. `tests/validate-counts.sh` fails when the two disagree on the count.
 |---|---|---|---|
 | `delivery-orchestrator` | the project and its gates | the brief | every other agent |
 | `compliance-verifier` | the launch completeness gate, on evidence | a built or deployed product | the owning agent per failure, then `delivery-orchestrator` |
+| `digital-law-verifier` | the digital law of each country the product reaches, on evidence, never a compliance verdict | a product deployed in or aimed at a country | the owner of each failing page or flow, the human for filings, then `compliance-verifier` |
 | `source-of-truth` | the canonical facts, docs reconciled against the code | documentation and code may have diverged | `documentation-engineer`, then the orchestrator |
 | `checkup` | the pre-intervention map: architecture, debt, risk | before anyone changes an unfamiliar codebase | `principal-engineer` or `delivery-orchestrator` |
 | `final-verifier` | the independent final gate that trusts no previous agent | every other gate claims to have passed | the owning agent per failure, then the orchestrator |

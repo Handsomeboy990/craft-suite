@@ -39,14 +39,14 @@ bash install.sh
 ```
    1) Creative writing        42 skills   romans, poésie, scénario, édition
    2) Professional documents   9 skills   guides, manuels, rapports, lettres, PDF
-   3) Software engineering    99 skills   plus 33 agents
+   3) Software engineering    100 skills   plus 33 agents
    4) Cybersecurity           15 skills   modèles de menace, audits, durcissement
    5) Research                 6 skills   sources, vérification, synthèse
    6) Career                   7 skills   recherche d'emploi, CV, entretiens
    7) Opportunity              9 skills   idéation, hackathons, prospection
    8) Media                    7 skills   vidéos de démo et de présentation de projet
    9) Growth                   8 skills   visibilité search, answer-engine et agents
-  10) Everything             204 skills   plus 45 agents
+  10) Everything             205 skills   plus 45 agents
   11) Individual skills, chosen by name
   12) One or more categories, for example genres only
 
@@ -65,7 +65,7 @@ complète.
 ```bash
 bash install.sh --writing      les 42 skills d'écriture créative
 bash install.sh --documents     les 9 skills de documents professionnels et 1 agent
-bash install.sh --dev          99 skills d'ingénierie et 33 agents
+bash install.sh --dev          100 skills d'ingénierie et 34 agents
 bash install.sh --security     15 skills de sécurité défensive et 6 agents
 bash install.sh --research      6 skills de recherche générale et 4 agents
 bash install.sh --career        les 7 skills de recherche d'emploi et de candidature
@@ -74,7 +74,7 @@ bash install.sh --media         7 skills vidéo, démos et présentations de pro
 bash install.sh --growth        8 skills de visibilité search, answer-engine et agents
 bash install.sh --all          tout
 bash install.sh --shared        les 2 skills transversaux seulement
-bash install.sh --agents        les 45 agents seulement
+bash install.sh --agents        les 46 agents seulement
 bash install.sh --no-agents     les skills sans les agents
 bash install.sh --remove        désinstalle la portée au lieu de l'installer
 bash install.sh --antigravity   installe les skills pour Antigravity à la place
@@ -137,7 +137,7 @@ bash install.sh --group devops-skills     l'exploitation seule
 | `administrative` | 1 | documents |
 | `publishing` | 2 | documents |
 | `communication` | 2 | documents |
-| `dev-skills` | 70 | engineering |
+| `dev-skills` | 71 | engineering |
 | `delivery-skills` | 12 | engineering |
 | `devops-skills` | 17 | engineering |
 | `secure-development` | 9 | security |
@@ -384,7 +384,7 @@ comptés :
 |---|---|---|
 | `--writing` | 44 | 0 |
 | `--documents` | 11 | 1 |
-| `--dev` | 101 | 33 |
+| `--dev` | 102 | 34 |
 | `--security` | 21 | 6 |
 | `--research` | 8 | 4 |
 | `--career` | 9 | 0 |
@@ -392,8 +392,8 @@ comptés :
 | `--media` | 9 | 2 |
 | `--growth` | 10 | 0 |
 | `--shared` | 2 | 0 |
-| `--all` | 204 | 45 |
-| `--agents` | 0 | 45 |
+| `--all` | 205 | 46 |
+| `--agents` | 0 | 46 |
 
 `~/.claude/skills` est partagé. Il contient tous vos skills, pas seulement ceux
 de cette suite : un skill installé ailleurs s'y trouve à côté, et claude.ai
