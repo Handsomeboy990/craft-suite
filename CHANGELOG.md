@@ -18,7 +18,19 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.63.0.
+Nothing since 3.64.0.
+
+## 3.64.0 digital law compliance
+
+- `digital-law-compliance` (engineering), skill 205, and the
+  `digital-law-verifier` agent, agent 46 (#186): a site or app held to the
+  digital law of every country it is deployed in or aimed at, from texts read
+  at official live sources and dated; a jurisdiction profile with an article
+  per obligation; an obligation matrix verified on the built product; filings
+  prepared for the owner and never filed; never a compliance verdict.
+- First stored profile: Benin, from Loi 2017-20 (books IV to VI) and the
+  APDP's current forms and templates, read on 2026-12-25.
+- `site-template-generation` 2.4.0 and `launch-readiness` 1.1.0 point to it.
 
 ## 3.63.0 model routing fallback, a key registry, sandboxed execution
 
