@@ -93,6 +93,8 @@ category.
 | a palette, a typeface or a logo is chosen and no signed identity exists | `brand-identity`, signed off before `design-system` |
 | accessibility findings are to be fixed | `accessibility-remediation`, then the verify loop of `accessibility-testing` |
 | a public URL changes | `seo-engineering`, redirect map |
+| a help centre, a searchable wiki or a retrieval corpus is created or restructured | `knowledge-base-design` |
+| an assistant answers customers or users | `support-bot-engineering`, after `knowledge-base-design` and `llm-integration` |
 | a dependency is added or bumped | `dependency-selection`, `security-audit` |
 | a migration is added | `schema-evolution`, its ledger entry and check; `code-review-protocol`, reversibility check |
 | any behaviour changes | `testing-quality` |

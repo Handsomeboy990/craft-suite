@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 201 skills. One line each: what it does, and when to open it.
+Directory of the 203 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -34,6 +34,8 @@ contracts.
 | I am building an admin panel or back-office | `admin-console` |
 | I am building a feature on a language model | `llm-integration` |
 | I am building a model gateway, a provider adapter or a fallback chain | `llm-gateway-engineering` |
+| I need a help centre or the corpus an assistant answers from | `knowledge-base-design` |
+| I am building a support assistant or a customer chatbot | `support-bot-engineering` |
 | My installed app, CLI or plugin must update itself | `self-updating-software` |
 | I am writing a plugin or extension for someone else's editor, harness or CMS | `host-plugin-development` |
 | My confirmation emails go to spam or never arrive | `email-deliverability` |
@@ -185,9 +187,9 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 96 skills
+## engineering, 98 skills
 
-### dev-skills, 67
+### dev-skills, 69
 
 | Skill | What it does |
 |---|---|
@@ -247,6 +249,8 @@ Depend on nothing. Callable from any tree, usable alone.
 | `admin-console` | the privileged back-office: least-privilege roles, audit log, server-side authz |
 | `llm-integration` | a feature on a language model, engineered around its non-determinism and cost |
 | `llm-gateway-engineering` | the layer between clients and model providers, built for servers as they behave |
+| `knowledge-base-design` | a knowledge base that a person can search and a model can retrieve from, kept current |
+| `support-bot-engineering` | a support assistant that cites, says it does not know, and hands over to a person |
 | `host-plugin-development` | a plugin that survives its host's upgrades and never takes the host down |
 | `quality-engineering` | coordinates a whole quality campaign and its verdict |
 | `api-testing` | an HTTP surface against its contract, past the 200 |
