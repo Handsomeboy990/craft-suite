@@ -18,7 +18,18 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.65.0.
+Nothing since 3.66.0.
+
+## 3.66.0 template and library discovery
+
+- `library-discovery` (engineering), skill 208, and the `library-scout`
+  agent, agent 49 (#194): templates, kits and libraries found at legitimate
+  sources, their licence, releases, maintainers, advisories and archive state
+  read at the source and dated, sorted by `candidate_health.py` (24 tests, in
+  CI), the shortlist inspected in isolation, a ranked few handed to
+  `template-selection` or `dependency-selection`, or a build brief when
+  nothing fits.
+- `template-selection` and `dependency-selection` 1.1.0 point to it.
 
 ## 3.65.0 automation and n8n
 

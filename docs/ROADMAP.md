@@ -522,7 +522,7 @@ Asked by the owner on 2026-12-25.
 - [x] **n8n** (M). 3.65.0 (#190). An n8n engineer agent and an `n8n-engineering` skill:
   self-hosting safely, credentials, workflows versioned as files, error
   workflows, testing; the n8n end-to-end item below becomes its live proof.
-- [ ] **Template and library discovery** (M). A deep-search agent that finds
+- [x] **Template and library discovery** (M). 3.66.0 (#194). A deep-search agent that finds
   templates and libraries at legitimate sources, records their licence and
   health, and hands a ranked shortlist to `template-selection` and
   `dependency-selection` before anything is built on them.
