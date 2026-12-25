@@ -1,6 +1,6 @@
 # agents
 
-Forty-eight specialised agent definitions for an agent runtime that supports
+Forty-nine specialised agent definitions for an agent runtime that supports
 subagents, such as Claude Code.
 
 An agent here is a role with a narrow responsibility. It is thin by design:
@@ -56,6 +56,7 @@ Every agent below references the skills it uses and never restates them.
 | `incident-responder` | a degraded production system, then the postmortem | incident-response, observability |
 | `researcher` | a research question answered from real, cited sources, and the verification of a contested claim | research-core, source-research, source-verification |
 | `data-collection-engineer` | data gathered from external sources lawfully and correctly, with provenance | source-research, source-verification, input-validation |
+| `library-scout` | templates and libraries found at legitimate sources, checked at the source, a ranked few handed on | library-discovery, template-selection, dependency-selection |
 | `stack-watcher` | releases, breaking changes and end-of-life for the exact stack a project runs, at project start and on a rhythm | tech-watch, dependency-selection |
 | `vulnerability-watcher` | security advisories against the exact versions a project runs, handed to the fixer | tech-watch, dependency-security |
 | `penetration-tester` | authorized offensive testing driven to bounded proofs, then re-tested after fixes | authorized-pentesting, vulnerability-assessment, security-testing |
@@ -133,6 +134,8 @@ design-director        -> design-research, ui-ux-engineer and design-verificatio
                           none of which signs off its own work
 delivery-manager       -> delivery-orchestrator, which holds the gates the
                           schedule may never trade away
+library-scout          -> template-selection or dependency-selection, which
+                          decide; the implementer once something is chosen
 data-collection-engineer -> researcher for the cited synthesis of what it
                           gathered
 codebase-cartographer  -> checkup and source-of-truth, which start from its map

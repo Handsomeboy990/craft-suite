@@ -58,13 +58,14 @@ page once recorded as unfilled, `source-of-truth`, `checkup` and
 remains unfilled is recorded in `multi-agent-assessment.md` section 3 and in
 `docs/agents/README.md`, rather than filled with a thin, unreviewed stand-in.
 
-## The forty-eight agents, by group
+## The forty-nine agents, by group
 
 Agents live in `agents/<group>/`, a repository-wide tree independent of any
 single skill domain, so each domain's plugin carries its own agents rather than
 bundling them all in one: the security plugin ships `security-engineer`,
-`web-auditor` and `penetration-tester`, the research plugin ships `researcher`
-and `data-collection-engineer`, the documents plugin ships `community-manager`, the media plugin ships
+`web-auditor` and `penetration-tester`, the research plugin ships `researcher`,
+`data-collection-engineer` and `library-scout` (which the engineering plugin
+also carries), the documents plugin ships `community-manager`, the media plugin ships
 `video-producer` and `motion-designer`,
 the engineering plugin the 29-agent delivery team (which keeps
 `security-engineer`, since its delivery flow dispatches it). The mapping lives
@@ -83,7 +84,7 @@ and public contracts: `agents/README.md` and `documentation/agents.md`.
 | `testing` | `qa-engineer`, `test-author`, `playwright-engineer` | test strategy, tests written blind from the criteria, browser verification |
 | `documentation` | `documentation-engineer` | documentation matching the implementation |
 | `devops` | `devops-engineer`, `release-engineer`, `incident-responder`, `ci-cd-engineer`, `automation-engineer`, `n8n-engineer` | environments and pipeline, release verification, incident response, the CI/CD pipeline and its gates, automation decisions and n8n |
-| `research` | `researcher`, `data-collection-engineer` | a research question answered from real, cited sources and verification of a contested claim, lawful data collection with provenance |
+| `research` | `researcher`, `data-collection-engineer`, `library-scout` | a research question answered from real, cited sources and verification of a contested claim, lawful data collection with provenance, templates and libraries found and checked at their sources |
 | `communication` | `community-manager` | the editorial line and the social content plan, drafted and handed over, never published |
 | `media` | `video-producer`, `motion-designer` | a project video from brief to handover, with the owner's permission, never published; its animated layer |
 
