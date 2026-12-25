@@ -10,7 +10,7 @@ one does not override it.
 
 ### State
 
-Manifests 3.64.0, 205 skills, 46 agents, in ten trees. Since this handover was first
+Manifests 3.65.0, 207 skills, 48 agents, in ten trees. Since this handover was first
 written: `session-learning` (#157), project profiles (#158),
 `project-pricing` (#159), owner conventions (#164), the smaller items
 (#165), the installer that never replaces what it did not install (#166),
@@ -37,8 +37,8 @@ in a local folder the owner holds.
    restoring them is the owner's call. The owner's first session-learning
    review, the `pricing` section and `engineering.conventions_file` of their
    configuration are theirs to start.
-2. Phase 15, asked on 2026-12-25: digital law compliance is done (#186);
-   automation, n8n and template and library discovery follow, in that order.
+2. Phase 15, asked on 2026-12-25: digital law compliance (#186), automation and n8n (#190) are
+   done; template and library discovery follows.
    Phase 12 is complete. Beyond phase 15, what the roadmap holds is real-world work
    rather than new skills: phase 9's worked run (one real brief taken end to
    end), phase 11's first real video (the owner's music and viewing), and
