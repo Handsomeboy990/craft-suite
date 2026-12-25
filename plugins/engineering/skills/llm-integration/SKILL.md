@@ -4,7 +4,7 @@ description: Builds a feature on a language model so it is correct, bounded and 
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.1.0
+  version: 1.2.0
   depends_on: [engineering-core]
   outputs: [prompt-contract, evaluation-set, retrieval-design, cost-latency-budget, llm-guardrails]
 ---
@@ -122,6 +122,41 @@ degrade     when the model is unavailable, the feature has a stated fallback,
 | Cost blowout from abuse | the endpoint requires a session and is rate limited per user, per `rate-limiting`, because a model call is an expensive operation |
 | Content kept in logs | user prompts and model answers are not logged by default; logs carry identifiers, token counts, latency and outcome. Capturing content for evaluation is a decision under `data-privacy`: opt in, scoped, with a stated retention |
 
+## 6b. Keys the user brings, and a local gateway
+
+Some products let the user supply their own provider key, and some tools run
+a model gateway on the user's own machine. Both put a credential in the
+product's hands that belongs to someone else.
+
+On the user's machine, the keys live in one registry file:
+
+```
+place       outside every repository, in the user's configuration folder
+mode        0600 or stricter, owned by the user, never a link, in a folder
+            only the user can write; checked at every load, refused otherwise
+read        from standard input or a prompt when added, never from a command
+            line argument, which every process on the machine can see
+shown       never: listings and errors carry the last four characters only
+written     atomically, with mode 0600 from the first byte
+removed     on revocation, with the provider's key revoked too, by the user
+```
+
+`resources/scripts/key_registry.py` implements and checks these rules:
+`check`, `list`, `add` and `remove`, with `test_key_registry.py`.
+
+In a hosted product, a user's key is encrypted at rest with a key the
+product's key management service holds, scoped to that user, decrypted only
+in the server process that calls the provider, never sent back to any client,
+and never stored in browser storage. Each key is validated with the cheapest
+documented call before it is accepted, and the user can see which key is in
+use, by its last four characters, and remove it.
+
+A local gateway that serves a compatible endpoint binds to the loopback
+address only, requires a token even there, and redacts keys in every log:
+`llm-gateway-engineering` owns its construction. Whoever supplies a key, the
+provider's terms apply to its use, and a key is used only for what its owner
+supplied it for.
+
 ## 7. Prohibitions
 
 - No model identifier, parameter or price coded from memory; the provider's
@@ -136,6 +171,8 @@ degrade     when the model is unavailable, the feature has a stated fallback,
 - No privileged action performed because the model asked for it; the
   authorization is outside the model.
 - No model call endpoint without a rate limit and a cost estimate.
+- No user-supplied key readable by others, inside a repository, passed on a
+  command line, printed, logged, or sent back to a client.
 
 ## 8. Protocol
 

@@ -23,3 +23,10 @@ budgeted at the real price, and privileged actions are gated outside the model
 rather than performed because the model asked. The provider's models, limits,
 parameters and prices are read from its current documentation, never coded from
 memory, because a guess about a paid, versioned API is expensive.
+
+Keys a user brings live in a registry only its owner can read, checked by:
+
+```
+python3 resources/scripts/key_registry.py check|list|add|remove PATH
+python3 resources/scripts/test_key_registry.py
+```
