@@ -502,6 +502,7 @@ agent_domains() {
     data-collection-engineer) printf 'research' ;;
     stack-watcher)           printf 'research' ;;
     vulnerability-watcher)   printf 'research' ;;
+    library-scout)           printf 'engineering research' ;;
     community-manager)       printf 'documents' ;;
     video-producer)          printf 'media' ;;
     motion-designer)         printf 'media' ;;

@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 207 skills. One line each: what it does, and when to open it.
+Directory of the 208 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -62,6 +62,7 @@ contracts.
 | We need an editorial line, a tone of voice or a content charter | `editorial-line` |
 | We need a content calendar, social posts or a moderation policy | `social-content` |
 | Custom fonts hide text, shift the layout or load from a third party | `font-loading` |
+| Find the best existing templates or libraries before we build | `library-discovery` |
 | We hold personal data | `data-privacy` |
 | We launch in a country and need its digital law respected | `digital-law-compliance` |
 | Nobody can answer a question from our data | `analytics-instrumentation` |
@@ -191,9 +192,9 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 102 skills
+## engineering, 103 skills
 
-### dev-skills, 71
+### dev-skills, 72
 
 | Skill | What it does |
 |---|---|
@@ -209,6 +210,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `design-authenticity` | detects generic AI-default design, tests for intent |
 | `brand-identity` | an identity from a brief, contrast measured in both themes, signed off before the tokens leave |
 | `animation` | motion that reads as designed: technique ladder, cheap props, reduced motion |
+| `library-discovery` | deep search for templates and libraries, facts read at the source, a ranked few |
 | `template-selection` | finds clean, licence-clear templates that fit, shortlists them, then customises the chosen one |
 | `site-template-generation` | builds a client site with its own back office: content contract, both themes, motion by trade, an inbox, legal pages from real facts |
 | `dependency-selection` | twelve point evaluation before adding a library |
@@ -310,7 +312,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `tls-certificates` | the TLS certificate over its whole life, key never leaked |
 | `email-deliverability` | mail into the inbox: SPF, DKIM, DMARC aligned, reputation, bounces |
 
-### agents, 48
+### agents, 49
 
 Core, thirteen: `delivery-orchestrator`, `principal-engineer`,
 `requirements-analyst`, `compliance-verifier`, `source-of-truth`, `checkup`,

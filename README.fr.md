@@ -7,7 +7,7 @@
 
 # Craft Suite
 
-**Le métier, encodé.** 207 skills et 48 agents qui tiennent un agent à un
+**Le métier, encodé.** 208 skills et 49 agents qui tiennent un agent à un
 standard professionnel : écrire, produire des documents, construire un
 logiciel, le sécuriser, chercher, mener une recherche d'emploi, évaluer des
 opportunités, et relire son propre travail.
@@ -67,9 +67,9 @@ inter-arbres déclarée par ces skills.
 |---|---|---|---|
 | `craft-writing` | romancier, scénariste, éditeur, critique, correcteur | 42 | 44 |
 | `craft-documents` | rédacteur technique, auteur de rapports, producteur de PDF, responsable éditorial, community manager | 9 | 11 et 1 agent |
-| `craft-engineering` | une équipe de livraison, de la spécification à la production | 102 | 104 et 36 agents |
+| `craft-engineering` | une équipe de livraison, de la spécification à la production | 103 | 105 et 37 agents |
 | `craft-security` | ingénieur défensif, et auditeur sur autorisation écrite | 15 | 21 et 6 agents |
-| `craft-research` | chercheur qui ne cite que ce qu'il a réellement lu | 6 | 8 et 4 agents |
+| `craft-research` | chercheur qui ne cite que ce qu'il a réellement lu | 6 | 8 et 5 agents |
 | `craft-career` | recherche d'emploi qui n'invente jamais une offre | 7 | 9 |
 | `craft-opportunity` | idées, hackathons, clients, marchés | 9 | 11 |
 | `craft-media` | vidéos de démo et de présentation d'un projet, avec voix off et animations | 7 | 9 et 2 agents |

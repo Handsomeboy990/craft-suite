@@ -7,7 +7,7 @@
 
 # Craft Suite
 
-**Craft, encoded.** 207 skills and 48 agents that hold an agent to a
+**Craft, encoded.** 208 skills and 49 agents that hold an agent to a
 professional standard: write, produce documents, build software, secure it,
 research, run a job search, evaluate opportunities, and review its own work.
 
@@ -65,9 +65,9 @@ tree dependency those skills declare.
 |---|---|---|---|
 | `craft-writing` | novelist, screenwriter, editor, critic, proofreader | 42 | 44 |
 | `craft-documents` | technical writer, report author, PDF producer, editorial lead, community manager | 9 | 11 and 1 agent |
-| `craft-engineering` | a delivery team, from specification to production | 102 | 104 and 36 agents |
+| `craft-engineering` | a delivery team, from specification to production | 103 | 105 and 37 agents |
 | `craft-security` | defensive engineer, and auditor under written authorization | 15 | 21 and 6 agents |
-| `craft-research` | researcher who cites only what was actually read | 6 | 8 and 4 agents |
+| `craft-research` | researcher who cites only what was actually read | 6 | 8 and 5 agents |
 | `craft-career` | job search that never invents a listing | 7 | 9 |
 | `craft-opportunity` | ideas, hackathons, clients, markets | 9 | 11 |
 | `craft-media` | demo and presentation videos of a project, with voice-over and animation | 7 | 9 and 2 agents |

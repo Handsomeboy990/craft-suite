@@ -99,6 +99,7 @@ category.
 | a help centre, a searchable wiki or a retrieval corpus is created or restructured | `knowledge-base-design` |
 | code supplied at run time is executed: a model's, an agent's or a user's | `sandboxed-execution`, with `threat-modeling` |
 | an assistant answers customers or users | `support-bot-engineering`, after `knowledge-base-design` and `llm-integration` |
+| a template, kit or library must be found before building | `library-discovery`, then `template-selection` or `dependency-selection` |
 | a dependency is added or bumped | `dependency-selection`, `security-audit` |
 | a migration is added | `schema-evolution`, its ledger entry and check; `code-review-protocol`, reversibility check |
 | any behaviour changes | `testing-quality` |
