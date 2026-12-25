@@ -74,6 +74,19 @@ Columns:
 - **Outcome**: what the escalation actually bought, so a pattern of
   escalations that never change the outcome is visible rather than buried.
 
+## Fallback table
+
+One row per fallback from `SKILL.md` section 6b. A fallback is not an
+escalation: nothing was judged weak, the model did not run.
+
+| # | Dispatch # | From tier | To tier | Failure class | Signal | Outcome |
+|---|---|---|---|---|---|---|
+| 1 | 7 | balanced | strongest | quota | 429 with a reset time in forty minutes | completed at strongest, cost noted |
+| 2 | 9 | strongest | none | transient | three timeouts to first byte, retries spent | handed back to the orchestrator |
+
+A row whose **To tier** is weaker than its **From tier** is a defect in the
+routing, never a valid fallback.
+
 ## What this file is not
 
 Not a substitute for the handoff block in `agents/handoff-protocol.md`, which

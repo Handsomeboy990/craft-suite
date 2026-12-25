@@ -215,7 +215,7 @@ sous Configuration. Les skills sans section Configuration n'en lisent aucun.
 | `delegation.deployments` | `deployment-engineering` |
 | `delegation.database_operations` | `database-operations` |
 | `delegation.dependency_changes` | `dependency-selection` |
-| `model_routing.fast`, `.balanced`, `.strongest` | `model-routing` |
+| `model_routing.fast`, `.balanced`, `.strongest`, `.fallback` | `model-routing` |
 | `career.*` | l'arbre `career/` |
 | `language.documentation` | `technical-documentation`, `technical-writing` |
 | `language.creative_output` | l'arbre `writing/` |

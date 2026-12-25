@@ -144,6 +144,7 @@ win, and no line in it can lower a gate or a permanent rule. Check it with
 | `fast` | no | empty | `model-routing` |
 | `balanced` | no | empty | `model-routing` |
 | `strongest` | no | empty | `model-routing` |
+| `fallback` | no | `up` | `model-routing` section 6b |
 
 The three field names are fixed policy, not a preference: they are the tier
 names `model-routing` section 2 routes to. What each resolves to is not fixed,
@@ -157,6 +158,12 @@ haiku, balanced: sonnet, strongest: opus`, per `resources/routing-policy.md`
 in that skill, and announces and records that the default was used. A filled
 value is a short model name this runtime accepts, never a full versioned
 identifier, and overrides the default for that tier.
+
+`fallback` decides what happens when a tier's model does not run at all,
+unavailable, rate limited or over quota: `up`, the default, moves the
+dispatch one tier stronger, announced and recorded; `none` stops and reports,
+for an owner who would rather wait than pay for a stronger model. Neither
+ever moves a task to a weaker tier.
 
 ### documents
 
