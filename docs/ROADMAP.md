@@ -508,6 +508,25 @@ same, ours replaces Forge's at that point.
 - [ ] **Switch over** (S, the owner's step). Uninstall Forge locally, install
   these, and check one real project end to end.
 
+## Phase 15: automation, discovery and digital law
+
+Asked by the owner on 2026-12-25.
+
+- [x] **Digital law compliance** (M). 3.64.0 (#186). A skill and an agent that
+  find the digital law of each country a product reaches, read it at its
+  official source, and verify the legal pages and flows against it; a first
+  profile for Benin.
+- [ ] **Automation** (M). An automation engineer agent, engine-agnostic, and
+  a skill to decide what to automate and on which engine, with a sourced
+  benchmark of the engines and a reproducible scorecard.
+- [ ] **n8n** (M). An n8n engineer agent and an `n8n-engineering` skill:
+  self-hosting safely, credentials, workflows versioned as files, error
+  workflows, testing; the n8n end-to-end item below becomes its live proof.
+- [ ] **Template and library discovery** (M). A deep-search agent that finds
+  templates and libraries at legitimate sources, records their licence and
+  health, and hands a ranked shortlist to `template-selection` and
+  `dependency-selection` before anything is built on them.
+
 ## Parked and external
 
 Not waiting on work in this repository.
