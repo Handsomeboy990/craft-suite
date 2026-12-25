@@ -86,6 +86,8 @@ category.
 | personal data is collected, copied or exported | `data-privacy` |
 | a product is deployed in or aimed at a country, or its legal pages are written | `digital-law-compliance`, with `data-privacy` |
 | work is moved out of the request | `background-jobs` |
+| a business process is to be automated, or an automation tool chosen | `automation-engineering` |
+| an n8n instance or workflow is built, run or upgraded | `n8n-engineering`, after `automation-engineering` |
 | a response is cached, at any layer | `caching-strategy` |
 | a user visible string is added | `internationalization`, where locales exist |
 | an event is emitted for measurement | `analytics-instrumentation`, `data-privacy` |

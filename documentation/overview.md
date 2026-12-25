@@ -7,7 +7,7 @@ search**, **find and evaluate opportunities**, and **review your own work**.
 Called `claude-writer-suite` until 3.0.0, when the writing tree stopped being
 the whole of it.
 
-205 skills and 45 agents. Not prompts: numbered protocols, decision criteria,
+207 skills and 45 agents. Not prompts: numbered protocols, decision criteria,
 scoring grids and review procedures, each with a stated threshold for what
 counts as finished.
 
@@ -18,8 +18,8 @@ craft-suite/
 ├── shared/           2 cross domain skills, called by every tree
 ├── writing/         42 creative writing skills
 ├── documents/        9 professional document skills
-├── engineering/     100 software skills
-├── agents/          46 role definitions, repository wide
+├── engineering/     102 software skills
+├── agents/          48 role definitions, repository wide
 ├── security/        15 defensive security skills
 ├── research/         6 general research skills
 ├── career/           7 job search and application skills
@@ -118,7 +118,7 @@ verified in production.
 |---|---|---|
 | [dev-skills](../engineering/dev-skills/) | 71 | how a change is made correctly |
 | [delivery-skills](../engineering/delivery-skills/) | 12 | what to build, in what order, with what approval |
-| [devops-skills](../engineering/devops-skills/) | 17 | how the system runs, deploys and restores |
+| [devops-skills](../engineering/devops-skills/) | 19 | how the system runs, deploys and restores |
 
 Stack and platform agnostic: the system reads the project it is given rather
 than assuming its shape. The forty-five agents are not a category of this tree:
