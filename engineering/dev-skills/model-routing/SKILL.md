@@ -4,7 +4,7 @@ description: Recommends which Claude model, and where meaningful which effort, a
 license: MIT
 metadata:
   category: dev-skills
-  version: 1.7.0
+  version: 1.8.0
   depends_on: [engineering-core, task-complexity]
   outputs: [model-recommendation, routing-rationale, escalation-record, routing-log]
 ---
@@ -195,6 +195,48 @@ fails again is not escalated a second time by the same trigger without new,
 different evidence; a repeated failure at the strongest tier is a defect in
 the task's framing, handed to the orchestrator rather than absorbed by a
 third dispatch.
+
+## 6b. Fallback when a tier cannot answer
+
+Escalation answers a weak result. Fallback answers a model that did not run
+at all: the dispatch was refused as unavailable, rate limited, overloaded or
+over quota, or timed out before producing anything. The two never mix: a
+quality failure is never handled by fallback, and an availability failure is
+never recorded as an escalation.
+
+```
+up      the default: the dispatch moves to the next stronger tier (fast to
+        balanced, balanced to strongest), announced in the routing
+        announcement and recorded with the failure that caused it
+none    the dispatch stops and the failure is reported to the orchestrator,
+        which decides; for an owner who would rather wait than pay more
+```
+
+The policy is `model_routing.fallback` in the configuration, `up` when absent.
+
+Rules that hold under either policy:
+
+- Never downward. A task routed to strongest never falls back to a weaker
+  tier, because the routing decided it needed that tier; the fallback for
+  strongest is a bounded wait and retry, then a hand back to the
+  orchestrator with the failure named.
+- Before work only. A fallback happens when the dispatch produced nothing; a
+  dispatch that started and then failed is retried at its own tier or
+  handed back, so no task is finished by a different model than the one that
+  began it without that being recorded.
+- One step, then stop. A fallback that also fails is not chained further
+  without a new decision; repeated availability failures are an incident in
+  the environment, reported, not absorbed.
+- The failure is classified with the failure vocabulary of
+  `llm-gateway-engineering` (`resources/failure-vocabulary.md` there).
+  `refused`, `region`, `quota`, and `transient` once its own bounded retries
+  are spent, trigger a fallback. `auth` and `invalid` are configuration
+  defects, reported and never retried on another model. `filtered` is the
+  provider declining the content, and is never routed around by trying
+  another model. `truncated` happened after output began: retried at its own
+  tier or handed back, never a fallback.
+- Recorded in the fallback table of `resources/routing-log.md`: the dispatch,
+  the tier it left and the one it reached, the failure class and its signal.
 
 ## 7. Protocol
 

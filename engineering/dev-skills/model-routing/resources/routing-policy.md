@@ -30,6 +30,17 @@ the kind of value that goes stale. A project pinning a specific version does
 so in its own configuration, with its own justification, not by editing this
 skill.
 
+## Fallback policy
+
+```yaml
+model_routing:
+  fallback: up     # up (default) or none; SKILL.md section 6b
+```
+
+`up` moves a dispatch whose model was unavailable to the next stronger tier,
+never weaker; `none` stops and reports. Strongest has no stronger tier: it
+waits and retries a bounded number of times, then hands back.
+
 ## What an absent or empty `model_routing` section means
 
 This section exists because the obvious assumption is wrong. On Claude Code,

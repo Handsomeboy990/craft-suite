@@ -431,10 +431,11 @@ restriction.
   the `craft-growth` plugin and the validators.
 - [x] **E. `support-bot-engineering` and `knowledge-base-design`** (M each),
   in `engineering/dev-skills`. 3.62.0 (#176).
-- [ ] **F. Model routing and token economy** (M). Fallback chains in
-  `model-routing`; tool-result compression in `token-optimization`; a local
-  gateway and a bring-your-own-key registry, file mode 0600, in
-  `llm-integration`; a new skill, `sandboxed-execution`.
+- [x] **F. Model routing and token economy** (M). 3.63.0. Fallback in
+  `model-routing` (#180); tool-result compression already in
+  `token-optimization` (`7ecb500`); the local gateway and a
+  bring-your-own-key registry, mode 0600, in `llm-integration` (#181); a new
+  skill, `sandboxed-execution` (#182).
 
 ## Phase 13: Control Center redesign
 

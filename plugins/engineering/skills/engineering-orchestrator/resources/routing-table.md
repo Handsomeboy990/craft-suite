@@ -94,6 +94,7 @@ category.
 | accessibility findings are to be fixed | `accessibility-remediation`, then the verify loop of `accessibility-testing` |
 | a public URL changes | `seo-engineering`, redirect map |
 | a help centre, a searchable wiki or a retrieval corpus is created or restructured | `knowledge-base-design` |
+| code supplied at run time is executed: a model's, an agent's or a user's | `sandboxed-execution`, with `threat-modeling` |
 | an assistant answers customers or users | `support-bot-engineering`, after `knowledge-base-design` and `llm-integration` |
 | a dependency is added or bumped | `dependency-selection`, `security-audit` |
 | a migration is added | `schema-evolution`, its ledger entry and check; `code-review-protocol`, reversibility check |

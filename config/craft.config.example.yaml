@@ -84,6 +84,9 @@ model_routing:
   fast: ""
   balanced: ""
   strongest: ""
+  # What happens when a tier's model does not run at all: up (default, one
+  # tier stronger, never weaker) or none (stop and report).
+  fallback: up
 
 documents:
   # Empty means: pdf-production selects the engine from the document, then

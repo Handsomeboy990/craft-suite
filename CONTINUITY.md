@@ -10,13 +10,14 @@ one does not override it.
 
 ### State
 
-Manifests 3.62.0, 203 skills, 45 agents, in ten trees. Since this handover was first
+Manifests 3.63.0, 204 skills, 45 agents, in ten trees. Since this handover was first
 written: `session-learning` (#157), project profiles (#158),
 `project-pricing` (#159), owner conventions (#164), the smaller items
 (#165), the installer that never replaces what it did not install (#166),
 planted faults in the six validators (#167), and the growth tree, eight
 skills (#171, #172), and chantier E, `knowledge-base-design` and
-`support-bot-engineering` (#176). #141 to #155 are on `dev`, and
+`support-bot-engineering` (#176), and chantier F: routing fallback (#180),
+the key registry (#181) and `sandboxed-execution` (#182). #141 to #155 are on `dev`, and
 `main` was promoted to 3.54.0 by #146. The Control Center redesign, phase 13,
 is complete. Phase 14 has `test-integrity`, `test-author` with its enforced
 blindness, `living-docs` and `schema-evolution`, each challenged by an
@@ -36,10 +37,11 @@ in a local folder the owner holds.
    restoring them is the owner's call. The owner's first session-learning
    review, the `pricing` section and `engineering.conventions_file` of their
    configuration are theirs to start.
-2. Phase 12: F (fallback chains, tool-result compression, a local gateway and key
-   registry, `sandboxed-execution`). D is done; its old worktree
-   `~/Importants/craft-wt/growth` (branch `wip/growth-tree`) is superseded
-   and can be removed by the owner.
+2. Phase 12 is complete. What the roadmap still holds is real-world work
+   rather than new skills: phase 9's worked run (one real brief taken end to
+   end), phase 11's first real video (the owner's music and viewing), and
+   the parked items. The old worktree `~/Importants/craft-wt/growth` (branch
+   `wip/growth-tree`) is superseded and can be removed by the owner.
 3. The owner: the demo's music and licence, viewing both versions, and a
    reinstall (`bash install.sh --all`) so the installed suite matches the
    repository; the Control Center showed 21 installed items differing, 15 of

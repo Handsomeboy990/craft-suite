@@ -85,7 +85,7 @@ write dispatch, whatever this column says.
 | `architecture-design`, `decision-records` | `software-architect` for a boundary or contract; the owning implementer for one module's internals | write, documents only |
 | `api-design` | `backend-engineer`, one writer of the contract file | write |
 | `database-design`, `schema-evolution`, `database-operations` | `database-engineer` | write |
-| `backend-engineering`, `input-validation`, `background-jobs`, `payment-engineering`, `file-handling`, `realtime-systems`, `host-plugin-development`, `data-privacy` | `backend-engineer` | write |
+| `backend-engineering`, `input-validation`, `background-jobs`, `payment-engineering`, `file-handling`, `realtime-systems`, `host-plugin-development`, `data-privacy`, `sandboxed-execution` | `backend-engineer` | write |
 | `llm-integration`, `llm-gateway-engineering`, `support-bot-engineering` | `llm-engineer` | write |
 | `knowledge-base-design` | `documentation-engineer` for the article model and lifecycle; `llm-engineer` for chunking and the retrieval evaluation set | write |
 | `frontend-engineering`, `font-loading`, `animation`, `internationalization`, `seo-engineering` | `frontend-engineer` | write |
