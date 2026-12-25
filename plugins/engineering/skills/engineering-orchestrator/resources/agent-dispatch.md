@@ -116,6 +116,8 @@ write dispatch, whatever this column says.
 | `digital-law-compliance` | `digital-law-verifier`, before a launch in a country and when legal pages are written | read, profiles and reports written; fixes go back to the owner, filings to the human |
 | `devops-core`, `infrastructure-as-code`, `environment-management`, `secrets-management`, `deployment-engineering`, `observability` | `devops-engineer` | write |
 | `ci-cd-pipelines` | `ci-cd-engineer` | write |
+| `automation-engineering`, `workflow-automation` | `automation-engineer` | write, designs and scorecards; builds through a connector only with the owner's authorization |
+| `n8n-engineering` | `n8n-engineer` | write, workflow files; production only with the owner's go |
 | `incident-response`, `production-verification` during an incident | `incident-responder` | write |
 | `production-verification` after a rollout | `release-engineer` | read |
 | `site-template-generation`, `admin-console` on a site template | `site-template-engineer` | write |

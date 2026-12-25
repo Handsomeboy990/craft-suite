@@ -64,6 +64,7 @@ jobs:
           python3 engineering/delivery-skills/project-pricing/resources/scripts/test_quote.py
           python3 engineering/dev-skills/engineering-core/resources/scripts/test_conventions_check.py
           python3 engineering/dev-skills/llm-integration/resources/scripts/test_key_registry.py
+          python3 engineering/devops-skills/automation-engineering/resources/scripts/test_engine_scorecard.py
           python3 tests/check-app-js.py
           bash tests/test-install.sh
 

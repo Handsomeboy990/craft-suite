@@ -40,7 +40,8 @@ Orchestration                delivery-orchestrator (a project)
   +-- Security                 security-engineer
   +-- QA / Testing             qa-engineer, test-author, playwright-engineer
   +-- Documentation            documentation-engineer
-  +-- DevOps                   devops-engineer, release-engineer, incident-responder
+  +-- DevOps                   devops-engineer, release-engineer, incident-responder,
+                               automation-engineer, n8n-engineer
   |
 Verification                  code-review-protocol, testing-quality, evidence
   requirements from the agent that did the work, read by the orchestrator
@@ -57,7 +58,7 @@ page once recorded as unfilled, `source-of-truth`, `checkup` and
 remains unfilled is recorded in `multi-agent-assessment.md` section 3 and in
 `docs/agents/README.md`, rather than filled with a thin, unreviewed stand-in.
 
-## The forty-six agents, by group
+## The forty-eight agents, by group
 
 Agents live in `agents/<group>/`, a repository-wide tree independent of any
 single skill domain, so each domain's plugin carries its own agents rather than
@@ -81,7 +82,7 @@ and public contracts: `agents/README.md` and `documentation/agents.md`.
 | `security` | `security-engineer`, `web-auditor`, `penetration-tester` | audits and fixes, URL-driven site audit, authorized offensive testing |
 | `testing` | `qa-engineer`, `test-author`, `playwright-engineer` | test strategy, tests written blind from the criteria, browser verification |
 | `documentation` | `documentation-engineer` | documentation matching the implementation |
-| `devops` | `devops-engineer`, `release-engineer`, `incident-responder`, `ci-cd-engineer` | environments and pipeline, release verification, incident response, the CI/CD pipeline and its gates |
+| `devops` | `devops-engineer`, `release-engineer`, `incident-responder`, `ci-cd-engineer`, `automation-engineer`, `n8n-engineer` | environments and pipeline, release verification, incident response, the CI/CD pipeline and its gates, automation decisions and n8n |
 | `research` | `researcher`, `data-collection-engineer` | a research question answered from real, cited sources and verification of a contested claim, lawful data collection with provenance |
 | `communication` | `community-manager` | the editorial line and the social content plan, drafted and handed over, never published |
 | `media` | `video-producer`, `motion-designer` | a project video from brief to handover, with the owner's permission, never published; its animated layer |

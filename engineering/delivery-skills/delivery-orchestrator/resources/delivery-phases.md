@@ -95,7 +95,7 @@ was never run end to end is not integrated.
 
 phase: 09
 name: devops
-skills: devops-core, environment-management, secrets-management, infrastructure-as-code, containerization, ci-cd-pipelines, tls-certificates, email-deliverability, workflow-automation
+skills: devops-core, environment-management, secrets-management, infrastructure-as-code, containerization, ci-cd-pipelines, tls-certificates, email-deliverability, automation-engineering, workflow-automation, n8n-engineering
 gate: verification
 
 Environments, configuration, pipeline. The pipeline runs and fails correctly
