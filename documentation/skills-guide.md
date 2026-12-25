@@ -1,6 +1,6 @@
 # Skills guide
 
-Directory of the 204 skills. One line each: what it does, and when to open it.
+Directory of the 205 skills. One line each: what it does, and when to open it.
 
 Every skill's own `README.md` carries its inputs, outputs, dependencies and
 configuration in four lines. This file is the index; the READMEs are the
@@ -63,6 +63,7 @@ contracts.
 | We need a content calendar, social posts or a moderation policy | `social-content` |
 | Custom fonts hide text, shift the layout or load from a third party | `font-loading` |
 | We hold personal data | `data-privacy` |
+| We launch in a country and need its digital law respected | `digital-law-compliance` |
 | Nobody can answer a question from our data | `analytics-instrumentation` |
 | This must ship disabled, or needs a kill switch | `feature-flags` |
 | We must provision infrastructure | `infrastructure-as-code` |
@@ -188,9 +189,9 @@ Depend on nothing. Callable from any tree, usable alone.
 | `editorial-line` | communication | audience, promise, pillars, vocabulary kept and refused, never said, formats, review rule |
 | `social-content` | communication | channel calendar, sourced formats per network, captions held to the line, moderation, measurement limits, publishing handover |
 
-## engineering, 99 skills
+## engineering, 100 skills
 
-### dev-skills, 70
+### dev-skills, 71
 
 | Skill | What it does |
 |---|---|
@@ -245,6 +246,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `design-system` | tokens, component contracts, themes, adoption |
 | `font-loading` | self-hosted fonts that render at once and never shift the layout |
 | `data-privacy` | what is held, for how long, and deletion that works |
+| `digital-law-compliance` | the digital law of each country the product reaches, read at its source and verified on the product |
 | `analytics-instrumentation` | events designed from the questions they answer |
 | `feature-flags` | flag types, rollout, stale detection, removal |
 | `admin-console` | the privileged back-office: least-privilege roles, audit log, server-side authz |
@@ -304,7 +306,7 @@ Depend on nothing. Callable from any tree, usable alone.
 | `tls-certificates` | the TLS certificate over its whole life, key never leaked |
 | `email-deliverability` | mail into the inbox: SPF, DKIM, DMARC aligned, reputation, bounces |
 
-### agents, 45
+### agents, 46
 
 Core, thirteen: `delivery-orchestrator`, `principal-engineer`,
 `requirements-analyst`, `compliance-verifier`, `source-of-truth`, `checkup`,

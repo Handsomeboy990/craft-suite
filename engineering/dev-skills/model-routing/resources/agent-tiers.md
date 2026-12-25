@@ -130,6 +130,7 @@ gated by a pass classified LOW. An independent gate is held by
 | `pr-author` | table, on the packaging slice |
 | `pr-reviewer` | `independent-verifier-floor` |
 | `compliance-verifier` | `independent-verifier-floor` |
+| `digital-law-verifier` | `independent-verifier-floor` |
 | `final-verifier` | `independent-verifier-floor` |
 | `decision-challenger` | `independent-verifier-floor` |
 | `devils-advocate` | `independent-verifier-floor` |
