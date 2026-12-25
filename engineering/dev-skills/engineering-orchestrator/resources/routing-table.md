@@ -84,6 +84,7 @@ category.
 | a file is accepted from a client | `file-handling`, `input-validation` |
 | an amount, a plan or a discount is involved | `payment-engineering`, `security-audit` |
 | personal data is collected, copied or exported | `data-privacy` |
+| a product is deployed in or aimed at a country, or its legal pages are written | `digital-law-compliance`, with `data-privacy` |
 | work is moved out of the request | `background-jobs` |
 | a response is cached, at any layer | `caching-strategy` |
 | a user visible string is added | `internationalization`, where locales exist |

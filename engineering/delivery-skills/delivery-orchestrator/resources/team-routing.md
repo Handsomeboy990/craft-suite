@@ -123,13 +123,14 @@ Ten teams plus the independent gates. Thirty-seven agents in all.
 | `video-producer` | lead: a demo, presentation, tutorial or short video of a project | the project's owner for permission, review and every publication; `design-director` when the project's identity is unsettled |
 | `motion-designer` | the video needs titles, animated diagrams, zooms, callouts or transitions beyond the producer's own | `video-producer` with the rendered layers; `design-director`, through the producer, for an unsettled identity |
 
-### Independent gates, four agents
+### Independent gates, seven agents
 
 | Agent | Brought in when | Answers to |
 |---|---|---|
 | `pr-author` | work is complete and verified and must become a pull request | `pr-reviewer`, then the chief with the link |
 | `pr-reviewer` | any pull request, before it merges, never one it authored | the chief and whoever holds the merge |
 | `compliance-verifier` | phase 11 of a user-facing web product | the chief with the launch verdict |
+| `digital-law-verifier` | a product deployed in or aimed at a country, before launch and when legal pages are written | the chief with the gap report; the human for every filing |
 | `final-verifier` | the last step before the chief reports anything done | the chief, whose verdict it is the last word on |
 | `decision-challenger` | a decision or verdict must be justified before the project commits to it | the decision owner when it is revised, the chief when a blocker stays open |
 | `devils-advocate` | a result or claim must be contested before it is accepted, any agent, the lead and the chief included | the challenged agent when it concedes, the chief when a blocker stays open |

@@ -314,10 +314,13 @@ and never on the signature of the agent that drafted them.
 ## PRIVACY
 
 category: PRIVACY
-plan: project-exploration -> data-privacy -> database-design -> schema-evolution -> security-audit -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
+plan: project-exploration -> data-privacy -> digital-law-compliance -> database-design -> schema-evolution -> security-audit -> backend-engineering -> database-operations -> testing-quality -> test-integrity -> code-review-protocol -> technical-documentation -> project-continuity -> git-workflow
 
 The inventory precedes everything, because erasure and export cannot be built
-against an unknown set of copies.
+against an unknown set of copies. `digital-law-compliance` follows it when the
+product is deployed in or aimed at a country: the inventory feeds the
+processing register, the privacy notice and the filings that country's law
+requires before processing starts.
 
 ## CACHING
 

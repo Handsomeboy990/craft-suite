@@ -113,6 +113,7 @@ write dispatch, whatever this column says.
 | `git-workflow` | each write dispatch commits on its own branch; `pr-author` opens the pull request | write |
 | `release-readiness`, `release-engineering`, `self-updating-software`, `feature-flags` rollout | `release-engineer` | write |
 | `launch-readiness` | `compliance-verifier`, at phase 11 of a user-facing web product | read; fixes go back to the owner |
+| `digital-law-compliance` | `digital-law-verifier`, before a launch in a country and when legal pages are written | read, profiles and reports written; fixes go back to the owner, filings to the human |
 | `devops-core`, `infrastructure-as-code`, `environment-management`, `secrets-management`, `deployment-engineering`, `observability` | `devops-engineer` | write |
 | `ci-cd-pipelines` | `ci-cd-engineer` | write |
 | `incident-response`, `production-verification` during an incident | `incident-responder` | write |
