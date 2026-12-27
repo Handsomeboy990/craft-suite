@@ -18,7 +18,22 @@ versions it never had.
 
 ## Unreleased
 
-Nothing since 3.66.0.
+Nothing since 3.66.1.
+
+## 3.66.1 agent counts and reinstalling
+
+- Stale agent totals fixed where no check read them: the README install line,
+  the engineering share of agents, the next-steps table, both overviews, the
+  installer's usage header and the installer menu in both installation guides
+  (45 or 44 to 49, 33 or 32 to 37); the README names nine plugins.
+- `tests/validate-counts.sh` now checks each of those lines, so they cannot
+  drift again; six planted faults were each caught.
+- `plugins/build.sh` rewrites an agent hook's skills path to
+  `${CLAUDE_PLUGIN_ROOT}/skills`; the engineering bundle had shipped the build
+  machine's absolute path in `test-author`. `tests/validate-plugins.sh` check 5
+  now fails on any absolute local path in a bundle.
+- "Reinstalling from scratch" in both installation guides, linked from both
+  READMEs, and a README tagline that names every tree.
 
 ## 3.66.0 template and library discovery
 
