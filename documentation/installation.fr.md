@@ -39,14 +39,14 @@ bash install.sh
 ```
    1) Creative writing        42 skills   romans, poésie, scénario, édition
    2) Professional documents   9 skills   guides, manuels, rapports, lettres, PDF
-   3) Software engineering    103 skills   plus 33 agents
+   3) Software engineering    103 skills   plus 37 agents
    4) Cybersecurity           15 skills   modèles de menace, audits, durcissement
    5) Research                 6 skills   sources, vérification, synthèse
    6) Career                   7 skills   recherche d'emploi, CV, entretiens
    7) Opportunity              9 skills   idéation, hackathons, prospection
    8) Media                    7 skills   vidéos de démo et de présentation de projet
    9) Growth                   8 skills   visibilité search, answer-engine et agents
-  10) Everything             208 skills   plus 45 agents
+  10) Everything             208 skills   plus 49 agents
   11) Individual skills, chosen by name
   12) One or more categories, for example genres only
 
@@ -328,6 +328,25 @@ en avance sur la documentation que vous lisez.
 L'installation écrase chaque répertoire de skill qu'elle gère, selon sa liste
 `.craft-suite-installed`, et laisse les autres intacts, donc relancer une portée met à jour exactement ce que vous
 avez. Elle ne touche jamais au fichier de configuration.
+
+### Réinstaller de zéro
+
+Quand on doute des copies installées, par exemple après avoir retiré une autre
+collection de skills des mêmes répertoires, on réinstalle en quatre étapes. Le
+fichier de configuration les traverse toutes.
+
+```bash
+cd craft-suite && git switch main && git pull --ff-only
+bash install.sh --all --remove     ne retire que ce que cet installeur a noté
+bash install.sh --all              ou les portées que vous utilisez
+bash install.sh --configure        seulement si un champ est encore vide
+```
+
+Si l'installation signale un skill ou un agent qu'elle n'a pas posé, un autre
+outil possède un fichier du même nom. Lisez ce fichier d'abord. Retirez son
+propriétaire avec le désinstalleur de cet outil, ou passez `--force` pour le
+remplacer par celui de la suite. Vérifiez ensuite avec le tableau de
+« Vérifier l'installation » ci-dessous.
 
 ## Désinstaller
 

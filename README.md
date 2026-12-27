@@ -8,8 +8,10 @@
 # Craft Suite
 
 **Craft, encoded.** 208 skills and 49 agents that hold an agent to a
-professional standard: write, produce documents, build software, secure it,
-research, run a job search, evaluate opportunities, and review its own work.
+professional standard: write, produce documents, build software, automate,
+secure it, check it against the digital law of the country it ships in,
+research, run a job search, evaluate opportunities, present a project on
+video, earn search visibility, and review its own work.
 
 [Version francaise](README.fr.md) | [Full documentation](documentation/overview.md)
 
@@ -41,9 +43,12 @@ the optional Control Center and the report also want `python3`.
 git clone https://github.com/Handsomeboy990/craft-suite.git
 cd craft-suite
 bash install.sh              # a menu, pick the trees you want
-bash install.sh --all        # or take all 191 and the 45 agents
+bash install.sh --all        # or everything: 208 skills, 49 agents
 bash install.sh --configure
 ```
+
+To update later, `git pull` on `main` and run the same scope again. To start
+clean, see [Reinstalling from scratch](documentation/installation.md#reinstalling-from-scratch).
 
 `--configure` asks who you are, which language your readers speak, and which
 steps the agent may perform on its own rather than hand back to you. Nothing
@@ -54,7 +59,7 @@ Scoped installs: `--writing`, `--documents`, `--dev`, `--security`,
 `--no-agents`, `--remove`, `--antigravity`, `--force`. New here: start with
 [documentation/usage.md](documentation/usage.md).
 
-## The eight plugins
+## The nine plugins
 
 Two counts, because they answer two questions. "Domain" is how many skills the
 tree itself holds. "Installed" is how many directories land on disk, which is
@@ -77,12 +82,13 @@ Each plugin is self contained, which is why the second column is larger. The
 security bundle is the one that currently reaches into another tree: its
 `vulnerability-assessment` declares `security-audit`, which lives in the
 engineering tree, so the bundle carries that skill and the three it depends on
-in turn. The engineering plugin ships 33 of the 45 agents. The security tools
+in turn. The engineering plugin ships 37 of the 49 agents. The security tools
 with no role in the delivery sequence, `web-auditor`, `penetration-tester`,
 `reverse-engineer` and the `pentest-attacker` and `pentest-verifier` pair, ship
 with `craft-security`, alongside `security-engineer`, which both plugins carry.
-The research tools, `researcher`, `data-collection-engineer`, `stack-watcher`
-and `vulnerability-watcher`, ship with `craft-research`.
+The research tools, `researcher`, `data-collection-engineer`, `stack-watcher`,
+`vulnerability-watcher` and `library-scout`, ship with `craft-research`;
+`library-scout` ships with `craft-engineering` too.
 `community-manager` owns the two communication skills of the documents tree
 and ships with `craft-documents`.
 
@@ -134,7 +140,7 @@ emoji, no em dash. Both are enforced by `tests/validate-rules.sh` in CI.
 | Installation options in detail | [documentation/installation.md](documentation/installation.md) |
 | Configuration reference | [documentation/configuration.md](documentation/configuration.md) |
 | Plugins, and how the bundles are built | [documentation/plugins.md](documentation/plugins.md) |
-| The 45 agents | [documentation/agents.md](documentation/agents.md) |
+| The 49 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture of the repository | [documentation/architecture.md](documentation/architecture.md) |
 | Local usage dashboard, in tokens, and session learning | [documentation/control-center.md](documentation/control-center.md) |
 | The demo video's sources and the screenshots | [docs/demo/README.md](docs/demo/README.md), [docs/assets/screenshots](docs/assets/screenshots) |
