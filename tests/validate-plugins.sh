@@ -106,6 +106,15 @@ printf '%s\n' "$DOMAINS" | while IFS=: read -r dir scope; do
     printf '%s\n' "agent-sync-error" >> "$SANDBOX/errors"
   fi
 done
+# Check 5: a bundle carries no absolute path of the machine that built it. One
+# leaked into a published bundle through an agent hook before this check.
+leaks="$(grep -rlE '(/home/|/Users/|[A-Z]:\\\\Users\\\\)' "$ROOT/plugins" \
+  --include='*.md' --include='*.json' --include='*.sh' --include='*.py' 2>/dev/null)"
+if [ -n "$leaks" ]; then
+  printf '%s\n' "$leaks" | sed "s#^$ROOT/#ERROR   absolute local path in #"
+  printf '%s\n' "$leaks" | sed 's/.*/path-leak/' >> "$SANDBOX/errors"
+fi
+
 # Tally the skill (check 3) and agent (check 4) sync errors once, on top of any
 # fail() from checks 1 and 2.
 [ -f "$SANDBOX/errors" ] && ERRORS=$((ERRORS + $(wc -l < "$SANDBOX/errors")))

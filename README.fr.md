@@ -9,8 +9,10 @@
 
 **Le métier, encodé.** 208 skills et 49 agents qui tiennent un agent à un
 standard professionnel : écrire, produire des documents, construire un
-logiciel, le sécuriser, chercher, mener une recherche d'emploi, évaluer des
-opportunités, et relire son propre travail.
+logiciel, automatiser, le sécuriser, le confronter au droit du numérique du
+pays où il est déployé, chercher, mener une recherche d'emploi, évaluer des
+opportunités, présenter un projet en vidéo, gagner en visibilité, et relire
+son propre travail.
 
 [English version](README.md) | [Documentation complète](documentation/overview.fr.md)
 
@@ -47,6 +49,9 @@ bash install.sh --all        # ou prenez tout, skills et agents
 bash install.sh --configure
 ```
 
+Pour mettre à jour, `git pull` sur `main` puis relancez la même portée. Pour
+repartir propre, voir [Réinstaller de zéro](documentation/installation.fr.md#réinstaller-de-zéro).
+
 `--configure` demande qui vous êtes, quelle langue parlent vos lecteurs, et
 quelles étapes l'agent peut exécuter seul plutôt que vous rendre. Aucune valeur
 propre à un utilisateur n'est codée en dur dans un skill.
@@ -56,7 +61,7 @@ Installations ciblées : `--writing`, `--documents`, `--dev`, `--security`,
 `--no-agents`, `--remove`, `--antigravity`, `--force`. Première visite : commencez par
 [documentation/usage.fr.md](documentation/usage.fr.md).
 
-## Les huit plugins
+## Les neuf plugins
 
 Deux comptes, parce qu'ils répondent à deux questions. « Domaine », c'est ce que
 l'arbre contient. « Installé », c'est ce qui arrive sur le disque : le domaine,
@@ -79,13 +84,14 @@ Chaque plugin est autonome, et c'est pourquoi la seconde colonne est plus
 grande. Le bundle security est le seul qui va aujourd'hui chercher dans un autre
 arbre : son `vulnerability-assessment` déclare `security-audit`, qui vit dans
 l'arbre engineering, donc le bundle emporte ce skill et les trois dont il dépend
-à son tour. Le plugin engineering embarque 33 des 45 agents. Les outils de
+à son tour. Le plugin engineering embarque 37 des 49 agents. Les outils de
 sécurité sans rôle dans la séquence de livraison, `web-auditor`,
 `penetration-tester`, `reverse-engineer` et la paire `pentest-attacker` et
 `pentest-verifier`, partent avec `craft-security`, aux côtés de
 `security-engineer`, que les deux plugins emportent. Les outils de recherche,
-`researcher`, `data-collection-engineer`, `stack-watcher` et
-`vulnerability-watcher`, partent avec `craft-research`.
+`researcher`, `data-collection-engineer`, `stack-watcher`,
+`vulnerability-watcher` et `library-scout`, partent avec `craft-research` ;
+`library-scout` part aussi avec `craft-engineering`.
 `community-manager` porte les deux skills de communication de l'arbre documents
 et part avec `craft-documents`.
 
@@ -138,7 +144,7 @@ emoji, aucun tiret cadratin. Les deux sont vérifiées par
 | Options d'installation en détail | [documentation/installation.fr.md](documentation/installation.fr.md) |
 | Référence de configuration | [documentation/configuration.fr.md](documentation/configuration.fr.md) |
 | Plugins, et comment les bundles sont générés | [documentation/plugins.md](documentation/plugins.md) |
-| Les 45 agents | [documentation/agents.md](documentation/agents.md) |
+| Les 49 agents | [documentation/agents.md](documentation/agents.md) |
 | Architecture du dépôt | [documentation/architecture.md](documentation/architecture.md) |
 | Tableau de bord local d'utilisation, en tokens, et apprentissage des sessions | [documentation/control-center.fr.md](documentation/control-center.fr.md) |
 | Les sources de la vidéo de démo et les captures d'écran | [docs/demo/README.md](docs/demo/README.md), [docs/assets/screenshots/fr](docs/assets/screenshots/fr) |

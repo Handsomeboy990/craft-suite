@@ -8,19 +8,19 @@
 #   bash install.sh                ask what to install
 #   bash install.sh --writing      creative writing, 42 skills
 #   bash install.sh --documents    professional documents, 9 skills and 1 agent
-#   bash install.sh --dev          software engineering, its skills and 32 agents
+#   bash install.sh --dev          software engineering, its skills and 37 agents
 #   bash install.sh --security     defensive security, 15 skills and 6 agents
-#   bash install.sh --research     general research, 6 skills and 4 agents
+#   bash install.sh --research     general research, 6 skills and 5 agents
 #   bash install.sh --career       job search and applications, 7 skills
 #   bash install.sh --opportunity  ideation, hackathons, business, 9 skills
 #   bash install.sh --media        project demo and presentation videos, 7 skills and 2 agents
 #   bash install.sh --growth       search, answer-engine and agent visibility, 8 skills
 #   bash install.sh --shared       the 2 cross domain skills only
-#   bash install.sh --all          everything, all skills and 44 agents
+#   bash install.sh --all          everything, all skills and 49 agents
 #   bash install.sh --group a,b    only these categories
 #   bash install.sh --skill a,b    only these skills, with their dependencies
 #   bash install.sh --list         print every installable skill and exit
-#   bash install.sh --agents       the 44 agents only
+#   bash install.sh --agents       the 49 agents only
 #   bash install.sh --no-agents    skills without agents
 #   bash install.sh --configure    ask for the user specific values only
 #   bash install.sh --control-center   start the local Control Center and exit

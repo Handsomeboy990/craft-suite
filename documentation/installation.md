@@ -38,14 +38,14 @@ bash install.sh
 ```
    1) Creative writing        42 skills   novels, poetry, screenplay, editing
    2) Professional documents   9 skills   guides, manuals, reports, letters, PDF
-   3) Software engineering    103 skills   plus 33 agents
+   3) Software engineering    103 skills   plus 37 agents
    4) Cybersecurity           15 skills   threat models, audits, hardening
    5) Research                 6 skills   sources, verification, synthesis
    6) Career                   7 skills   job search, CV, interviews
    7) Opportunity              9 skills   ideation, hackathons, business
    8) Media                    7 skills   project demo and presentation videos
    9) Growth                   8 skills   search, answer-engine and agent visibility
-  10) Everything             208 skills   plus 45 agents
+  10) Everything             208 skills   plus 49 agents
   11) Individual skills, chosen by name
   12) One or more categories, for example genres only
 
@@ -323,6 +323,24 @@ ahead of the documentation you are reading.
 Installation overwrites each skill directory it manages, per its
 `.craft-suite-installed` list, and leaves the others alone, so re-running a scope updates exactly what you have. It never touches
 the configuration file.
+
+### Reinstalling from scratch
+
+When the installed copies are in doubt, for example after another skill
+collection was removed from the same directories, reinstall in four steps.
+The configuration file survives all of them.
+
+```bash
+cd craft-suite && git switch main && git pull --ff-only
+bash install.sh --all --remove     removes only what this installer recorded
+bash install.sh --all              or the scopes you use
+bash install.sh --configure        only if a field is still empty
+```
+
+If the install reports a skill or agent it did not put there, another tool
+owns a file of the same name. Read that file first. Remove its owner with that
+tool's own uninstaller, or pass `--force` to replace it with this suite's.
+Then check the result with the table in "Verifying the installation" below.
 
 ## Uninstalling
 
