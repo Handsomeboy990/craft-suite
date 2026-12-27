@@ -47,6 +47,13 @@ printf '%s\n' "$DOMAINS" | while IFS=: read -r dir scope; do
   CLAUDE_AGENTS_DIR="$plugin/agents" \
     bash "$INSTALL" "$scope" >/dev/null 2>&1
 
+  # The installer points an agent's hook at the skills directory it was given,
+  # which here is an absolute path on the build machine. A bundle must carry
+  # none: rewrite it to the plugin root Claude Code exports to hook commands.
+  find "$plugin/agents" -maxdepth 1 -name '*.md' -exec \
+    sed -i.bak "s#$plugin/skills#\${CLAUDE_PLUGIN_ROOT}/skills#g" {} +
+  rm -f "$plugin/agents"/*.bak
+
   acount="$(find "$plugin/agents" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')"
   [ "$acount" -eq 0 ] && rm -rf "$plugin/agents"
 
