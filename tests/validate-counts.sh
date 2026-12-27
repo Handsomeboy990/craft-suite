@@ -123,6 +123,15 @@ check README.fr.md       "$AGENTS" 'skills et [0-9]+ agents'          "README.fr
 check AGENTS.md          "$TOTAL"  '[0-9]+ skills and [0-9]+ agents'  "AGENTS total skills"
 check documentation/architecture.md "$TOTAL" 'library of [0-9]+ skills' "architecture total skills"
 check documentation/overview.md "$TOTAL" '^[0-9]+ skills and [0-9]+ agents\. Not prompts' "overview total skills"
+check documentation/overview.md "$AGENTS" '^[0-9]+ skills and [0-9]+ agents\. Not prompts' "overview total agents" '(?<=and )[0-9]+(?= agents)'
+check documentation/overview.fr.md "$AGENTS" '^[0-9]+ skills et [0-9]+ agents\. Pas des prompts' "overview.fr total agents" '(?<=et )[0-9]+(?= agents)'
+check README.md          "$TOTAL"  'install.sh --all +# or everything' "README install --all skills"
+check README.md          "$AGENTS" 'install.sh --all +# or everything' "README install --all agents" '[0-9]+(?= agents)'
+check README.md          "$AGENTS" 'ships [0-9]+ of the [0-9]+ agents' "README engineering share of agents" '(?<=of the )[0-9]+'
+check README.fr.md       "$AGENTS" 'embarque [0-9]+ des [0-9]+ agents' "README.fr engineering share of agents" '(?<=des )[0-9]+'
+check README.md          "$AGENTS" '^\| The [0-9]+ agents \|'           "README next-steps agents"
+check README.fr.md       "$AGENTS" '^\| Les [0-9]+ agents \|'           "README.fr next-steps agents"
+check install.sh         "$AGENTS" '^#   bash install.sh --(all|agents) ' "install.sh usage agent total" '[0-9]+(?= agents)'
 check documentation/overview.fr.md "$TOTAL" '^[0-9]+ skills et [0-9]+ agents\. Pas des prompts' "overview.fr total skills"
 check documentation/skills-guide.md "$TOTAL" 'Directory of the [0-9]+ skills' "skills-guide total skills"
 # The guide's section headings carry each tree's count; they drifted once,
@@ -490,6 +499,13 @@ check_word engineering/delivery-skills/README.md "$DELIV"     'system\. [A-Za-z]
 check_word engineering/devops-skills/README.md   "$DEVOPS"    'system\. [A-Za-z]+ skills'        "devops-skills prose count"   "$SKILLS_WORD"
 check_word security/security-assurance/README.md "$SECASSURE" 'exists\. [A-Za-z]+ skills'        "security-assurance prose count" "$SKILLS_WORD"
 check_word security/secure-development/README.md "$SECDEV"    'hardening one that exists\.'      "secure-development prose count" '(?<=exists\. )[A-Za-z]+'
+
+check README.md    "$B_ENG_AGENTS" 'ships [0-9]+ of the [0-9]+ agents' "README engineering plugin agents"
+check README.fr.md "$B_ENG_AGENTS" 'embarque [0-9]+ des [0-9]+ agents' "README.fr engineering plugin agents"
+for f in documentation/installation.md documentation/installation.fr.md; do
+  check "$f" "$AGENTS"       '10\) Everything'          "$f menu total agents" '[0-9]+(?= agents)'
+  check "$f" "$B_ENG_AGENTS" '3\) Software engineering' "$f menu engineering agents" '[0-9]+(?= agents)'
+done
 
 check_word agents/README.md "$AGENTS" 'specialised agent definitions' "agents/README prose agent total"
 check_word documentation/README.md "$AGENTS" 'public contracts' "documentation/README agent total" \
